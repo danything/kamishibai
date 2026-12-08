@@ -326,7 +326,7 @@ pub fn subtitle_lines_with(c: &Ctx, text: &str, ruby: &[(String, String)], fg_ov
     let Some(pl) = crate::tokens::sub_plate() else { return subtitle(c, text) };
     // 板と字の色は、その絵の色の候補 (暗い場面の変種でも元の候補) から取る。暗い場面でも板は同じ
     let base_p = crate::tokens::palette(Some(&c.p.name)).unwrap_or_else(|_| c.p.clone());
-    let plate_fill = base_p.dark_scene.clone().unwrap_or(base_p.text.clone());
+    let plate_fill = base_p.dark_scene_or();
     let fg = fg_over.map(String::from).unwrap_or_else(|| crate::tokens::dark_variant(&base_p).text);
     let s = crate::tokens::sub_style();
     let rs = s.size(s.size * t.subtitle.ruby.scale);

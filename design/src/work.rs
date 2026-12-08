@@ -142,3 +142,34 @@ pub fn episode_of(script: &Path) -> String {
 pub fn script_label(script: &Path) -> String {
     format!("{}/{}", episode_of(script), script.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default())
 }
+
+/// 作品で足した読み (readings.toml の [[reading]])。台本の表の次、道具の readings_extra.rs の前に当てる
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Reading {
+    pub surface: String,
+    pub reading: String,
+    /// 見つけた所のメモ (readings.md に出す)
+    #[serde(default)]
+    pub found: String,
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default, deny_unknown_fields)]
+struct Readings {
+    reading: Vec<Reading>,
+}
+
+/// 作品の readings.toml (無ければ空)
+pub fn readings() -> &'static [Reading] {
+    static R: OnceLock<Readings> = OnceLock::new();
+    &R.get_or_init(|| {
+        let p = dir().join("readings.toml");
+        let Ok(text) = std::fs::read_to_string(&p) else { return Readings::default() };
+        toml::from_str(&text).unwrap_or_else(|e| {
+            eprintln!("{}: {e}", p.display());
+            std::process::exit(2);
+        })
+    })
+    .reading
+}

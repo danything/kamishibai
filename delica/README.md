@@ -11,6 +11,8 @@ KAMISHIBAI_WORK=../delica ./run.sh edit 01   # 01/script.md → delica/build/01/
 ```
 work.toml            絵の当て方 (台本の「絵 N」・場面 → 部品)・色の候補の見本の枠
 tokens.json          道具の tokens.json に重ねる値 (関西のアクセント・ルビの言葉・回ごとの BGM・話速の決まり・紙の音の絵)
+readings.toml        この作品で足した読み (固有名詞・この文脈でだけ正しい読み) と見つけた所のメモ
+notes.md             道具の文書から移した、この作品に固有の例と記録
 parts/               部品の一覧。00-catalog は回をまたぐ部品、01-〜05- は 01 の動きの計画の場面ごと、06-gags は 01 の大きい一枚、07-v02 は 02
 NN/                  回ごと: script.md・reveal.toml と reveal/ (図に要素を足す決まり)・motion.md (動きの計画)・kansai.tsv (アクセントの型)・コンテ
 channel/             チャンネルのアイコン・バナー・透かし (render.sh で PNG に)

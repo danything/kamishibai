@@ -575,6 +575,15 @@ pub struct Palette {
 }
 
 impl Palette {
+    /// 暗い場面の地。darkScene の無い候補は、暗い theme なら地 (bg。もう暗い)、明るい theme なら字の色 (text) を使う
+    pub fn dark_scene_or(&self) -> String {
+        match &self.dark_scene {
+            Some(d) => d.clone(),
+            None if self.dark => self.bg.clone(),
+            None => self.text.clone(),
+        }
+    }
+
     /// 役の名前 (tokens.json の名前) で色を引く
     pub fn role(&self, role: &str) -> Option<&str> {
         Some(match role {
@@ -622,9 +631,13 @@ pub fn palette_names() -> Vec<String> {
     tokens().color.palettes.keys().cloned().collect()
 }
 
-/// 暗い場面の色: 地を darkScene に、字を bg に。差し色は明るい地のときより明るい側を使う
+/// 暗い場面の色: 地を darkScene に、字を bg に。差し色は明るい地のときより明るい側を使う。
+/// darkScene の無い暗い theme の候補はそのまま (もう暗い場面の色)。無い明るい候補は字の色を地にする (dark_scene_or)
 pub fn dark_variant(p: &Palette) -> Palette {
-    let Some(ds) = &p.dark_scene else { return p.clone() };
+    if p.dark_scene.is_none() && p.dark {
+        return p.clone();
+    }
+    let ds = &p.dark_scene_or();
     Palette { dark: true, bg: ds.clone(), surface: mix_hex(ds, &p.bg, 0.12), text: p.bg.clone(), text_muted: mix_hex(&p.bg, ds, 0.4), emphasis: p.cargo.clone(), ..p.clone() }
 }
 

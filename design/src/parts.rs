@@ -233,7 +233,7 @@ pub fn fill(t: &str, p: &Palette) -> String {
         ("cargo", hex(&p.cargo)),
         ("emphasis", hex(&p.emphasis)),
         ("alert", hex(&p.alert)),
-        ("darkScene", hex(p.dark_scene.as_deref().unwrap_or(&p.text))),
+        ("darkScene", hex(&p.dark_scene_or())),
         ("darkSurface", hex(&d.surface)),
         ("darkTextMuted", hex(&d.text_muted)),
         ("onCargo", hex(on_cargo)),
@@ -267,7 +267,7 @@ pub fn make_kind(k: &'static Kind, c: &Ctx) -> Part {
         Kind::SubtitleRuby { text, dark: false } => svg::subtitle_ruby(c, text, &ruby_words()),
         Kind::SubtitleRuby { text, dark: true } => {
             let d = crate::tokens::dark_variant(c.p);
-            let bg = format!("<rect width=\"1920\" height=\"1080\" fill=\"{}\"/>", c.p.dark_scene.clone().unwrap_or(c.p.text.clone()));
+            let bg = format!("<rect width=\"1920\" height=\"1080\" fill=\"{}\"/>", c.p.dark_scene_or());
             let body = svg::subtitle_ruby(&Ctx { p: &d }, text, &ruby_words()).body;
             Part { body: format!("{bg}\n{body}"), ..Default::default() }
         }
