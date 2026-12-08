@@ -219,7 +219,7 @@ pub fn digest_word(text: &str) -> crate::err::Result<String> {
     let p = palette(None)?;
     let s = type_style("xl").weight(Weight::Bold);
     let t = tokens();
-    let plate = p.dark_scene.clone().unwrap_or(p.text.clone());
+    let plate = p.dark_scene_or();
     let fg = dark_variant(&p).text;
     let wd = measure(text, &s, false) + s.size * 0.9;
     let base = t.subtitle.position.bottom - metrics(&s).descent;
@@ -261,7 +261,7 @@ pub fn digest_label(label: &str) -> crate::err::Result<String> {
     let t = tokens();
     let small = type_style("sm");
     let big = type_style("lg").weight(Weight::Bold);
-    let plate = p.dark_scene.clone().unwrap_or(p.text.clone());
+    let plate = p.dark_scene_or();
     let fg = dark_variant(&p).text;
     let pad_x = big.size * 0.45;
     let pad_y = big.size * 0.3;
@@ -303,7 +303,7 @@ pub fn photo_svg(jpeg: &[u8], dim: bool) -> crate::err::Result<String> {
     let img = format!("<image x=\"0\" y=\"0\" width=\"{ww}\" height=\"{hh}\" preserveAspectRatio=\"xMidYMid meet\" href=\"data:image/jpeg;base64,{}\"/>", base64(jpeg));
     let body = if dim {
         let p = palette(None)?;
-        let ds = p.dark_scene.clone().unwrap_or(p.text.clone());
+        let ds = p.dark_scene_or();
         format!("<rect width=\"{ww}\" height=\"{hh}\" fill=\"{ds}\"/>{img}<rect width=\"{ww}\" height=\"{hh}\" fill=\"{ds}\" opacity=\"{}\"/>", num(tokens().color.opacity.photo_dim))
     } else {
         img

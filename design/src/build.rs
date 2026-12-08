@@ -127,7 +127,7 @@ fn candidate_sheet(pal: &Palette) -> String {
             ("人の床 people / 地 (面)".into(), contrast(&pal.people, &pal.bg), 3.0),
             ("荷物の床 cargo / 地 (面)".into(), contrast(&pal.cargo, &pal.bg), 3.0),
             ("文字 / 荷物の床".into(), contrast(&pal.text, &pal.cargo), 4.5),
-            ("地の色の字 / 暗い場面".into(), contrast(&pal.bg, pal.dark_scene.as_deref().unwrap_or(&pal.text)), 7.0),
+            ("地の色の字 / 暗い場面".into(), contrast(&pal.bg, &pal.dark_scene_or()), 7.0),
         ];
         let ts = type_style("xs").size(22.0).tracking(0.0);
         for (k, (label, v, need)) in rows.iter().enumerate() {

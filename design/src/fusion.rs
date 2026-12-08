@@ -440,7 +440,7 @@ pub fn subtitle(p: &Palette) -> String {
     let text = text_plus(TextPlus { line_height: Some(s.line_height), ..tp("Sub", &sample.join("\n"), s.size, false, &fg, s.tracking, Align::Center, "SubOpacity", [0.5, cy]) });
     let out = match plate {
         Some(pl) => {
-            let fill = p.dark_scene.clone().unwrap_or(p.text.clone());
+            let fill = p.dark_scene_or();
             tools.push(blank());
             tools.push(spline("PlateOpacity", &[k(0.0, 0.0), k(in_f, pl.opacity), k(len - in_f, pl.opacity), k(len, 0.0)]));
             let mut below_node = "Canvas".to_string();
