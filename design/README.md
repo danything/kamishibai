@@ -49,7 +49,7 @@ design/
 ```
 
 ## 使い方
-ホストには何も入れない。Rust と ffmpeg は wslc のコンテナで動かす。`run.sh` が、ソースの中身から名前を決めたイメージ (`kamishibai:rust1.100.0-ffmpeg9.1-<hash>`) を、無ければ作る (ソースを直したら次の実行で作り直す。初回は数分、2 回目からは cargo の cache で 1 分ほど)。Git Bash で:
+ホストには何も入れない。Rust と ffmpeg は wslc のコンテナで動かす。`run.sh` が、ソースの中身から名前を決めたイメージ (`kamishibai:rust1.100.1-ffmpeg9.1-<hash>`) を、無ければ作る (ソースを直したら次の実行で作り直す。初回は数分、2 回目からは cargo の cache で 1 分ほど)。Git Bash で:
 
 ```sh
 cd /d/danything/kamishibai/design
@@ -82,13 +82,13 @@ cd /d/danything/kamishibai/design
 
 | 用途 | 結論 | 理由 |
 |---|---|---|
-| SVG → PNG | **resvg 0.50.0** (Apache-2.0 OR MIT、2026-11-11) | 本家。system-fonts・memmap-fonts を外し、字体は fonts/ の 2 つだけを渡す (どこで動かしても同じ絵)。部品の PNG は前の resvg-js 2.6.2 と**画素まで同じ**だった |
+| SVG → PNG | **resvg 0.51.0** (Apache-2.0 OR MIT、2026-12-07) | 本家。system-fonts・memmap-fonts を外し (fontdb だけ入れて FontdbResolver を使う)、字体は fonts/ の 2 つだけを渡す (どこで動かしても同じ絵)。部品の PNG は前の resvg-js 2.6.2 と**画素まで同じ**だった |
 | 画素を重ねる・PNG を読む/書く | resvg の中の **tiny-skia 0.12** | 木に入っている。字幕が読めるかの測り・MP4 のコマを重ねるのに使う |
-| 字の幅 | **skrifa 0.49.0** (MIT OR Apache-2.0) | resvg 0.50 の中の usvg が字体を読むのに使う版 (0.50.0 も出ているが、上げると 2 つ入る。Renovate で resvg と一緒に上げる)。denpa-font も skrifa。BIZ UDPGothic の主な字で fontkit と同じ値 (`src/font.rs` のテスト) |
+| 字の幅 | **skrifa 0.50.0** (MIT OR Apache-2.0) | resvg 0.51 の中の usvg が字体を読むのに使う版 (resvg より先に上げると 2 つ入る。Renovate で resvg と一緒に上げる)。denpa-font も skrifa。BIZ UDPGothic の主な字で fontkit と同じ値 (`src/font.rs` のテスト) |
 | 文字の置き換え・詰め (shaping) | **入れない** | 1 字ずつの送り幅で足りる (前と同じ)。rustybuzz 0.20.1 と ttf-parser 0.25.1 は 2024-11 で止まり、resvg 自身も harfrust・skrifa に移った |
 | XML (SVG・FCPXML・.setting) | **自分で書く** (`format!`) | 書くだけで読まない。形が決まっていて、前と 1 バイトも違わない形で書ける。quick-xml 0.42.0 (MIT) は読み書きの両方の道具で、書く順や空白を合わせる手間が増える |
-| JSON | **serde 1.0.229 + serde_json 1.0.154** (preserve_order) | tokens.json を型で読み、書き換える (derive-colors) ときも項目の順を保つ。書き出す JSON の数の書き方 (`2` と `2.0`) は前の TypeScript に合わせて `src/js.rs` で書く |
-| HTTP (VOICEVOX ENGINE・字体を取る) | **ureq 3.5.2** (MIT OR Apache-2.0、rustls) | 同期で小さい。reqwest 0.13.5 は tokio が要り大きい。minreq 3.0.0 は使う人が少ない。attohttpc 0.32.0 は MPL-2.0 |
+| JSON | **serde 1.0.229 + serde_json 1.0.157** (preserve_order) | tokens.json を型で読み、書き換える (derive-colors) ときも項目の順を保つ。書き出す JSON の数の書き方 (`2` と `2.0`) は前の TypeScript に合わせて `src/js.rs` で書く |
+| HTTP (VOICEVOX ENGINE・字体を取る) | **ureq 3.6.0** (MIT OR Apache-2.0、rustls) | 同期で小さい。reqwest 0.13.5 は tokio が要り大きい。minreq 3.0.0 は使う人が少ない。attohttpc 0.32.0 は MPL-2.0 |
 | VOICEVOX を直に呼ぶ (CORE) | **使わない** (ENGINE を HTTP で呼ぶまま) | 下の「VOICEVOX CORE を直に呼ばない理由」 |
 | WAV | **自分で書く** (`src/edit/voicevox.rs`、16bit PCM の読み書き 60 行ほど) | hound 3.5.1 は 2023-09 から出ていない。声の大きさ (loudnorm) は前と同じく ffmpeg の CLI |
 | ffmpeg | 静的に組んだ **mwader/static-ffmpeg 9.1** をイメージに入れる | loudnorm (2 パス) と、render の H.264・AAC |
@@ -102,7 +102,7 @@ cd /d/danything/kamishibai/design
 
 SVG → PNG の比べ (2026-11-22):
 
-| | resvg 0.50.0 (使う) | resvg-js 2.6.2 (前) | librsvg (rsvg-convert) | ImageMagick |
+| | resvg 0.51.0 (使う) | resvg-js 2.6.2 (前) | librsvg (rsvg-convert) | ImageMagick |
 |---|---|---|---|---|
 | 中身 | 本家 (linebender/resvg) | resvg を N-API で | GNOME (Rust と C) | librsvg か内蔵の MSVG |
 | 最後のリリース | 2026-11-11 (活発) | 安定版 2024-03-26 | 活発 | 活発 |

@@ -11,9 +11,9 @@ path = "src/main.rs"
 
 # 依存を選んだ記録は README の「依存を選んだ記録」。版は 2026-11-22 に crates.io で最新を確かめた
 [dependencies]
-# SVG → PNG。字体のファイルを直接渡し、システムの字体は読まない (system-fonts・memmap-fonts を外す)
-resvg = { version = "0.51.0", default-features = false, features = ["text", "raster-images"] }
-# 字の幅 (hmtx・cmap)。usvg 0.50 が使う版にそろえる (2 つ入らないように)
+# SVG → PNG。字体のファイルを直接渡し、システムの字体は読まない (system-fonts・memmap-fonts を外し、FontdbResolver の fontdb だけ入れる)
+resvg = { version = "0.51.0", default-features = false, features = ["text", "fontdb", "raster-images"] }
+# 字の幅 (hmtx・cmap)。usvg 0.51 が使う版にそろえる (2 つ入らないように)
 skrifa = "0.50.0"
 serde = { version = "1.0.229", features = ["derive"] }
 # preserve_order: tokens.json を書き換えるとき (derive-colors) と、書き出す JSON の項目の順を保つ

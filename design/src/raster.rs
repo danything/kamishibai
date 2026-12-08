@@ -1,24 +1,30 @@
 //! SVG → 画素・PNG (resvg)。字体は fonts/ の 3 つ (BIZ UDPGothic の 2 つと、赤ペンの Klee One) だけを渡し、システムの字体は読まない (どこで動かしても同じ絵になる)。
 use resvg::tiny_skia::{Pixmap, Transform};
 use resvg::usvg;
-use std::sync::{Arc, LazyLock};
+use std::sync::LazyLock;
 
 use crate::err::{Ctx, Result};
 use crate::text::{FONT_BOLD, FONT_PEN, FONT_REGULAR};
 use crate::tokens::tokens;
 
-static OPTIONS: LazyLock<usvg::Options<'static>> = LazyLock::new(|| {
-    let mut db = usvg::fontdb::Database::new();
-    for f in [FONT_REGULAR, FONT_BOLD, FONT_PEN] {
-        let data = std::fs::read(f).unwrap_or_else(|e| panic!("{f} を読めない ({e})。./run.sh fonts で取る"));
-        db.load_font_data(data);
-    }
-    usvg::Options { font_family: tokens().font.family.clone(), fontdb: Arc::new(db), ..Default::default() }
+static OPTIONS: LazyLock<usvg::Options> = LazyLock::new(|| usvg::Options { font_family: tokens().font.family.clone(), ..Default::default() });
+
+/// 字体は fonts/ のファイルだけ (fontdb は字が要るときに初めて作られる)
+static FONTS: LazyLock<usvg::FontdbResolver> = LazyLock::new(|| {
+    usvg::FontdbResolver::new(|| {
+        let mut db = usvg::fontdb::Database::new();
+        for f in [FONT_REGULAR, FONT_BOLD, FONT_PEN] {
+            let data = std::fs::read(f).unwrap_or_else(|e| panic!("{f} を読めない ({e})。./run.sh fonts で取る"));
+            db.load_font_data(data);
+        }
+        db
+    })
 });
 
 /// SVG を描く。width を渡すと、その幅に縮める (高さは比で、切り上げ)
 pub fn render(svg: &str, width: Option<u32>) -> Result<Pixmap> {
-    let tree = usvg::Tree::from_str(svg, &OPTIONS).ctx(|| "SVG を読めない".into())?;
+    let resolvers = usvg::Resolvers { font: &*FONTS, ..Default::default() };
+    let tree = usvg::Tree::from_str(svg, &OPTIONS, &resolvers).ctx(|| "SVG を読めない".into())?;
     let size = tree.size();
     let (w, h) = match width {
         Some(w) => (w, (w as f32 * size.height() / size.width()).ceil() as u32),
