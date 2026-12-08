@@ -1,12 +1,12 @@
 //! 動きの計画 (design/motion/NN.md) の部品。場面のまとまりごとにファイルを分ける (同時に描けるように)。
 //! 部品は各ファイルの PARTS に足すと、build が out/svg に書き出し、reveal/NN/*.toml の [[cut]] の pic で使える
+pub mod gags;
 pub mod kit;
 pub mod s00_03;
 pub mod s05_08;
 pub mod s09_11;
 pub mod s12_16;
 pub mod s17_19;
-pub mod gags;
 pub mod v02;
 
 use crate::scenes::Scene;

@@ -50,15 +50,15 @@ fn break_score(a: &[char], i: usize) -> f64 {
             // 助詞が 2 つ続く所 (との・では・には・にも) も切らない
             let inside = "のはも".contains(n)
                 || match p {
-                'が' => "らりるれろっ".contains(n),
-                'も' => "のう".contains(n),
-                'で' => "すしきも".contains(n),
-                'に' => "くけか".contains(n),
-                'と' => "きこいし".contains(n), // 「という」「として」も語の中 (2026-11-29、「用途と / いう」で折れていた)
-                'は' => "ず".contains(n),
-                'や' => "す".contains(n),
-                _ => false,
-            };
+                    'が' => "らりるれろっ".contains(n),
+                    'も' => "のう".contains(n),
+                    'で' => "すしきも".contains(n),
+                    'に' => "くけか".contains(n),
+                    'と' => "きこいし".contains(n), // 「という」「として」も語の中 (2026-11-29、「用途と / いう」で折れていた)
+                    'は' => "ず".contains(n),
+                    'や' => "す".contains(n),
+                    _ => false,
+                };
             // 後ろが仮名で続く助詞は、漢字・片仮名が続く助詞より弱い切れ目にする
             return if inside { 0.0 } else { 2.0 };
         }
@@ -75,11 +75,7 @@ fn break_score(a: &[char], i: usize) -> f64 {
         return 2.0; // 「から 3100」「年に 2300」
     }
     // 数と単位の後 (「3万5400円 | 下がりました」「1.2倍 | になります」)
-    if i >= 2
-        && a[i - 2].is_ascii_digit()
-        && is(prev, &|c| "円年倍台枚本回個分秒月日歳割".contains(c))
-        && !is(next, &|c| c.is_ascii_alphanumeric() || "万千百".contains(c))
-    {
+    if i >= 2 && a[i - 2].is_ascii_digit() && is(prev, &|c| "円年倍台枚本回個分秒月日歳割".contains(c)) && !is(next, &|c| c.is_ascii_alphanumeric() || "万千百".contains(c)) {
         return 2.0;
     }
     if is(prev, &|c| ('ぁ'..='ん').contains(&c)) && is(next, &|c| kanji(c) || ('ァ'..='ヶ').contains(&c)) {
@@ -365,7 +361,13 @@ pub fn sentence_cards_b(text: &str, bounds: Option<&[bool]>) -> Vec<String> {
         let b = break_score(&a, i);
         // 句の切れ目は 3。前の規則でも良い所 (助詞の後・読点) はさらに上げる (「や / ないと」のような弱い切れ目より先に選ぶ)
         // ただし数の途中 (「3 / 万5400円」など、break_score が -5 以下) は句の切れ目でも折らない (2026-11-29、場面 1 で「年に約3 / 万5400円」と折れていた)
-        if bd[i] && b > -5.0 { 3.0 + 0.5 * b.max(0.0) } else if b >= 5.0 { b } else { -1.0 }
+        if bd[i] && b > -5.0 {
+            3.0 + 0.5 * b.max(0.0)
+        } else if b >= 5.0 {
+            b
+        } else {
+            -1.0
+        }
     };
     let clean = |i: usize, j: usize| trim(trim(&join(&a[i..j])).trim_end_matches('、')).to_string();
     let fold = |i: usize, j: usize| -> Option<String> {
@@ -537,11 +539,7 @@ fn ts(frames: i64, fps: f64) -> String {
 }
 
 pub fn srt(subs: &[Sub], fps: f64) -> String {
-    subs.iter()
-        .enumerate()
-        .map(|(i, s)| format!("{}\n{} --> {}\n{}\n", i + 1, ts(s.start, fps), ts(s.end, fps), s.lines.join("\n")))
-        .collect::<Vec<_>>()
-        .join("\n")
+    subs.iter().enumerate().map(|(i, s)| format!("{}\n{} --> {}\n{}\n", i + 1, ts(s.start, fps), ts(s.end, fps), s.lines.join("\n"))).collect::<Vec<_>>().join("\n")
 }
 
 /// 字幕の決まりを満たすか (13 字 × 2 行・1 秒以上・1 秒の字数 subtitle.charsPerSecond まで)
@@ -579,7 +577,16 @@ mod tests {
         let bd = phrase_bounds(d, "ハズシタ'バショト/モ'トノ/ニ'シツオ/アワセテ").unwrap();
         assert!(bd[6] && !bd[5] && !bd[7]);
         // 行に折るなら句の切れ目で
-        let cards = sentence_cards_b("外した場所ともとの荷室を合わせて、長さ2メートル、幅1.3メートル", Some(&phrase_bounds(&display_text("外した場所ともとの荷室を合わせて、長さ2メートル、幅1.3メートル"), "ハズシタ'バショト/モ'トノ/ニ'シツオ/アワセテ、ナ'ガサ/ニメ'エトル、ハ'バ/イッテンサンメ'エトル").unwrap()));
+        let cards = sentence_cards_b(
+            "外した場所ともとの荷室を合わせて、長さ2メートル、幅1.3メートル",
+            Some(
+                &phrase_bounds(
+                    &display_text("外した場所ともとの荷室を合わせて、長さ2メートル、幅1.3メートル"),
+                    "ハズシタ'バショト/モ'トノ/ニ'シツオ/アワセテ、ナ'ガサ/ニメ'エトル、ハ'バ/イッテンサンメ'エトル",
+                )
+                .unwrap(),
+            ),
+        );
         assert!(!cards.join("|").contains("とも\n"), "{cards:?}");
         assert!(!cards.join("|").contains("とも|"), "{cards:?}");
     }

@@ -12,7 +12,7 @@ use std::f64::consts::PI;
 use std::path::Path;
 
 use super::script::SmashBgm;
-use super::voicevox::{pcm_wav, SAMPLE_RATE};
+use super::voicevox::{SAMPLE_RATE, pcm_wav};
 use crate::err::Result;
 
 /// 曲 (和音の根の MIDI の番号と、和音の形)
@@ -210,7 +210,18 @@ fn smooth(v: &[f64], sec: f64) -> Vec<f64> {
 /// BGM を作って書く。songs は (始まりの秒, 曲の番号) を時刻の順に。voice は声の聞こえる区間 (秒)。play は BGM を流す区間 (秒)。
 /// 返すのは (開いた所に合わせた利得 dB, 作ったあとの LUFS。鳴っていない所も数えるので低く出る)
 #[allow(clippy::too_many_arguments)]
-pub fn write_bgm(file: &Path, total: f64, bpm: f64, songs: &[(f64, usize)], voice: &[(f64, f64)], play: &[(f64, f64)], bed: &[(f64, f64)], digest: Option<&DigestBgm>, holes: &[Hole], lv: &Levels) -> Result<(f64, f64)> {
+pub fn write_bgm(
+    file: &Path,
+    total: f64,
+    bpm: f64,
+    songs: &[(f64, usize)],
+    voice: &[(f64, f64)],
+    play: &[(f64, f64)],
+    bed: &[(f64, f64)],
+    digest: Option<&DigestBgm>,
+    holes: &[Hole],
+    lv: &Levels,
+) -> Result<(f64, f64)> {
     let rate = SAMPLE_RATE as f64;
     let n = (total * rate) as usize;
     let buf = synth(total, bpm, songs, false);

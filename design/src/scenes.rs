@@ -30,10 +30,7 @@ pub fn table_of(id: &str) -> Option<Table> {
         }
         "table-upkeep" => Table {
             head: vec!["1 年あたり", "乗用 8 人", "貨物 3 人", "差"],
-            rows: vec![
-                vec![Cell::S("税の計"), Cell::N(61400.0), Cell::N(17900.0), Cell::S("−43,500")],
-                vec![Cell::S("自賠責 (保険)"), Cell::N(8825.0), Cell::N(16900.0), Cell::S("+8,075")],
-            ],
+            rows: vec![vec![Cell::S("税の計"), Cell::N(61400.0), Cell::N(17900.0), Cell::S("−43,500")], vec![Cell::S("自賠責 (保険)"), Cell::N(8825.0), Cell::N(16900.0), Cell::S("+8,075")]],
             answer: Some(vec![Cell::S("維持費"), Cell::N(70225.0), Cell::N(34800.0), Cell::S("約 −35,400")]),
             unit: Some("単位: 円 (2026 年 3 月の額)。2028 年度から自動車税は 8,800 円 (乗用なら 51,700 円)"),
             y: Some(150.0),
@@ -89,7 +86,9 @@ pub const SCENES: &[Scene] = &[
     Scene { id: "lower-third", title: "ロワーサード", make: |c| svg::lower_third(c, "出典", "国土交通省 自動車の用途等の区分") },
     Scene { id: "subtitle", title: "字幕 (2 行)", make: |c| svg::subtitle(c, "荷物の床が\n人の床より広い") },
     Scene { id: "subtitle-ruby-1", title: "字幕のルビ (1 行)", make: |c| svg::subtitle_ruby(c, "これはNALTECの規程です", &ruby_words()) },
-    Scene { id: "subtitle-ruby-2", title: "字幕のルビ (2 行・両方の行に)", make: |c| svg::subtitle_ruby(c, "最大積載量と自賠責は\n貨客兼用車でも変わらない", &ruby_words()) },
+    Scene {
+        id: "subtitle-ruby-2", title: "字幕のルビ (2 行・両方の行に)", make: |c| svg::subtitle_ruby(c, "最大積載量と自賠責は\n貨客兼用車でも変わらない", &ruby_words())
+    },
     Scene {
         id: "subtitle-ruby-dark",
         title: "字幕のルビ (暗い場面・下の行だけ)",
@@ -115,10 +114,32 @@ pub const SCENES: &[Scene] = &[
     Scene { id: "table-cost", title: "表 (かかったお金)", make: |c| svg::table(c, &table_of("table-cost").unwrap()) },
     Scene { id: "table-upkeep", title: "表 (維持費: 税 + 自賠責。01 の絵 8b)", make: |c| svg::table(c, &table_of("table-upkeep").unwrap()) },
     Scene { id: "table-bed-cost", title: "表 (ベッドの材料費の目安。02 の絵 9)", make: |c| svg::table(c, &table_of("table-bed-cost").unwrap()) },
-    Scene { id: "plate-3", title: "横の線画とナンバー枠 (3 ナンバー。01 の絵 1)", make: |c| Part { body: format!("{}
-{}", svg::hook_gain_base(c).body, svg::hook_gain_class(c, "300").body), ..Default::default() } },
-    Scene { id: "plate-1", title: "横の線画とナンバー枠 (1 ナンバー。01 の絵 1)", make: |c| Part { body: format!("{}
-{}", svg::hook_gain_base(c).body, svg::hook_gain_class(c, "100").body), ..Default::default() } },
+    Scene {
+        id: "plate-3",
+        title: "横の線画とナンバー枠 (3 ナンバー。01 の絵 1)",
+        make: |c| Part {
+            body: format!(
+                "{}
+{}",
+                svg::hook_gain_base(c).body,
+                svg::hook_gain_class(c, "300").body
+            ),
+            ..Default::default()
+        },
+    },
+    Scene {
+        id: "plate-1",
+        title: "横の線画とナンバー枠 (1 ナンバー。01 の絵 1)",
+        make: |c| Part {
+            body: format!(
+                "{}
+{}",
+                svg::hook_gain_base(c).body,
+                svg::hook_gain_class(c, "100").body
+            ),
+            ..Default::default()
+        },
+    },
     Scene { id: "seats-8", title: "座席を外す 1 (8 人乗り)", make: |c| svg::seats_remove(c, 0) },
     Scene { id: "seats-5", title: "座席を外す 2 (3 列目を外す)", make: |c| svg::seats_remove(c, 1) },
     Scene { id: "seats-3", title: "座席を外す 3 (3 人)", make: |c| svg::seats_remove(c, 2) },
@@ -167,22 +188,8 @@ pub const SCENES: &[Scene] = &[
             )
         },
     },
-    Scene {
-        id: "bar-compare",
-        title: "棒で比べる",
-        make: |c| {
-            svg::bar_compare(
-                c,
-                &floor_bars(),
-                Some("約 7 倍"),
-            )
-        },
-    },
-    Scene {
-        id: "flow",
-        title: "流れの図 (手続き)",
-        make: |c| svg::flow(c, &["座席を外す", "事前の書類審査", "予約", "構造等変更検査", "変更登録"], &[1], Some(3)),
-    },
+    Scene { id: "bar-compare", title: "棒で比べる", make: |c| svg::bar_compare(c, &floor_bars(), Some("約 7 倍")) },
+    Scene { id: "flow", title: "流れの図 (手続き)", make: |c| svg::flow(c, &["座席を外す", "事前の書類審査", "予約", "構造等変更検査", "変更登録"], &[1], Some(3)) },
     Scene { id: "floor-plan", title: "床の色分け (上から)", make: svg::floor_plan },
     Scene {
         id: "hook-compare",
@@ -205,9 +212,7 @@ pub const SCENES: &[Scene] = &[
         },
     },
     Scene {
-        id: "hook-seats",
-        title: "冒頭 2 段目 意外さ (3 席と吹き出し)",
-        make: |c| Part { body: format!("{}\n{}", svg::hook_seats(c).body, svg::hook_bubble(c, true).body), ..Default::default() },
+        id: "hook-seats", title: "冒頭 2 段目 意外さ (3 席と吹き出し)", make: |c| Part { body: format!("{}\n{}", svg::hook_seats(c).body, svg::hook_bubble(c, true).body), ..Default::default() }
     },
     Scene {
         id: "hook-topics",

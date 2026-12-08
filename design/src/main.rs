@@ -29,7 +29,7 @@ mod upload;
 mod voice;
 mod zip;
 
-use err::{bail, Result};
+use err::{Result, bail};
 
 /// --名前 値 の形の引数と、それ以外 (位置の引数) に分ける
 struct Opts {

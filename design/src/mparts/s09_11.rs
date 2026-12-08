@@ -176,7 +176,13 @@ fn m_10_weight(c: &Ctx) -> Part {
     // ---- weight-variant (軽い車の例え。数は出さない) ----
     // 軽い車のブロック (点線の縁)。人と荷物はその分 (DROP) 下がる
     v.push(el("軽い車"));
-    v.push(rect(XR, ky(1810.0) + DROP, BW, BASE - ky(1810.0) - DROP, RectOpts { fill: Some(&p.surface), stroke: Some(&p.text), sw: Some(2.0), rx: Some(0.0), dash: Some("10 8"), ..Default::default() }));
+    v.push(rect(
+        XR,
+        ky(1810.0) + DROP,
+        BW,
+        BASE - ky(1810.0) - DROP,
+        RectOpts { fill: Some(&p.surface), stroke: Some(&p.text), sw: Some(2.0), rx: Some(0.0), dash: Some("10 8"), ..Default::default() },
+    ));
     v.push(svg_text(XR + BW + 16.0, (ky(1810.0) + DROP + BASE) / 2.0 + 10.0, "車が軽いと", &xs, &tf(&p.text_muted)));
     // 上限の線まで伸びた荷物のブロック (下がった人のブロックの上から上限の線まで)
     v.push(el("伸びた荷物"));

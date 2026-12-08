@@ -13,8 +13,8 @@ use std::sync::Arc;
 use std::time::Instant;
 
 use crate::edit::timeline::Timeline;
-use crate::edit::voicevox::{pcm_wav, read_wav_file, SAMPLE_RATE};
-use crate::err::{bail, Ctx, Result};
+use crate::edit::voicevox::{SAMPLE_RATE, pcm_wav, read_wav_file};
+use crate::err::{Ctx, Result, bail};
 use crate::js::{fixed, round};
 use crate::raster;
 
@@ -37,7 +37,17 @@ fn sig_at(tl: &Timeline, order: &[usize], f: i64) -> Sig {
             let in_trans = s.trans.is_some_and(|x| x.at(f - s.start, s.dur, tl.width as f64, tl.height as f64).is_some());
             // つなぎの外の止まった絵は -1 (place でつなぎを当てない)。前は 0 を渡していて、入りのつなぎの頭 (画面の外) をもう一度当て、
             // 入りのスライドが終わったあと絵が消えていた (2026-11-28、持ち主「アニメーションが一瞬表示された後に消える」の元)
-            Some((i, (o * 1000.0).round() as u16, if s.motion.is_some() || s.kb.is_some() || in_trans { f - s.start } else if s.trans.is_some() { -1 } else { 0 }))
+            Some((
+                i,
+                (o * 1000.0).round() as u16,
+                if s.motion.is_some() || s.kb.is_some() || in_trans {
+                    f - s.start
+                } else if s.trans.is_some() {
+                    -1
+                } else {
+                    0
+                },
+            ))
         })
         .collect()
 }

@@ -614,22 +614,12 @@ pub fn palette_names() -> Vec<String> {
 /// 暗い場面の色: 地を darkScene に、字を bg に。差し色は明るい地のときより明るい側を使う
 pub fn dark_variant(p: &Palette) -> Palette {
     let Some(ds) = &p.dark_scene else { return p.clone() };
-    Palette {
-        dark: true,
-        bg: ds.clone(),
-        surface: mix_hex(ds, &p.bg, 0.12),
-        text: p.bg.clone(),
-        text_muted: mix_hex(&p.bg, ds, 0.4),
-        emphasis: p.cargo.clone(),
-        ..p.clone()
-    }
+    Palette { dark: true, bg: ds.clone(), surface: mix_hex(ds, &p.bg, 0.12), text: p.bg.clone(), text_muted: mix_hex(&p.bg, ds, 0.4), emphasis: p.cargo.clone(), ..p.clone() }
 }
 
 fn mix_hex(a: &str, b: &str, t: f64) -> String {
     let ch = |h: &str, i: usize| i64::from_str_radix(&h[1 + i * 2..3 + i * 2], 16).unwrap_or(0) as f64;
-    let v: Vec<String> = (0..3)
-        .map(|i| format!("{:02X}", crate::js::round(ch(a, i) + (ch(b, i) - ch(a, i)) * t) as i64))
-        .collect();
+    let v: Vec<String> = (0..3).map(|i| format!("{:02X}", crate::js::round(ch(a, i) + (ch(b, i) - ch(a, i)) * t) as i64)).collect();
     format!("#{}", v.join(""))
 }
 

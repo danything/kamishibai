@@ -7,7 +7,7 @@ use std::path::Path;
 
 use crate::build::write;
 use crate::edit::{script, voicevox};
-use crate::err::{bail, Ctx, Result};
+use crate::err::{Ctx, Result, bail};
 use crate::js::{fixed, num};
 use crate::tokens::tokens;
 

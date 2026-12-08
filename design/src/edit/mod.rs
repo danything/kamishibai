@@ -8,32 +8,32 @@ pub mod kansai;
 pub mod legibility;
 pub mod loudness;
 pub mod music;
+pub mod overlap;
 pub mod pictures;
 pub mod readings_extra;
-pub mod overlap;
 pub mod reveal;
-pub mod sfx;
 pub mod script;
+pub mod sfx;
 pub mod subs;
 pub mod timeline;
 pub mod voicevox;
 
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Component, Path, PathBuf};
 
 use crate::build::{clean, write};
-use crate::err::{bail, Ctx, Result};
+use crate::err::{Ctx, Result, bail};
 use crate::js::{self, fixed, num, pad, round};
 use crate::raster::{png, render};
 use crate::tokens::{dark_variant, palette, tokens};
-use legibility::{bad_ratio, underlay, MIN_CONTRAST};
+use legibility::{MIN_CONTRAST, bad_ratio, underlay};
 use pictures::{Kind, Slot};
 use script::{PauseKind, Scene};
 use subs::Sub;
 use timeline::{Audio, AudioTrack, Still, Timeline, Track};
-use voicevox::{Silence, SAMPLE_RATE};
+use voicevox::{SAMPLE_RATE, Silence};
 
 pub struct Args {
     pub video: Option<String>,
@@ -85,9 +85,7 @@ pub fn build_dir(nn: &str) -> PathBuf {
 /// 回 NN の台本 (作品のフォルダの NN-*-script.md で、名前の順で最初のもの)
 pub fn script_of(nn: &str) -> Result<PathBuf> {
     let w = work();
-    let Some(f) = list_dir(&w).into_iter().find(|n| n.starts_with(&format!("{nn}-")) && n.ends_with("-script.md")) else {
-        bail!("{}/{nn}-*-script.md が無い", w.display())
-    };
+    let Some(f) = list_dir(&w).into_iter().find(|n| n.starts_with(&format!("{nn}-")) && n.ends_with("-script.md")) else { bail!("{}/{nn}-*-script.md が無い", w.display()) };
     Ok(w.join(f))
 }
 
@@ -409,11 +407,7 @@ pub fn run(a: Args) -> Result<Timeline> {
             if spk_conf.recorded.is_some() {
                 let (have, src) = recorded_voice(&out_dir, &spk_conf, &name, &x.text, &raw)?;
                 let info = voicevox::read_wav_file(&raw.join(&name))?;
-                let sil = if have {
-                    voicevox::silence(&info)
-                } else {
-                    Silence { lead_sec: 0.1, trail_sec: 0.1, longest_gap_sec: 0.0, peak_db: -90.0, all_silent: false }
-                };
+                let sil = if have { voicevox::silence(&info) } else { Silence { lead_sec: 0.1, trail_sec: 0.1, longest_gap_sec: 0.0, peak_db: -90.0, all_silent: false } };
                 recorded_list.push((name.clone(), x.text.clone(), src, have, info.sec));
                 list.push(clips.len());
                 clips.push(Clip {
@@ -450,11 +444,25 @@ pub fn run(a: Args) -> Result<Timeline> {
             if let Some(v) = spk {
                 over.insert("speaker".into(), v.into());
             }
-            if let Some(v) = t.pace.rules.iter().filter(|r| r.video == video && (r.scenes.is_empty() || r.scenes.contains(&scene.id)) && r.contains.as_deref().is_none_or(|c| x.text.contains(c))).filter_map(|r| r.pause_scale).next_back() {
+            if let Some(v) = t
+                .pace
+                .rules
+                .iter()
+                .filter(|r| r.video == video && (r.scenes.is_empty() || r.scenes.contains(&scene.id)) && r.contains.as_deref().is_none_or(|c| x.text.contains(c)))
+                .filter_map(|r| r.pause_scale)
+                .next_back()
+            {
                 over.insert("pauseLengthScale".into(), v.into());
             }
             // つっこみの声をぼそっと (抑揚と大きさ。2026-11-29、持ち主「日本式のツッコミテロップとか効果音とかやすっぽすぎる」)
-            let hit = |f: fn(&crate::tokens::PaceRule) -> Option<f64>| t.pace.rules.iter().filter(|r| r.video == video && (r.scenes.is_empty() || r.scenes.contains(&scene.id)) && r.contains.as_deref().is_none_or(|c| x.text.contains(c))).filter_map(f).next_back();
+            let hit = |f: fn(&crate::tokens::PaceRule) -> Option<f64>| {
+                t.pace
+                    .rules
+                    .iter()
+                    .filter(|r| r.video == video && (r.scenes.is_empty() || r.scenes.contains(&scene.id)) && r.contains.as_deref().is_none_or(|c| x.text.contains(c)))
+                    .filter_map(f)
+                    .next_back()
+            };
             if let Some(v) = hit(|r| r.intonation_scale) {
                 over.insert("intonationScale".into(), v.into());
             }
@@ -473,7 +481,11 @@ pub fn run(a: Args) -> Result<Timeline> {
                 kansai_differs.push((name.clone(), w));
             }
             let (kana, was_reused) = (made_one.kana, made_one.reused);
-            if was_reused { reused += 1 } else { made += 1 }
+            if was_reused {
+                reused += 1
+            } else {
+                made += 1
+            }
             let info = voicevox::read_wav_file(&raw.join(&name))?;
             if info.rate != SAMPLE_RATE || info.channels != 1 {
                 bail!("{name}: {}Hz {}ch (48000Hz 1ch のはず)", info.rate, info.channels);
@@ -639,11 +651,7 @@ pub fn run(a: Args) -> Result<Timeline> {
             }
             for (k, sec) in small.iter().enumerate() {
                 let pool = if rest.is_empty() { &cand } else { &rest };
-                let i = if pool.len() >= small.len() {
-                    pool[(((k as f64 + 0.5) * pool.len() as f64) / small.len() as f64).floor() as usize]
-                } else {
-                    pool[k.min(pool.len() - 1)]
-                };
+                let i = if pool.len() >= small.len() { pool[(((k as f64 + 0.5) * pool.len() as f64) / small.len() as f64).floor() as usize] } else { pool[k.min(pool.len() - 1)] };
                 after[i] += sec;
             }
             if cand.len() < nums.len() {
@@ -658,9 +666,7 @@ pub fn run(a: Args) -> Result<Timeline> {
             let at: Vec<i64> = if pics.len() > 1 && marks.len() == pics.len() {
                 marks[1..].iter().map(|&i| i as i64 - 1).chain([n as i64 - 1]).collect()
             } else {
-                (0..pics.len())
-                    .map(|k| if pics.len() == 1 { n as i64 - 1 } else { (n as i64 - 1).min(round(((k + 1) * n) as f64 / pics.len() as f64) as i64 - 1) })
-                    .collect()
+                (0..pics.len()).map(|k| if pics.len() == 1 { n as i64 - 1 } else { (n as i64 - 1).min(round(((k + 1) * n) as f64 / pics.len() as f64) as i64 - 1) }).collect()
             };
             for (k, sec) in pics.iter().enumerate() {
                 if at[k] >= 0 {
@@ -693,7 +699,13 @@ pub fn run(a: Args) -> Result<Timeline> {
         let need = if k == 0 { 0.0 } else { hold_extra.get(&sc.scenes[k - 1].id).copied().unwrap_or(0.0) };
         let chapter = sc.scenes[k].pauses.iter().any(|p| p.kind == PauseKind::Chapter);
         // 2026-11-28: 長さを 14:30 前後に収めるため、無音は 0.5 秒 (章の前は 1.5 秒) までにし、残りは L カット (2 秒まで) に回す
-        let pause = need.min(if smash_end { 0.0 } else if chapter { 1.5 } else { 0.5 });
+        let pause = need.min(if smash_end {
+            0.0
+        } else if chapter {
+            1.5
+        } else {
+            0.5
+        });
         // 型 3 の間で終わる場面は、落ちのあと次の場面と重ねない (L カットもしない。2026-11-28、持ち主の決定)
         (pause, if chapter || smash_end { 0.0 } else { (need - pause).min(2.0) })
     };
@@ -731,10 +743,12 @@ pub fn run(a: Args) -> Result<Timeline> {
         let smash_at: Vec<Option<usize>> = (0..list.len())
             .map(|j| {
                 let text = clean(&scene.sentences[j].text);
-                scene.smashes.iter().position(|sm| sm.after.as_deref().is_some_and(|a| {
-                    let a = clean(a);
-                    !a.is_empty() && (text.ends_with(&a) || text == a)
-                }))
+                scene.smashes.iter().position(|sm| {
+                    sm.after.as_deref().is_some_and(|a| {
+                        let a = clean(a);
+                        !a.is_empty() && (text.ends_with(&a) || text == a)
+                    })
+                })
             })
             .collect();
         for (i, sm) in scene.smashes.iter().enumerate() {
@@ -1087,7 +1101,9 @@ pub fn run(a: Args) -> Result<Timeline> {
                 let hf = out_dir.join("pictures/digest-heading.png");
                 write(&hf, png(&pictures::digest_heading(title, sub.as_deref())?)?)?;
                 let hl = ff(*hs);
-                stills.push(Still { file: hf, name: format!("ダイジェストの見出し {title}"), track: Track::Chapter, start: a, dur: hl, fade_in: 0, fade_out: 0, motion: None, kb: None, trans: None });
+                stills.push(Still {
+                    file: hf, name: format!("ダイジェストの見出し {title}"), track: Track::Chapter, start: a, dur: hl, fade_in: 0, fade_out: 0, motion: None, kb: None, trans: None
+                });
                 digest_log.push(format!("0. 見出し「{title}」{} ({} 秒)", sub.as_deref().map(|s| format!("「{s}」")).unwrap_or_default(), fixed(*hs, 2)));
                 a += hl;
             }
@@ -1116,23 +1132,46 @@ pub fn run(a: Args) -> Result<Timeline> {
                 if let Some(Some(lb)) = dg.labels.get(i) {
                     let lf = out_dir.join(format!("pictures/digest-tag-{}.png", i + 1));
                     write(&lf, png(&pictures::digest_label(lb)?)?)?;
-                    stills.push(Still { file: lf, name: format!("ダイジェストの札 {lb}"), track: Track::Chapter, start: a, dur: b - a, fade_in: 0, fade_out: if last { ff(0.2) } else { 0 }, motion: None, kb: None, trans: None });
+                    stills.push(Still {
+                        file: lf,
+                        name: format!("ダイジェストの札 {lb}"),
+                        track: Track::Chapter,
+                        start: a,
+                        dur: b - a,
+                        fade_in: 0,
+                        fade_out: if last { ff(0.2) } else { 0 },
+                        motion: None,
+                        kb: None,
+                        trans: None,
+                    });
                 }
                 // 絵の字 (短い字。字幕の列の言葉をカットに順に割り振る)
                 if !dg.words.is_empty() {
                     let w = &dg.words[i * dg.words.len() / dg.cuts.len()];
                     let wf = out_dir.join(format!("pictures/digest-word-{}.png", i + 1));
                     write(&wf, png(&pictures::digest_word(w)?)?)?;
-                    stills.push(Still { file: wf, name: format!("ダイジェストの字 {w}"), track: Track::Chapter, start: a, dur: b - a, fade_in: 0, fade_out: 0, motion: None, kb: None, trans: None });
+                    stills.push(Still {
+                        file: wf, name: format!("ダイジェストの字 {w}"), track: Track::Chapter, start: a, dur: b - a, fade_in: 0, fade_out: 0, motion: None, kb: None, trans: None
+                    });
                 }
                 // 切り抜いたひと言の声と字幕 (本編と同じ板の字幕。カットの終わりで消す)
                 if let Some((vf, samples, phrase, src)) = digest_plan.get(&st.scene).and_then(|p| p.get(i)).and_then(|c| c.voice.clone()) {
                     let vs = a + ff(0.05);
                     let vd = ((samples as f64 / SAMPLE_RATE as f64) * fps).floor() as i64;
-                    audio.push(Audio { file: vf, name: format!("ダイジェスト {} ({})", i + 1, src.replace(".wav", "")), track: AudioTrack::Voice, start: vs, dur: vd, samples, rate: SAMPLE_RATE });
+                    audio.push(Audio {
+                        file: vf, name: format!("ダイジェスト {} ({})", i + 1, src.replace(".wav", "")), track: AudioTrack::Voice, start: vs, dur: vd, samples, rate: SAMPLE_RATE
+                    });
                     let card = subs::written(&phrase, &notation);
                     let wrapped = subs::wrap_card(&card);
-                    subs_v.push(Sub { start: vs, end: (b - 1).max(vs + 1), lines: wrapped.lines, scene: scene.id.clone(), cut_in: true, cut_out: true, speaker: clips.iter().find(|c| c.name == src).map(|c| c.speaker.clone()).unwrap_or_default() });
+                    subs_v.push(Sub {
+                        start: vs,
+                        end: (b - 1).max(vs + 1),
+                        lines: wrapped.lines,
+                        scene: scene.id.clone(),
+                        cut_in: true,
+                        cut_out: true,
+                        speaker: clips.iter().find(|c| c.name == src).map(|c| c.speaker.clone()).unwrap_or_default(),
+                    });
                 }
                 a = b;
             }
@@ -1207,7 +1246,14 @@ pub fn run(a: Args) -> Result<Timeline> {
                     let limit = (if i + 2 < cs.len() { starts[i + 2] } else { rb }) - ff(1.5);
                     let want = (last + hold).min(limit);
                     if want > starts[i + 1] {
-                        hold_log.push(format!("| {} | {} | {} → {} 秒 (次のカットを {} 秒遅らせた) |", scene.id, cs[i].pic, fixed((end_i - last) as f64 / fps, 1), fixed((want - last) as f64 / fps, 1), fixed((want - starts[i + 1]) as f64 / fps, 1)));
+                        hold_log.push(format!(
+                            "| {} | {} | {} → {} 秒 (次のカットを {} 秒遅らせた) |",
+                            scene.id,
+                            cs[i].pic,
+                            fixed((end_i - last) as f64 / fps, 1),
+                            fixed((want - last) as f64 / fps, 1),
+                            fixed((want - starts[i + 1]) as f64 / fps, 1)
+                        ));
                         starts[i + 1] = want;
                     }
                 }
@@ -1231,7 +1277,13 @@ pub fn run(a: Args) -> Result<Timeline> {
                     }
                 }
                 if after < ff(2.0) {
-                    hold_log.push(format!("| {} | {} | まだ {} 秒 (直せなかった: {}) |", scene.id, cs[i].pic, fixed(after as f64 / fps, 1), if i + 1 == cs.len() { "場面の最後のカット" } else { "次のカットがスマッシュカットか、次のカットの時間が足りない" }));
+                    hold_log.push(format!(
+                        "| {} | {} | まだ {} 秒 (直せなかった: {}) |",
+                        scene.id,
+                        cs[i].pic,
+                        fixed(after as f64 / fps, 1),
+                        if i + 1 == cs.len() { "場面の最後のカット" } else { "次のカットがスマッシュカットか、次のカットの時間が足りない" }
+                    ));
                 }
             }
             for (i, c) in cs.iter().enumerate() {
@@ -1260,8 +1312,7 @@ pub fn run(a: Args) -> Result<Timeline> {
             }
         } else if scene.digest.is_none() {
             // スマッシュカット (切る): 切った瞬間に、[切る: …] より後ろに書いた絵 (次: …) へ替える (J カットにしない)
-            let cuts: Vec<(&SmashEvent, &script::Smash)> =
-                events.iter().filter(|e| e.scene == st.scene).map(|e| (e, &scene.smashes[e.index])).filter(|(_, sm)| sm.cut).collect();
+            let cuts: Vec<(&SmashEvent, &script::Smash)> = events.iter().filter(|e| e.scene == st.scene).map(|e| (e, &scene.smashes[e.index])).filter(|(_, sm)| sm.cut).collect();
             let mut a = ra;
             let mut from = 0usize;
             for (e, sm) in &cuts {
@@ -1285,10 +1336,26 @@ pub fn run(a: Args) -> Result<Timeline> {
             let photo = matches!(&sg.slot, Slot::Pic(p) if p.kind == Kind::Photo);
             if sg.kb && photo && len > ff(6.0) {
                 let k = ((len as f64) / ff(5.0) as f64).ceil() as i64;
-                framed_log.push(format!("| {} | {} | {} 秒 → {} カット |", scene.id, js::slice16(&match &sg.slot { Slot::Pic(p) => p.label.clone(), Slot::Placeholder => "仮の絵".into() }, 0, Some(40)), fixed(len as f64 / fps, 1), k));
+                framed_log.push(format!(
+                    "| {} | {} | {} 秒 → {} カット |",
+                    scene.id,
+                    js::slice16(
+                        &match &sg.slot {
+                            Slot::Pic(p) => p.label.clone(),
+                            Slot::Placeholder => "仮の絵".into(),
+                        },
+                        0,
+                        Some(40)
+                    ),
+                    fixed(len as f64 / fps, 1),
+                    k
+                ));
                 for i in 0..k {
                     let (a, b) = (sg.a + len * i / k, sg.a + len * (i + 1) / k);
-                    split_segs.push((Seg { slot: sg.slot.clone(), unmatched: sg.unmatched.clone(), a, b, kb: true, tag: sg.tag.clone(), fade_out: if i + 1 == k { sg.fade_out } else { 0 }, on_top: sg.on_top }, Some(i as usize)));
+                    split_segs.push((
+                        Seg { slot: sg.slot.clone(), unmatched: sg.unmatched.clone(), a, b, kb: true, tag: sg.tag.clone(), fade_out: if i + 1 == k { sg.fade_out } else { 0 }, on_top: sg.on_top },
+                        Some(i as usize),
+                    ));
                 }
             } else {
                 split_segs.push((sg, None));
@@ -1402,7 +1469,11 @@ pub fn run(a: Args) -> Result<Timeline> {
                 let tb2 = std::sync::Arc::new(tb);
                 Some((std::sync::Arc::new(move |c: &crate::svg::Ctx, pr: &[f64]| crate::svg::table_anim(c, &tb2, pr)) as hook::Gen, starts))
             } else if part_id == "bar-compare" {
-                Some((std::sync::Arc::new(|c: &crate::svg::Ctx, pr: &[f64]| crate::svg::bar_compare_anim(c, &crate::scenes::floor_bars(), Some("約 7 倍"), pr.first().copied().unwrap_or(1.0))) as hook::Gen, vec![(ff(0.2), anim_t.bar_grow_sec)]))
+                Some((
+                    std::sync::Arc::new(|c: &crate::svg::Ctx, pr: &[f64]| crate::svg::bar_compare_anim(c, &crate::scenes::floor_bars(), Some("約 7 倍"), pr.first().copied().unwrap_or(1.0)))
+                        as hook::Gen,
+                    vec![(ff(0.2), anim_t.bar_grow_sec)],
+                ))
             } else if let Ok(src) = fs::read_to_string(resolve(&format!("out/svg/{part_id}.svg"))) {
                 // ほかの図: 土台を先に出し、要素 (字) を、読み上げでその字に触れた文の時刻に足す (reveal.rs・reveal/NN.toml)
                 let (base, els) = reveal::split(&src);
@@ -1460,7 +1531,15 @@ pub fn run(a: Args) -> Result<Timeline> {
                                 // 前は区間の中に文が無い行を全部「図と一緒に出す」にしていたので、後のカットで出すはずの要素が前のカットで一瞬出て、カットが替わると消えていた
                                 let later = pos.is_none() && r.sentence > 0 && st.placed.get(r.sentence - 1).is_some_and(|q| q.start + ff(clips[q.clip].sil.lead_sec) >= a1);
                                 // 区間の外の文の「@end+秒」(切ったあとの写真の上の線など): 文の終わり + 秒が区間の中に入るなら、その時刻に出す (2026-11-28)
-                                let raw = if pos.is_none() { r.word.as_deref().filter(|w| w.starts_with("@end")).and_then(word_offset).and_then(|off| st.placed.get(r.sentence.checked_sub(1)?).map(|q| q.start + q.dur - ff(clips[q.clip].sil.trail_sec) + ff(off) - a0)) } else { None };
+                                let raw = if pos.is_none() {
+                                    r.word
+                                        .as_deref()
+                                        .filter(|w| w.starts_with("@end"))
+                                        .and_then(word_offset)
+                                        .and_then(|off| st.placed.get(r.sentence.checked_sub(1)?).map(|q| q.start + q.dur - ff(clips[q.clip].sil.trail_sec) + ff(off) - a0))
+                                } else {
+                                    None
+                                };
                                 let abs = raw.filter(|&x| x > 0 && x < a1 - a0);
                                 let later = (later && abs.is_none()) || raw.is_some_and(|x| x >= a1 - a0);
                                 list.push((pos, r.word.clone(), reveal::Enter::parse(&r.enter), r.sound.clone(), later, abs));
@@ -1493,7 +1572,12 @@ pub fn run(a: Args) -> Result<Timeline> {
                                 scene.id,
                                 js::slice16(&e.name, 0, Some(24)),
                                 match no {
-                                    Some(i) => format!("{} 文目「{}」{}", sents[i].0, js::slice16(&sents[i].1, 0, Some(20)), word.as_deref().filter(|_| !rules.is_empty()).map(|w| format!(" の「{w}」")).unwrap_or_default()),
+                                    Some(i) => format!(
+                                        "{} 文目「{}」{}",
+                                        sents[i].0,
+                                        js::slice16(&sents[i].1, 0, Some(20)),
+                                        word.as_deref().filter(|_| !rules.is_empty()).map(|w| format!(" の「{w}」")).unwrap_or_default()
+                                    ),
                                     None => "図が出た時".into(),
                                 },
                                 enter.name(),
@@ -1532,12 +1616,8 @@ pub fn run(a: Args) -> Result<Timeline> {
                         if enter_at >= a1 - a0 {
                             continue;
                         }
-                        let exit_at = acts[k]
-                            .iter()
-                            .filter(|(_, en)| matches!(en, reveal::Enter::Vanish | reveal::Enter::Out(..)))
-                            .map(|(i, _)| anims[*i].0 + ff(anims[*i].1))
-                            .filter(|&x| x > enter_at)
-                            .min();
+                        let exit_at =
+                            acts[k].iter().filter(|(_, en)| matches!(en, reveal::Enter::Vanish | reveal::Enter::Out(..))).map(|(i, _)| anims[*i].0 + ff(anims[*i].1)).filter(|&x| x > enter_at).min();
                         let end = exit_at.unwrap_or(a1 - a0).min(a1 - a0);
                         if end - enter_at < min_v {
                             flash_log.push(format!(
@@ -1574,10 +1654,24 @@ pub fn run(a: Args) -> Result<Timeline> {
                 Some((draw, anims)) if !sg.on_top => {
                     let pal = palette(None)?;
                     hook::push_anim(&mut stills, &out_dir, &pal, &format!("anim-{part_id}-{}{}", scene.id, sg.tag), draw, a0, a1, &anims, 0, fps)?;
-                    anim_log.push(format!("| {} | {part_id} | {} |", scene.id, if part_id == "bar-compare" { "棒が伸びる".to_string() } else if crate::scenes::table_of(&part_id).is_some() { format!("行を {} 回に分けて出し、答えを数え上げる", anims.len()) } else { format!("要素 {} 個を、読み上げに合わせて足す", anims.len()) }));
+                    anim_log.push(format!(
+                        "| {} | {part_id} | {} |",
+                        scene.id,
+                        if part_id == "bar-compare" {
+                            "棒が伸びる".to_string()
+                        } else if crate::scenes::table_of(&part_id).is_some() {
+                            format!("行を {} 回に分けて出し、答えを数え上げる", anims.len())
+                        } else {
+                            format!("要素 {} 個を、読み上げに合わせて足す", anims.len())
+                        }
+                    ));
                 }
                 _ => {
-                    if sg.on_top { deferred.push(still) } else { stills.push(still) }
+                    if sg.on_top {
+                        deferred.push(still)
+                    } else {
+                        stills.push(still)
+                    }
                 }
             }
             v2.push((a0, a1, file, dim));
@@ -1600,7 +1694,18 @@ pub fn run(a: Args) -> Result<Timeline> {
             write(&lf, png(&pictures::chapter_label(&ch.no, &ch.title)?)?)?;
             let a = st.start + dur - xf;
             if next > a + xf {
-                stills.push(Still { file: lf, name: format!("章の名前 {} {}", ch.no, ch.title), track: Track::Chapter, start: a, dur: next - a, fade_in: xf, fade_out: xf, motion: None, kb: None, trans: None });
+                stills.push(Still {
+                    file: lf,
+                    name: format!("章の名前 {} {}", ch.no, ch.title),
+                    track: Track::Chapter,
+                    start: a,
+                    dur: next - a,
+                    fade_in: xf,
+                    fade_out: xf,
+                    motion: None,
+                    kb: None,
+                    trans: None,
+                });
             }
             // 章のカードへのつなぎ (wipe): 地の色の板が左から右へ横切る。章の頭で板がちょうど画面を覆い、その後ろでカードに替わる (design/motion/01.md §1.1)
             let wn = ff(tokens().motion.anim.wipe_sec).max(2);
@@ -1631,15 +1736,7 @@ pub fn run(a: Args) -> Result<Timeline> {
         }
         for p in &st.placed {
             let c = &clips[p.clip];
-            audio.push(Audio {
-                file: c.file.clone(),
-                name: c.name.trim_end_matches(".wav").into(),
-                track: AudioTrack::Voice,
-                start: p.start,
-                dur: p.dur,
-                samples: c.samples,
-                rate: SAMPLE_RATE,
-            });
+            audio.push(Audio { file: c.file.clone(), name: c.name.trim_end_matches(".wav").into(), track: AudioTrack::Voice, start: p.start, dur: p.dur, samples: c.samples, rate: SAMPLE_RATE });
         }
     }
 
@@ -1703,7 +1800,10 @@ pub fn run(a: Args) -> Result<Timeline> {
     // 場面の後に足す間 (次の edit で使う)。変わったら知らせる
     if hold_extra_new != hold_extra {
         fs::write(&hold_extra_path, serde_json::to_string_pretty(&hold_extra_new).unwrap_or_default())?;
-        println!("出そろってからの長さが足りない場面の後の間を {} か所で直した (hold-extra.json)。もう一度 edit すると入る", hold_extra_new.iter().filter(|(k, v)| hold_extra.get(*k) != Some(*v)).count());
+        println!(
+            "出そろってからの長さが足りない場面の後の間を {} か所で直した (hold-extra.json)。もう一度 edit すると入る",
+            hold_extra_new.iter().filter(|(k, v)| hold_extra.get(*k) != Some(*v)).count()
+        );
     }
     // reveal/NN.toml が無ければ、自動で探した対応を下書きとして書く (手で直したら、次の edit はそれを読む)
     if !reveal_path.exists() && !reveal_auto.is_empty() {
@@ -1743,10 +1843,7 @@ pub fn run(a: Args) -> Result<Timeline> {
         })
         .collect();
     let digest_span = times.iter().find(|st| sc.scenes[st.scene].digest.is_some()).map(|st| (st.start as f64 / fps, st.end as f64 / fps));
-    let mut holes: Vec<music::Hole> = events
-        .iter()
-        .map(|e| music::Hole { from: e.cut_frame as f64 / fps, to: e.resume as f64 / fps, how: sc.scenes[e.scene].smashes[e.index].bgm })
-        .collect();
+    let mut holes: Vec<music::Hole> = events.iter().map(|e| music::Hole { from: e.cut_frame as f64 / fps, to: e.resume as f64 / fps, how: sc.scenes[e.scene].smashes[e.index].bgm }).collect();
     let mv = &t.audio.music;
     let levels = music::Levels {
         open_lufs: t.audio.voice_short_term_lufs + mv.in_pause_db,
@@ -1787,11 +1884,7 @@ pub fn run(a: Args) -> Result<Timeline> {
     if let Some(last) = times.last() {
         play.push((last.end as f64 / fps - 3.0, total as f64 / fps));
     }
-    let digest_voice: Vec<(f64, f64)> = audio
-        .iter()
-        .filter(|a| a.name.starts_with("ダイジェスト"))
-        .map(|a| (a.start as f64 / fps, (a.start + a.dur) as f64 / fps))
-        .collect();
+    let digest_voice: Vec<(f64, f64)> = audio.iter().filter(|a| a.name.starts_with("ダイジェスト")).map(|a| (a.start as f64 / fps, (a.start + a.dur) as f64 / fps)).collect();
     let digest_bgm = digest_span.map(|span| music::DigestBgm { span, fast_bpm: if digest_mode == "fast" { Some(fast_bpm) } else { None }, voice: digest_voice.clone() });
     let mut voiced = voiced;
     voiced.extend(digest_voice.iter().copied());
@@ -1882,7 +1975,13 @@ pub fn run(a: Args) -> Result<Timeline> {
         write(&f, png(&pictures::opening_credit(&text, dark)?)?)?;
         let fade = ff(t.motion.duration.instant);
         stills.push(Still { file: f, name: text.clone(), track: Track::Corner, start: c0, dur, fade_in: 0, fade_out: fade, motion: None, kb: None, trans: None });
-        opening_credit_note = format!("「{}」を {}〜{} 秒、左上に ({})", text.replace('\n', " ／ "), fixed(c0 as f64 / fps, 1), fixed((c0 + dur) as f64 / fps, 1), if dark { "下が暗いので地の色の 70%" } else { "薄い字" });
+        opening_credit_note = format!(
+            "「{}」を {}〜{} 秒、左上に ({})",
+            text.replace('\n', " ／ "),
+            fixed(c0 as f64 / fps, 1),
+            fixed((c0 + dur) as f64 / fps, 1),
+            if dark { "下が暗いので地の色の 70%" } else { "薄い字" }
+        );
     }
 
     // ---- 字幕を焼く (V5 = lane 4。1 枚ずつ透明な PNG) ----------------------------------------
@@ -2000,7 +2099,13 @@ pub fn run(a: Args) -> Result<Timeline> {
                 sub_legibility.push(format!(
                     "字幕 {no} 「{}」 ({}) が {} の上 ({} 秒) で、字の {}% がコントラスト比 {}:1 に届かない (もう一方の色なら {}%)",
                     su.lines.join("／"),
-                    if plated { format!("板の上の{}の字", t.voice.speaker(&su.speaker).name) } else if p.dark { "地の色の字".to_string() } else { "字の色".to_string() },
+                    if plated {
+                        format!("板の上の{}の字", t.voice.speaker(&su.speaker).name)
+                    } else if p.dark {
+                        "地の色の字".to_string()
+                    } else {
+                        "字の色".to_string()
+                    },
                     base_name(&p.file),
                     fixed((p.end - p.start) as f64 / fps, 1),
                     num(round(bad * 100.0)),
@@ -2010,7 +2115,11 @@ pub fn run(a: Args) -> Result<Timeline> {
             }
         }
         for (j, g) in segs.iter().enumerate() {
-            if g.2 { n_dark += 1 } else { n_light += 1 }
+            if g.2 {
+                n_dark += 1
+            } else {
+                n_light += 1
+            }
             let f = out_dir.join(format!("subtitles/sub-{no}{}.png", if g.2 { "-dark" } else { "" }));
             if !f.exists() {
                 write(&f, png(&pictures::subtitle_card_fg(&su.lines, g.2, &ruby, sub_fg(&su.speaker).as_deref(), false)?)?)?;
@@ -2171,7 +2280,18 @@ pub fn run(a: Args) -> Result<Timeline> {
         let ps: Vec<String> = scene
             .pauses
             .iter()
-            .map(|p| format!("{}{}", match p.kind { PauseKind::Chapter => "章", PauseKind::Number => "数", PauseKind::Picture => "絵", PauseKind::Smash => "切" }, num(p.sec)))
+            .map(|p| {
+                format!(
+                    "{}{}",
+                    match p.kind {
+                        PauseKind::Chapter => "章",
+                        PauseKind::Number => "数",
+                        PauseKind::Picture => "絵",
+                        PauseKind::Smash => "切",
+                    },
+                    num(p.sec)
+                )
+            })
             .collect();
         rep.push(format!(
             "| {} | {} | {} | {} | {bold}{}{}{bold} | {} | {} | {} |",
@@ -2205,11 +2325,7 @@ pub fn run(a: Args) -> Result<Timeline> {
     rep.extend(["## 読みの置き換え (台本の「読みの注意」)", ""].map(String::from));
     rep.extend(used.iter().map(|(k, n)| format!("- {k} ({n} か所)")));
     rep.extend(sc.reading_skipped.iter().map(|r| format!("- 置き換えなし: {} | {} ({})", r.surface, r.reading, r.why)));
-    rep.extend(
-        readings_extra::EXTRA_READINGS
-            .iter()
-            .map(|e| format!("- 道具の側で足した読み (src/edit/readings_extra.rs。台本の表に足してほしい): {} → {} — {}", e.surface, e.reading, e.found)),
-    );
+    rep.extend(readings_extra::EXTRA_READINGS.iter().map(|e| format!("- 道具の側で足した読み (src/edit/readings_extra.rs。台本の表に足してほしい): {} → {} — {}", e.surface, e.reading, e.found)));
     rep.extend(readings_extra::UNSURE.iter().map(|(w, q)| format!("- **要確認** (読みのまま): {w} — {q}")));
     rep.push(String::new());
     rep.extend(["## 間の置き場所 (自動。編集で動かしてよい)", ""].map(String::from));
@@ -2237,7 +2353,14 @@ pub fn run(a: Args) -> Result<Timeline> {
     for st in &times {
         let (ra, rb) = region(st.scene);
         let len = sec(st.end - st.start);
-        let v: f64 = st.placed.iter().map(|p| { let c = &clips[p.clip]; (c.sec - c.sil.lead_sec - c.sil.trail_sec).max(0.0) }).sum();
+        let v: f64 = st
+            .placed
+            .iter()
+            .map(|p| {
+                let c = &clips[p.clip];
+                (c.sec - c.sil.lead_sec - c.sil.trail_sec).max(0.0)
+            })
+            .sum();
         let mut starts: Vec<i64> = tl.stills.iter().filter(|s| s.track == Track::Picture && s.start >= ra && s.start < rb).map(|s| s.start).collect();
         starts.sort();
         starts.dedup();
@@ -2323,7 +2446,11 @@ pub fn run(a: Args) -> Result<Timeline> {
             fixed(sec(e.resume - e.cut_frame), 2),
             mmss(sec(e.cut_frame)),
             mmss(sec(e.resume)),
-            match sm.bgm { script::SmashBgm::Stop => "を止める", script::SmashBgm::Low => "を大きく下げる", script::SmashBgm::Soft => "を少し下げる" },
+            match sm.bgm {
+                script::SmashBgm::Stop => "を止める",
+                script::SmashBgm::Low => "を大きく下げる",
+                script::SmashBgm::Soft => "を少し下げる",
+            },
             sm.next.as_ref().map(|n| format!("・次の絵: {}", js::slice16(n, 0, Some(50)))).unwrap_or_default()
         ));
     }
@@ -2346,11 +2473,7 @@ pub fn run(a: Args) -> Result<Timeline> {
     rep.extend(["## BGM", ""].map(String::from));
     rep.push(format!("- `music/bgm.wav` (A2)。{bgm_note}"));
     rep.push("- 外から落とした曲は使っていない。`src/edit/music.rs` がサイン波のパッド・キック・ベース・ハイハットをコードで作る".into());
-    rep.push(format!(
-        "- 流すのは要所だけ (tokens の audio.music.play の場面・章のカードの前後 {} 秒・場面 0・終わりの画面)。入りと抜けは {} 秒",
-        num(mv.chapter_pad_sec),
-        num(mv.fade_sec)
-    ));
+    rep.push(format!("- 流すのは要所だけ (tokens の audio.music.play の場面・章のカードの前後 {} 秒・場面 0・終わりの画面)。入りと抜けは {} 秒", num(mv.chapter_pad_sec), num(mv.fade_sec)));
     rep.extend(["", "| # | 場面 | BGM |", "|---|---|---|"].map(String::from));
     rep.extend(bgm_rows.iter().cloned());
     rep.push(String::new());
@@ -2421,17 +2544,30 @@ pub fn run(a: Args) -> Result<Timeline> {
             let voice = if sp.recorded.is_some() {
                 "録った声 (VOICEVOX で作らない)".to_string()
             } else {
-                format!("VOICEVOX の ID {}{}", sp.speaker_id.unwrap_or(t.voice.speaker_id), if sp.preset.is_empty() { String::new() } else { format!("・{}", js::json(&Value::Object(sp.preset.clone()), 0)) })
+                format!(
+                    "VOICEVOX の ID {}{}",
+                    sp.speaker_id.unwrap_or(t.voice.speaker_id),
+                    if sp.preset.is_empty() { String::new() } else { format!("・{}", js::json(&Value::Object(sp.preset.clone()), 0)) }
+                )
             };
             let color = sp.subtitle_color.clone().map(|r| format!("字幕の色 {r} ({})", pal_now.role(&r).unwrap_or("?"))).unwrap_or_else(|| format!("字幕の色 板の上の明るい字 ({dark})"));
-            rep.push(format!("- {} (`{k}`): {n} 文・{} 秒・字幕 {} 枚・{voice}・{color}", if sp.name.is_empty() { k.clone() } else { sp.name.clone() }, fixed(*sec, 1), speaker_subs.get(k).copied().unwrap_or(0)));
+            rep.push(format!(
+                "- {} (`{k}`): {n} 文・{} 秒・字幕 {} 枚・{voice}・{color}",
+                if sp.name.is_empty() { k.clone() } else { sp.name.clone() },
+                fixed(*sec, 1),
+                speaker_subs.get(k).copied().unwrap_or(0)
+            ));
         }
         for (name, text, src, have, sec) in &recorded_list {
             let rel = src.strip_prefix(&out_dir).map(|p| p.display().to_string()).unwrap_or(src.display().to_string());
             rep.push(format!(
                 "- 録った声 {}「{text}」: {} ({} 秒)",
                 name.replace(".wav", ""),
-                if *have { format!("`build/{video}/{rel}` を使った") } else { format!("**まだ無い**。仮の無音を置いた。録ったら `build/{video}/{rel}` に置いて edit し直す") },
+                if *have {
+                    format!("`build/{video}/{rel}` を使った")
+                } else {
+                    format!("**まだ無い**。仮の無音を置いた。録ったら `build/{video}/{rel}` に置いて edit し直す")
+                },
                 fixed(*sec, 2)
             ));
         }
@@ -2443,17 +2579,17 @@ pub fn run(a: Args) -> Result<Timeline> {
         palette(None)?.dark_scene.unwrap_or_default(),
         num(round(t.color.opacity.photo_dim * 100.0))
     ));
-    rep.push(format!(
-        "- 白い書類の写真 (明るく色の薄い点が写真の {}% 以上) は暗くすると書類に見えなくなるので暗くせず、字の色を点ごとに測って選ぶ",
-        num(round(pictures::PAPER_LIMIT * 100.0))
-    ));
+    rep.push(format!("- 白い書類の写真 (明るく色の薄い点が写真の {}% 以上) は暗くすると書類に見えなくなるので暗くせず、字の色を点ごとに測って選ぶ", num(round(pictures::PAPER_LIMIT * 100.0))));
     for f in &photo_order {
         let i = &photo_cache[f];
         rep.push(format!(
             "  - {}: 明るく色の薄い点 {}% → {}",
             base_name(f),
             num(round(i.paper * 100.0)),
-            match &i.dim { Some(d) => format!("暗くした ({})", base_name(d)), None => format!("書類なので暗くしない ({})", base_name(&i.plain)) }
+            match &i.dim {
+                Some(d) => format!("暗くした ({})", base_name(d)),
+                None => format!("書類なので暗くしない ({})", base_name(&i.plain)),
+            }
         ));
     }
     if photo_order.is_empty() {
@@ -2482,7 +2618,11 @@ pub fn run(a: Args) -> Result<Timeline> {
         num(loud.after.i),
         num(loud.after.tp),
         num(loud.after.lra),
-        if loud.kind == "linear" { "一定の利得 (linear)".to_string() } else { format!("{}: 上げるとピークが目標を超えるので、loudnorm がゆっくり利得を動かして抑えた", loud.kind) }
+        if loud.kind == "linear" {
+            "一定の利得 (linear)".to_string()
+        } else {
+            format!("{}: 上げるとピークが目標を超えるので、loudnorm がゆっくり利得を動かして抑えた", loud.kind)
+        }
     ));
     if loud.length_fixed != 0 {
         rep.push(format!("- loudnorm の後の全体の長さが {} サンプル違ったので、後ろを詰めるか足して元の長さにした", loud.length_fixed));
@@ -2500,16 +2640,14 @@ pub fn run(a: Args) -> Result<Timeline> {
         fixed(mx(&|c| c.sil.longest_gap_sec), 2),
         fixed(mx(&|c| c.sil.peak_db), 1)
     ));
-    let odd: Vec<&Clip> = clips
-        .iter()
-        .filter(|c| c.sil.all_silent || c.sil.lead_sec > 0.3 || c.sil.trail_sec > 0.3 || c.sil.longest_gap_sec > 1.2 || c.sil.peak_db > -0.5)
-        .collect();
+    let odd: Vec<&Clip> = clips.iter().filter(|c| c.sil.all_silent || c.sil.lead_sec > 0.3 || c.sil.trail_sec > 0.3 || c.sil.longest_gap_sec > 1.2 || c.sil.peak_db > -0.5).collect();
     if odd.is_empty() {
         rep.push("- 目立つもの (無音だけ・頭やお尻が 0.3 秒超・中に 1.2 秒超の無音・割れ) は無い".into());
     } else {
-        rep.extend(odd.iter().map(|c| {
-            format!("- 目立つもの: {} 頭 {} / お尻 {} / 中 {} 秒・ピーク {} dB", c.name, num(c.sil.lead_sec), num(c.sil.trail_sec), num(c.sil.longest_gap_sec), fixed(c.sil.peak_db, 1))
-        }));
+        rep.extend(
+            odd.iter()
+                .map(|c| format!("- 目立つもの: {} 頭 {} / お尻 {} / 中 {} 秒・ピーク {} dB", c.name, num(c.sil.lead_sec), num(c.sil.trail_sec), num(c.sil.longest_gap_sec), fixed(c.sil.peak_db, 1))),
+        );
     }
     rep.push(String::new());
     rep.extend(["## アクセント", ""].map(String::from));
@@ -2519,7 +2657,10 @@ pub fn run(a: Args) -> Result<Timeline> {
         if standard_kept.is_empty() {
             rep.push("- 標準語のままにした文は無い".into());
         } else {
-            rep.push("- 標準語のままにした文 (TSV の句と VOICEVOX の句が合わない。台本の文が変わったときなど。TSV のその文の行を直す。draft.ps1 は TSV を全部上書きするので、型を直したあとは流さない):".into());
+            rep.push(
+                "- 標準語のままにした文 (TSV の句と VOICEVOX の句が合わない。台本の文が変わったときなど。TSV のその文の行を直す。draft.ps1 は TSV を全部上書きするので、型を直したあとは流さない):"
+                    .into(),
+            );
             rep.extend(standard_kept.iter().map(|(n, w)| format!("  - {}: {w}", n.replace(".wav", ""))));
         }
         if !tamed_all.is_empty() {
@@ -2561,14 +2702,7 @@ pub fn run(a: Args) -> Result<Timeline> {
     rep.push(String::new());
     rep.extend(["## 読み (VOICEVOX が読んだ仮名。アクセントの印は東京式のまま外した)", "", "| 声 | 秒 | 台本の文 | 読ませた文 (置き換えのあと) | 読み |", "|---|---|---|---|---|"].map(String::from));
     for c in &clips {
-        rep.push(format!(
-            "| {} | {} | {} | {} | {} |",
-            c.name.replace(".wav", ""),
-            fixed(c.sec, 2),
-            c.text,
-            if c.speak == c.text { "〃" } else { &c.speak },
-            plain_kana(&c.kana)
-        ));
+        rep.push(format!("| {} | {} | {} | {} | {} |", c.name.replace(".wav", ""), fixed(c.sec, 2), c.text, if c.speak == c.text { "〃" } else { &c.speak }, plain_kana(&c.kana)));
     }
     write(out_dir.join("readings.md"), rep.join("\n") + "\n")?;
 

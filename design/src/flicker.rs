@@ -56,11 +56,8 @@ fn bbox(a: &[u8], b: &[u8]) -> (usize, usize, usize, usize) {
 
 /// MP4 を調べる。max_len はコマの数 (これより長く出ていたものは数えない)
 pub fn scan(mp4: &Path, max_len: usize) -> Result<(Vec<Flash>, i64, f64)> {
-    let probe = Command::new("ffprobe")
-        .args(["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0"])
-        .arg(mp4)
-        .output()
-        .ctx(|| "ffprobe を起こせない".into())?;
+    let probe =
+        Command::new("ffprobe").args(["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0"]).arg(mp4).output().ctx(|| "ffprobe を起こせない".into())?;
     let rate = String::from_utf8_lossy(&probe.stdout).trim().to_string();
     let fps = match rate.split_once('/') {
         Some((a, b)) => a.parse::<f64>().unwrap_or(60.0) / b.parse::<f64>().unwrap_or(1.0),
@@ -150,12 +147,7 @@ pub fn report(mp4: &Path, dir: &Path, max_sec: f64, tl: Option<&Timeline>) -> Re
     let mut rep = vec![
         format!("# チラつきの候補 ({})", mp4.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()),
         String::new(),
-        format!(
-            "- 調べたコマ {frames} ({} 秒)。{} 秒より短く出て、出る前と同じ絵に戻ったもの (字幕の帯は除く): **{} か所**",
-            fixed(frames as f64 / fps, 1),
-            fixed(max_sec, 2),
-            found.len()
-        ),
+        format!("- 調べたコマ {frames} ({} 秒)。{} 秒より短く出て、出る前と同じ絵に戻ったもの (字幕の帯は除く): **{} か所**", fixed(frames as f64 / fps, 1), fixed(max_sec, 2), found.len()),
         "- 静止画は flicker/ (NNN-a = 出る前・NNN-b = 出ている間・NNN-c = 消えたあと。960×540)".into(),
         String::new(),
         "| # | 時刻 (秒) | 長さ (秒) | 箱 (x0,y0)-(x1,y1) | 違った画素 | その時に出ていた絵 |".into(),
@@ -180,18 +172,7 @@ pub fn report(mp4: &Path, dir: &Path, max_sec: f64, tl: Option<&Timeline>) -> Re
                 v.join("・")
             })
             .unwrap_or_else(|| "—".into());
-        rep.push(format!(
-            "| {} | {} | {} | ({},{})-({},{}) | {} | {} |",
-            i + 1,
-            fixed(a, 2),
-            fixed(b - a, 2),
-            f.bbox.0,
-            f.bbox.1,
-            f.bbox.2,
-            f.bbox.3,
-            f.pixels,
-            names
-        ));
+        rep.push(format!("| {} | {} | {} | ({},{})-({},{}) | {} | {} |", i + 1, fixed(a, 2), fixed(b - a, 2), f.bbox.0, f.bbox.1, f.bbox.2, f.bbox.3, f.pixels, names));
     }
     std::fs::write(dir.join("flicker.md"), rep.join("\n") + "\n")?;
     println!("チラつきの候補: {} か所 ({})", found.len(), dir.join("flicker.md").display());

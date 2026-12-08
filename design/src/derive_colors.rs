@@ -5,7 +5,7 @@
 //!   暗い場面 (写真を暗くして字を載せる所) の地は darkScene の 1 色だけ。
 use serde_json::{Map, Value};
 
-use crate::color::{blend, contrast, hex_to_oklch, mix, oklch_to_hex, Lch};
+use crate::color::{Lch, blend, contrast, hex_to_oklch, mix, oklch_to_hex};
 use crate::err::{Ctx, Result};
 use crate::js::{fixed, json, num, round};
 use crate::tokens::TOKENS_PATH;
@@ -13,15 +13,8 @@ use crate::tokens::TOKENS_PATH;
 /// マンセル値 → sRGB は munsell.js 1.1.7 (MPL-2.0) の munsellToHex で一度だけ計算して固定した (2026-11-22)。
 /// 新しいマンセル値を足すときは、計算してここに足す (依存には入れない。一度だけ):
 ///   wslc run --rm oven/bun:1 sh -c 'cd /tmp && bun add munsell@latest >/dev/null && bun -e "import {munsellToHex as m} from \"munsell\"; console.log(m(\"5Y 9.2/0.9\").toUpperCase())"'
-const MUNSELL_HEX: &[(&str, &str)] = &[
-    ("5Y 9.2/0.9", "#EDE9DA"),
-    ("2.5Y 8.6/1.2", "#DFD7C7"),
-    ("7.5PB 2.4/7", "#2F3567"),
-    ("7.5PB 6.4/5", "#959CBF"),
-    ("7.5Y 8/12", "#DFCA00"),
-    ("8.75R 5/12", "#CE5034"),
-    ("2.5PB 4.5/10", "#0072AF"),
-];
+const MUNSELL_HEX: &[(&str, &str)] =
+    &[("5Y 9.2/0.9", "#EDE9DA"), ("2.5Y 8.6/1.2", "#DFD7C7"), ("7.5PB 2.4/7", "#2F3567"), ("7.5PB 6.4/5", "#959CBF"), ("7.5Y 8/12", "#DFCA00"), ("8.75R 5/12", "#CE5034"), ("2.5PB 4.5/10", "#0072AF")];
 
 #[derive(Clone, Copy)]
 enum Src {

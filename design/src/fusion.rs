@@ -9,7 +9,7 @@
 //! - 座標は 0〜1 (左下が原点)。Text+ の Size は画像の幅に対する割合 (マニュアルの Text+ の節)
 use crate::color::hex_to_rgb;
 use crate::js::{num, round as jround};
-use crate::tokens::{bezier, frames, tokens, Palette};
+use crate::tokens::{Palette, bezier, frames, tokens};
 
 fn w() -> f64 {
     tokens().video.width
@@ -336,21 +336,7 @@ fn color_inputs<'a>(op: &'a str, label: &'a str, hex: &str, g: u32) -> Vec<Expos
 
 #[allow(clippy::too_many_arguments)]
 fn tp<'a>(name: &'a str, text: &'a str, px: f64, bold: bool, color: &'a str, tracking: f64, align: Align, opacity: &'a str, center: [f64; 2]) -> TextPlus<'a> {
-    TextPlus {
-        name,
-        text,
-        px,
-        bold,
-        color,
-        tracking,
-        line_height: None,
-        align,
-        opacity_spline: Some(opacity),
-        extra: vec![],
-        user_controls: None,
-        center,
-        expression: None,
-    }
+    TextPlus { name, text, px, bold, color, tracking, line_height: None, align, opacity_spline: Some(opacity), extra: vec![], user_controls: None, center, expression: None }
 }
 
 // ---- テンプレート ----------------------------------------------------------------
@@ -416,15 +402,7 @@ pub fn lower_third(p: &Palette) -> String {
     let tools = vec![
         blank(),
         spline("BarOpacity", &opacity_keys(0.0, &t, sec("stroke"))),
-        shape(Shape {
-            name: "Bar",
-            color: &p.emphasis,
-            center: Val::N(nx(x + tk.stroke.emphasis / 2.0)),
-            cy: bar_cy,
-            w: Val::N(round(tk.stroke.emphasis / w(), 5)),
-            h: bar_h,
-            radius_px: 0.0,
-        }),
+        shape(Shape { name: "Bar", color: &p.emphasis, center: Val::N(nx(x + tk.stroke.emphasis / 2.0)), cy: bar_cy, w: Val::N(round(tk.stroke.emphasis / w(), 5)), h: bar_h, radius_px: 0.0 }),
         spline("LabelOpacity", &opacity_keys(d, &t, sec("enter"))),
         text_plus(tp("Label", "出典", lab.size, false, &p.text_muted, lab.tracking, Align::Left, "LabelOpacity", [nx(x + 28.0), lab_y])),
         spline("LabelY", &rise_keys(d, 0.5)),
@@ -456,10 +434,7 @@ pub fn subtitle(p: &Palette) -> String {
     let cy = ny(tk.subtitle.position.bottom - block_h / 2.0);
     let tools = vec![
         spline("SubOpacity", &[k(0.0, 0.0), k(in_f, 1.0), k(len - in_f, 1.0), k(len, 0.0)]),
-        text_plus(TextPlus {
-            line_height: Some(s.line_height),
-            ..tp("Sub", "荷物の床が\n人の床より広い", s.size, false, &p.text, s.tracking, Align::Center, "SubOpacity", [0.5, cy])
-        }),
+        text_plus(TextPlus { line_height: Some(s.line_height), ..tp("Sub", "荷物の床が\n人の床より広い", s.size, false, &p.text, s.tracking, Align::Center, "SubOpacity", [0.5, cy]) }),
         stretcher("Sub", in_f + 1.0, len - in_f, len),
     ];
     let mut exposed = text_inputs("Sub", "字幕");
@@ -507,11 +482,7 @@ pub fn count_up(p: &Palette) -> String {
         spline("CountProgress", &[ke(0.0, 0.0, "enter"), k(count_frames, 1.0)]),
         spline("CountOpacity", &opacity_keys(0.0, &t, sec("enter"))),
         text_plus(TextPlus {
-            extra: vec![
-                "From = Input { Value = 0, }".into(),
-                "To = Input { Value = 35425, }".into(),
-                "Progress = Input { SourceOp = \"CountProgress\", Source = \"Value\", }".into(),
-            ],
+            extra: vec!["From = Input { Value = 0, }".into(), "To = Input { Value = 35425, }".into(), "Progress = Input { SourceOp = \"CountProgress\", Source = \"Value\", }".into()],
             user_controls: Some(uc),
             expression: Some(expr.into()),
             ..tp("Count", "35,425", big.size, true, &p.emphasis, 0.0, Align::Right, "CountOpacity", [anchor_x, cy])

@@ -161,11 +161,7 @@ impl Geo {
         if bold {
             s = s.weight(Weight::Bold);
         }
-        if i > 0 {
-            svg_text(self.right(i), y, v, &s, &tf(fill).anchor(Anchor::End).tabular())
-        } else {
-            svg_text(self.col_x(0), y, v, &s, &tf(fill))
-        }
+        if i > 0 { svg_text(self.right(i), y, v, &s, &tf(fill).anchor(Anchor::End).tabular()) } else { svg_text(self.col_x(0), y, v, &s, &tf(fill)) }
     }
     /// 枠と見出しの行・見出しの下の線・単位
     fn frame(&self, c: &Ctx, a: &Table) -> String {

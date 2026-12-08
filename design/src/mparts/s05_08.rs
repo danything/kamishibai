@@ -156,21 +156,15 @@ pub(crate) fn fp_line_label(c: &Ctx) -> String {
 /// 席の真下の人の床 (青) と、その上の席の線
 pub(crate) fn fp_people_under(c: &Ctx) -> String {
     let p = c.p;
-    [
-        rect(xf(SEAT_FRONT + 455.0), yf(160.0), 455.0 * K, 510.0 * K, RectOpts { fill: Some(&p.people), rx: Some(4.0), ..Default::default() }),
-        seat_rect(c, SEAT_FRONT, 160.0, 510.0, "none", false),
-    ]
-    .join("\n")
+    [rect(xf(SEAT_FRONT + 455.0), yf(160.0), 455.0 * K, 510.0 * K, RectOpts { fill: Some(&p.people), rx: Some(4.0), ..Default::default() }), seat_rect(c, SEAT_FRONT, 160.0, 510.0, "none", false)]
+        .join("\n")
 }
 
 /// 前 25cm の帯と寸法「250」
 pub(crate) fn fp_people_front(c: &Ctx) -> String {
     let p = c.p;
-    [
-        rect(xf(SEAT_FRONT), yf(160.0), 250.0 * K, 510.0 * K, RectOpts { fill: Some(&p.people), rx: Some(0.0), ..Default::default() }),
-        dim_h(c, xf(SEAT_FRONT), xf(BAND_FRONT), Y0 - 22.0, "250"),
-    ]
-    .join("\n")
+    [rect(xf(SEAT_FRONT), yf(160.0), 250.0 * K, 510.0 * K, RectOpts { fill: Some(&p.people), rx: Some(0.0), ..Default::default() }), dim_h(c, xf(SEAT_FRONT), xf(BAND_FRONT), Y0 - 22.0, "250")]
+        .join("\n")
 }
 
 pub(crate) fn fp_callout_seat(c: &Ctx) -> String {
@@ -362,13 +356,7 @@ const B5_SHIFT: f64 = -560.0;
 const D5_ROW_TEXT: &str = "荷物と人の場所の決まり";
 
 /// 読んだ決まり (名前と、その中身の短い説明)。読み上げの順
-const LAWS: [(&str, &str); 5] = [
-    ("法律", "道路運送車両法"),
-    ("政令", "施行令"),
-    ("省令", "保安基準・施行規則"),
-    ("通達", "用途等の区分"),
-    ("審査事務規程", "NALTEC"),
-];
+const LAWS: [(&str, &str); 5] = [("法律", "道路運送車両法"), ("政令", "施行令"), ("省令", "保安基準・施行規則"), ("通達", "用途等の区分"), ("審査事務規程", "NALTEC")];
 /// 札の積み (x, 一番上の y, 幅, 高さ, 間隔)
 const LAW_X: f64 = 800.0;
 const LAW_Y: f64 = 170.0;

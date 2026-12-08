@@ -59,7 +59,7 @@ cd /d/danything/kamishibai/design
 ./run.sh build --fps 30         # タイムラインが 60fps 以外のとき (既定は 60)
 ./run.sh edit 01      # 台本から声・字幕・FCPXML (下)
 ./run.sh render 01    # edit と同じものを作り、MP4 も書く (下)
-./run.sh check        # cargo clippy (警告も止める) と cargo test
+./run.sh check        # cargo fmt --check・cargo clippy (警告も止める)・cargo test
 ./run.sh derive-colors  # 色の候補を出典から作り直し、tokens.json の color.palettes を書き換える
 ./run.sh shell        # rust のイメージの中に入る (cargo を手で動かすとき)
 ```
