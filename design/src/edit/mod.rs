@@ -370,8 +370,8 @@ pub fn run(a: Args) -> Result<Timeline> {
     // render が書いた MP4 は消さない (書き直すのに数分かかる。台本を直したら render し直す)
     for n in list_dir(&out_dir) {
         let p = out_dir.join(&n);
-        // hold-extra.json (場面の後に足す間。前の edit が書いたもの) も消さない
-        if !p.is_dir() && !n.ends_with(".mp4") && n != "hold-extra.json" {
+        // 前の edit・render・upload が書いた次のものも消さない: hold-extra.json (場面の後に足す間)・youtube.json (upload の記録)・flicker.md (チラつきの検査)
+        if !p.is_dir() && !n.ends_with(".mp4") && !["hold-extra.json", "youtube.json", "flicker.md"].contains(&n.as_str()) {
             fs::remove_file(&p)?;
         }
     }
