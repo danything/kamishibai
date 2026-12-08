@@ -1,4 +1,4 @@
-//! 字体のファイルから、字の幅と高さの目安だけを読む (skrifa。resvg 0.50 の中の usvg も同じ skrifa で字体を読む)。
+//! 字体のファイルから、字の幅と高さの目安だけを読む (skrifa。resvg 0.51 の中の usvg も同じ skrifa で字体を読む)。
 //! 読む表: head (unitsPerEm)・hhea (ascent・descent)・OS/2 (capHeight・xHeight)・cmap (字 → 字形)・hmtx (送り幅)。
 //! GSUB/GPOS (字の置き換え・詰め) は読まない。1 字ずつの送り幅だけで足りる (text.rs の measure は 1 字ずつ足す)。
 use regex::Regex;

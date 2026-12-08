@@ -21,7 +21,7 @@ WORK="${KAMISHIBAI_WORK:-delica}"
 # 写真 (個人の情報。git に入れない)。既定は <作品>/storyboard-photos。別の場所なら PHOTOS=C:/… で渡す
 PHOTOS="${PHOTOS:-$(cd "$HERE/../$WORK/storyboard-photos" 2>/dev/null && (pwd -W 2>/dev/null || pwd) || echo "")}"
 # 版を上げたら、ここと Dockerfile の ARG と rust-toolchain.toml をそろえる
-RUST_VERSION="1.100.0"
+RUST_VERSION="1.100.1"
 FFMPEG_VERSION="9.1"
 RUST_IMAGE="rust:${RUST_VERSION}-trixie"
 VOICEVOX_IMAGE="voicevox/voicevox_engine:cpu-0.26.2"
