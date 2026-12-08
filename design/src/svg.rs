@@ -303,11 +303,30 @@ fn subtitle_lines(c: &Ctx, text: &str, ruby: &[(String, String)]) -> Part {
     subtitle_lines_with(c, text, ruby, None, true)
 }
 
+/// ルビの無い字幕 n 行の、行のベースライン (上から) と、ベースラインから板 (板が無ければ字) の上の端・下の端までの長さ。
+/// subtitle_lines_with と同じ置き方 (最後の行の下の端を subtitle.position.bottom に・板と板の間は 4px 以上)。目安と Fusion のテンプレートが使う
+pub fn subtitle_rows(n: usize) -> (Vec<f64>, f64, f64) {
+    let t = tokens();
+    let s = crate::tokens::sub_style();
+    let m = metrics(&s);
+    let pad_y = crate::tokens::sub_plate().map(|pl| pl.pad_y_em * s.size).unwrap_or(0.0);
+    let (above, below) = (s.size * 0.88 + pad_y, m.descent + pad_y);
+    let step = s.size * s.line_height;
+    let n = n.max(1);
+    let mut bases = vec![0.0; n];
+    bases[n - 1] = t.subtitle.position.bottom - m.descent;
+    for i in (0..n - 1).rev() {
+        bases[i] = bases[i + 1] - step.max(below + 4.0 + above);
+    }
+    (bases, above, below)
+}
+
 /// 板つきの字幕で、字の色を替える (話者ごとの字幕の色。2026-11-30)。plates = false なら板と影を描かない (字の点だけ。読めるかを測るとき)
 pub fn subtitle_lines_with(c: &Ctx, text: &str, ruby: &[(String, String)], fg_over: Option<&str>, plates_on: bool) -> Part {
     let t = tokens();
     let Some(pl) = crate::tokens::sub_plate() else { return subtitle(c, text) };
-    let base_p = crate::tokens::palette(None).unwrap_or_else(|_| c.p.clone());
+    // 板と字の色は、その絵の色の候補 (暗い場面の変種でも元の候補) から取る。暗い場面でも板は同じ
+    let base_p = crate::tokens::palette(Some(&c.p.name)).unwrap_or_else(|_| c.p.clone());
     let plate_fill = base_p.dark_scene.clone().unwrap_or(base_p.text.clone());
     let fg = fg_over.map(String::from).unwrap_or_else(|| crate::tokens::dark_variant(&base_p).text);
     let s = crate::tokens::sub_style();
@@ -1036,11 +1055,16 @@ pub fn guides(c: &Ctx) -> Part {
     }
     // 字幕の場所
     let sub = &t.subtitle.position;
-    let s = type_style("md");
-    let sub_w = t.subtitle.max_chars_per_line as f64 * s.size;
-    let sub_h = s.size * s.line_height * (t.subtitle.max_lines as f64 - 1.0) + s.size;
-    parts.push(rect(sub.x - sub_w / 2.0, sub.bottom - sub_h, sub_w, sub_h, RectOpts { stroke: Some(&p.cargo), sw: Some(2.0), rx: Some(0.0), dash: Some("6 6"), ..Default::default() }));
-    parts.push(svg_text(sub.x - sub_w / 2.0, sub.bottom - sub_h - 12.0, "字幕 (13 字 × 2 行)", &ts, &tf(&p.cargo)));
+    // 字幕の字 (subtitle.size) で 1 行の字数 × 行の数。板があれば板の外側まで (ルビの無い行)
+    let s = crate::tokens::sub_style();
+    let pad_x = crate::tokens::sub_plate().map(|pl| pl.pad_x_em * s.size).unwrap_or(0.0);
+    let (bases, above, below) = subtitle_rows(t.subtitle.max_lines);
+    let sub_w = t.subtitle.max_chars_per_line as f64 * s.size + pad_x * 2.0;
+    let (sub_top, sub_bottom) = (bases[0] - above, bases[bases.len() - 1] + below);
+    let sub_h = sub_bottom - sub_top;
+    parts.push(rect(sub.x - sub_w / 2.0, sub_top, sub_w, sub_h, RectOpts { stroke: Some(&p.cargo), sw: Some(2.0), rx: Some(0.0), dash: Some("6 6"), ..Default::default() }));
+    let label = format!("字幕 ({} 字 × {} 行・{}px)", t.subtitle.max_chars_per_line, t.subtitle.max_lines, num(s.size));
+    parts.push(svg_text(sub.x - sub_w / 2.0, sub_top - 12.0, &label, &ts, &tf(&p.cargo)));
     Part::body(parts.join("\n"))
 }
 

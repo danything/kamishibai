@@ -422,24 +422,50 @@ pub fn lower_third(p: &Palette) -> String {
     group("DoaLowerThird", &exposed, "Stretch", &tools)
 }
 
-/// 字幕: 下の中央。0.1 秒で出て 0.1 秒で消える。2 行までは改行で
+/// 字幕: 下の中央。0.1 秒で出て 0.1 秒で消える。2 行までは改行で。字は字幕の大きさ (subtitle.size)。
+/// 板 (subtitle.plate) があれば、見本の文の行ごとに角丸の板を敷き、字は板の上の明るい色にする (edit の字幕と同じ置き方)。
+/// 板の幅は見本の文に合わせてあるので、文を替えたら板の幅 (Plate1・Plate2 の Width) も直す
 pub fn subtitle(p: &Palette) -> String {
-    let tk = tokens();
     let len = frames(3.0);
     let in_f = frames(sec("instant"));
-    let s = tk.font.scale.md;
-    let lines = 2.0;
-    // 塊の下の端を subtitle.position.bottom に。2 行のときの中心
-    let block_h = s.size * s.line_height * (lines - 1.0) + s.size;
-    let cy = ny(tk.subtitle.position.bottom - block_h / 2.0);
-    let tools = vec![
-        spline("SubOpacity", &[k(0.0, 0.0), k(in_f, 1.0), k(len - in_f, 1.0), k(len, 0.0)]),
-        text_plus(TextPlus { line_height: Some(s.line_height), ..tp("Sub", "荷物の床が\n人の床より広い", s.size, false, &p.text, s.tracking, Align::Center, "SubOpacity", [0.5, cy]) }),
-        stretcher("Sub", in_f + 1.0, len - in_f, len),
-    ];
+    let s = crate::tokens::sub_style();
+    let sample = ["荷物の床が", "人の床より広い"];
+    let (bases, above, below) = crate::svg::subtitle_rows(sample.len());
+    let m = crate::text::metrics(&s);
+    // Text+ の中心: 1 行目の字の上の端と最後の行の字の下の端の真ん中【推】
+    let cy = ny((bases[0] - s.size * 0.88 + bases[bases.len() - 1] + m.descent) / 2.0);
+    let plate = crate::tokens::sub_plate();
+    let fg = if plate.is_some() { crate::tokens::dark_variant(p).text } else { p.text.clone() };
+    let mut tools = vec![spline("SubOpacity", &[k(0.0, 0.0), k(in_f, 1.0), k(len - in_f, 1.0), k(len, 0.0)])];
+    let text = text_plus(TextPlus { line_height: Some(s.line_height), ..tp("Sub", &sample.join("\n"), s.size, false, &fg, s.tracking, Align::Center, "SubOpacity", [0.5, cy]) });
+    let out = match plate {
+        Some(pl) => {
+            let fill = p.dark_scene.clone().unwrap_or(p.text.clone());
+            tools.push(blank());
+            tools.push(spline("PlateOpacity", &[k(0.0, 0.0), k(in_f, pl.opacity), k(len - in_f, pl.opacity), k(len, 0.0)]));
+            let mut below_node = "Canvas".to_string();
+            for (i, line) in sample.iter().enumerate() {
+                let name = format!("Plate{}", i + 1);
+                let lw = crate::text::measure(line, &s, false) + pl.pad_x_em * s.size * 2.0;
+                let (y0, y1) = (bases[i] - above, bases[i] + below);
+                tools.push(shape(Shape { name: &name, color: &fill, center: Val::N(0.5), cy: ny((y0 + y1) / 2.0), w: Val::N(round(lw / w(), 5)), h: y1 - y0, radius_px: pl.radius_em * s.size }));
+                let merged = format!("MergePlate{}", i + 1);
+                tools.push(merge(&merged, &below_node, &name, Some(Val::Op("PlateOpacity"))));
+                below_node = merged;
+            }
+            tools.push(text);
+            tools.push(merge("MergeSub", &below_node, "Sub", None));
+            "MergeSub"
+        }
+        None => {
+            tools.push(text);
+            "Sub"
+        }
+    };
+    tools.push(stretcher(out, in_f + 1.0, len - in_f, len));
     let mut exposed = text_inputs("Sub", "字幕");
     exposed.push(Exposed { op: "Sub", source: "Size", name: Some("大きさ"), group: None, def: Some(text_size(s.size)) });
-    exposed.extend(color_inputs("Sub", "色", &p.text, 3));
+    exposed.extend(color_inputs("Sub", "色", &fg, 3));
     group("DoaSubtitle", &exposed, "Stretch", &tools)
 }
 

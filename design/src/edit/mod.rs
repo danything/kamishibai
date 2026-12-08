@@ -107,18 +107,18 @@ fn encode_uri(s: &str) -> String {
     out
 }
 
-/// decodeURI (; / ? : @ & = + $ , # を表す %XX は戻さない)
+/// URL の %XX をすべてバイトに戻す (%23 の # や %3F の ? も)。%XX でない % はそのまま
 fn decode_uri(s: &str) -> String {
     let b = s.as_bytes();
-    let mut out = Vec::new();
+    let hex = |c: u8| (c as char).to_digit(16).map(|d| d as u8);
+    let mut out = Vec::with_capacity(b.len());
     let mut i = 0;
     while i < b.len() {
         if b[i] == b'%'
-            && i + 2 < b.len()
-            && let Ok(v) = u8::from_str_radix(&s[i + 1..i + 3], 16)
-            && !b";/?:@&=+$,#".contains(&v)
+            && let (Some(&h), Some(&l)) = (b.get(i + 1), b.get(i + 2))
+            && let (Some(h), Some(l)) = (hex(h), hex(l))
         {
-            out.push(v);
+            out.push(h * 16 + l);
             i += 3;
             continue;
         }
@@ -126,6 +126,19 @@ fn decode_uri(s: &str) -> String {
         i += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
+}
+
+/// 名前の終わりの .jpg・.jpeg を、大文字小文字を問わずに取る (.JPEG・.Jpg も)
+fn strip_jpeg_ext(name: &str) -> &str {
+    for ext in [".jpeg", ".jpg"] {
+        if name.len() >= ext.len()
+            && let Some(tail) = name.get(name.len() - ext.len()..)
+            && tail.eq_ignore_ascii_case(ext)
+        {
+            return &name[..name.len() - ext.len()];
+        }
+    }
+    name
 }
 
 fn list_dir(d: &Path) -> Vec<String> {
@@ -1389,7 +1402,7 @@ pub fn run(a: Args) -> Result<Timeline> {
                     if !photo_cache.contains_key(&p.file) {
                         let jpeg = fs::read(&p.file).ctx(|| format!("{} を読めない", p.file.display()))?;
                         let stem = base_name(&p.file);
-                        let stem = stem.trim_end_matches(".jpeg").trim_end_matches(".jpg").trim_end_matches(".JPG");
+                        let stem = strip_jpeg_ext(&stem);
                         let plain = out_dir.join(format!("pictures/photo-{stem}.png"));
                         let pm = render(&pictures::photo_svg(&jpeg, false)?, None)?;
                         write(&plain, pm.encode_png().ctx(|| "PNG に書けない".into())?)?;
@@ -2168,7 +2181,7 @@ pub fn run(a: Args) -> Result<Timeline> {
         video: video.clone(),
         dir: out_dir.clone(),
         name: js::slice16(&format!("{video} {}", sc.title), 0, Some(80)),
-        event: format!("youtube {video}"),
+        event: format!("kamishibai {video}"),
         fps,
         width: vw as u32,
         height: vh as u32,
@@ -2196,7 +2209,11 @@ pub fn run(a: Args) -> Result<Timeline> {
 
     // ---- JSON・クレジット・一覧 ------------------------------------------------------------
     let sec = |f: i64| f as f64 / fps;
-    let mmss = |x: f64| format!("{}:{}", num((x / 60.0).floor()), pad(fixed(x % 60.0, 1), 4, '0'));
+    // 秒を 0.1 秒に丸めて 60.0 になったら分に繰り上げる (「0:60.0」と書かない)
+    let mmss = |x: f64| {
+        let (m, s) = ((x / 60.0).floor(), fixed(x % 60.0, 1));
+        if s == "60.0" { format!("{}:00.0", num(m + 1.0)) } else { format!("{}:{}", num(m), pad(s, 4, '0')) }
+    };
     let chapter_json = |c: &script::Chapter| -> Map<String, Value> {
         let mut o = Map::new();
         o.insert("no".into(), c.no.clone().into());
@@ -2279,11 +2296,23 @@ pub fn run(a: Args) -> Result<Timeline> {
     let mut rep: Vec<String> = Vec::new();
     rep.push(format!("# {video} {} — 読みの一覧と書き出しの記録", sc.title));
     rep.push(String::new());
-    rep.push(format!(
-        "- 台本: `{script_name}` (書き出しのときに読んだもの)・VOICEVOX ENGINE {engine}・ずんだもん ノーマル (ID {})・{}",
-        t.voice.speaker_id,
-        js::json(&Value::Object(t.voice.preset.clone()), 0)
-    ));
+    // 話者 (台本に出てくる順。VOICEVOX の ID か、録った声か)
+    let mut speaker_keys: Vec<&str> = Vec::new();
+    for c in &clips {
+        if !speaker_keys.contains(&c.speaker.as_str()) {
+            speaker_keys.push(&c.speaker);
+        }
+    }
+    let speakers_desc = speaker_keys
+        .iter()
+        .map(|k| {
+            let sp = t.voice.speaker(k);
+            let name = if sp.name.is_empty() { k.to_string() } else { sp.name.clone() };
+            if sp.recorded.is_some() { format!("{name} (録った声)") } else { format!("{name} (ID {})", sp.speaker_id.unwrap_or(t.voice.speaker_id)) }
+        })
+        .collect::<Vec<_>>()
+        .join("・");
+    rep.push(format!("- 台本: `{script_name}` (書き出しのときに読んだもの)・VOICEVOX ENGINE {engine}・話者 {speakers_desc}・{}", js::json(&Value::Object(t.voice.preset.clone()), 0)));
     rep.push(format!("- {}×{}・{}fps・長さ **{}** (台本の見積もり {})・声 {} 本", num(vw), num(vh), num(fps), mmss(sec(total)), mmss(est_total), clips.len()));
     rep.push(format!(
         "- 文の間 {} 秒 (最初の 30 秒は {} 秒)。WAV の頭とお尻の無音を含めた、聞こえる無音の長さ・章と数字と絵の間は台本の「間」の列 (無音の上に足す)",
@@ -2485,7 +2514,11 @@ pub fn run(a: Args) -> Result<Timeline> {
     rep.push(if digest_mode == "fast" {
         format!("- BGM は速い曲 (BPM {})。カットの長さはその 8 分音符 ({} 秒) の格子に切り上げた", num(fast_bpm), fixed(30.0 / fast_bpm, 2))
     } else {
-        "- BGM は無し。カットの長さは、声のあるカットはひと言 + 0.15 秒、声の無いカットは 0.5〜1.0 秒".into()
+        format!(
+            "- BGM は無し。カットの長さは、声のあるカットはひと言 + 0.7 秒・字幕の字数 ÷ 1 秒 {} 字 + 0.4 秒・{} 秒のいちばん長いもの、声の無いカットは 0.5〜1.0 秒",
+            num(t.subtitle.chars_per_second),
+            num(t.motion.anim.min_visible_sec)
+        )
     });
     rep.extend(digest_log.iter().map(|d| format!("- {d}")));
     rep.push("- 切り抜いたひと言 (本編の声から。新しい声は作っていない。字幕は本編と同じ板でひと言だけ):".into());
@@ -2763,4 +2796,22 @@ pub fn run(a: Args) -> Result<Timeline> {
         std::process::exit(1);
     }
     Ok(tl)
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn decode_uri_all_escapes() {
+        assert_eq!(super::decode_uri("a%20b%23c%3Fd%E5%86%99"), "a b#c?d写");
+        assert_eq!(super::decode_uri("100%"), "100%");
+        assert_eq!(super::decode_uri("%zz%e"), "%zz%e");
+    }
+
+    #[test]
+    fn strip_jpeg_ext_any_case() {
+        assert_eq!(super::strip_jpeg_ext("a.JPEG"), "a");
+        assert_eq!(super::strip_jpeg_ext("a.Jpg"), "a");
+        assert_eq!(super::strip_jpeg_ext("a.png"), "a.png");
+        assert_eq!(super::strip_jpeg_ext("写"), "写");
+    }
 }

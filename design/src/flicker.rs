@@ -1,5 +1,5 @@
 //! 書き出した MP4 のチラつきを、コマごとに調べて拾う (2026-11-28、持ち主「アニメーションが一瞬表示された後に消えるカットが何回かある、バグ？」)。
-//!   design flicker 01 [--file …] [--max 0.75]   ../delica/build/01/01.mp4 を調べて、build/01/flicker.md と flicker/ (前・中・後の静止画) に書く
+//!   design flicker 01 [--file …] [--max 0.75] [--fps …]   ../delica/build/01/01.mp4 を調べて、build/01/flicker.md と flicker/ (前・中・後の静止画) に書く
 //!
 //! 見つけ方: ffmpeg で 1 コマずつ 192×108 の白黒に縮めて受け取り、字幕の帯 (下の 30%) を除いた所で比べる。
 //! 「出る前のコマ (前)」と「消えたあとのコマ (後)」がほぼ同じなのに、間のコマがどれも前と違う、という短い区間 (max 秒まで) を
@@ -54,8 +54,8 @@ fn bbox(a: &[u8], b: &[u8]) -> (usize, usize, usize, usize) {
     (x0 * s, y0 * s, x1.max(x0) * s, y1.max(y0) * s)
 }
 
-/// MP4 を調べる。max_len はコマの数 (これより長く出ていたものは数えない)
-pub fn scan(mp4: &Path, max_len: usize) -> Result<(Vec<Flash>, i64, f64)> {
+/// MP4 を調べる。max_sec より長く出ていたものは数えない。fps は窓の長さ (max_sec のコマの数) を決める値で、無ければ MP4 の fps (ffprobe)
+pub fn scan(mp4: &Path, max_sec: f64, fps_for_window: Option<f64>) -> Result<(Vec<Flash>, i64, f64)> {
     let probe =
         Command::new("ffprobe").args(["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0"]).arg(mp4).output().ctx(|| "ffprobe を起こせない".into())?;
     let rate = String::from_utf8_lossy(&probe.stdout).trim().to_string();
@@ -63,6 +63,7 @@ pub fn scan(mp4: &Path, max_len: usize) -> Result<(Vec<Flash>, i64, f64)> {
         Some((a, b)) => a.parse::<f64>().unwrap_or(60.0) / b.parse::<f64>().unwrap_or(1.0),
         None => rate.parse().unwrap_or(60.0),
     };
+    let max_len = (max_sec * fps_for_window.unwrap_or(fps)).round() as usize;
     let mut child = Command::new("ffmpeg")
         .args(["-hide_banner", "-loglevel", "error", "-nostats", "-i"])
         .arg(mp4)
@@ -137,10 +138,10 @@ fn grab(mp4: &Path, sec: f64, out: &Path) -> Result<()> {
     Ok(())
 }
 
-/// 調べて build/NN/flicker.md に書く。tl があれば、その時刻に出ていた絵 (V2〜V4) の名前を付ける
-pub fn report(mp4: &Path, dir: &Path, max_sec: f64, tl: Option<&Timeline>) -> Result<usize> {
-    let fps_guess = tl.map(|t| t.fps).unwrap_or(60.0);
-    let (found, frames, fps) = scan(mp4, (max_sec * fps_guess).round() as usize)?;
+/// 調べて build/NN/flicker.md に書く。tl があれば、その時刻に出ていた絵 (V2〜V4) の名前を付ける。
+/// 窓の長さ (max_sec のコマの数) の fps は tl の fps、無ければ fps (--fps)、それも無ければ MP4 の fps
+pub fn report(mp4: &Path, dir: &Path, max_sec: f64, tl: Option<&Timeline>, fps: Option<f64>) -> Result<usize> {
+    let (found, frames, fps) = scan(mp4, max_sec, tl.map(|t| t.fps).or(fps))?;
     let shots = dir.join("flicker");
     let _ = std::fs::remove_dir_all(&shots);
     std::fs::create_dir_all(&shots)?;

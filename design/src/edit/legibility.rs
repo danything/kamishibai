@@ -10,9 +10,17 @@ use crate::raster::render;
 use crate::tokens::tokens;
 
 pub const MIN_CONTRAST: f64 = 3.0;
-/// 字幕の行の範囲 (2 行の上の端 約 800・下の端 936) より少し広く
-const Y0: usize = 760;
-const Y1: usize = 960;
+
+/// 字幕の行の範囲 (y0, y1)。塊の下の端 (subtitle.position.bottom) から、字幕の字 (subtitle.size) の行 × maxLines とルビの上まで。
+/// 上下に字の半分の余白をとる (60px・2 行・板つきの今は 約 702〜966。板の上の端は 約 745)
+fn range() -> (usize, usize) {
+    let t = tokens();
+    let s = crate::tokens::sub_style();
+    let bottom = t.subtitle.position.bottom;
+    let top = bottom - s.size * (t.subtitle.max_lines as f64 * s.line_height + t.subtitle.ruby.scale) - s.size * 0.5;
+    let y1 = (bottom + s.size * 0.5).min(t.video.height);
+    (top.max(0.0).floor() as usize, y1.ceil() as usize)
+}
 
 fn size() -> (usize, usize) {
     (tokens().video.width as usize, tokens().video.height as usize)
@@ -26,7 +34,8 @@ pub fn underlay(files: &[&Path]) -> Result<Vec<u8>> {
         let img = Pixmap::load_png(f).ctx(|| format!("{} を読めない", f.display()))?;
         pm.draw_pixmap(0, 0, img.as_ref(), &PixmapPaint::default(), Transform::identity(), None);
     }
-    Ok(pm.data()[Y0 * w * 4..Y1 * w * 4].to_vec())
+    let (y0, y1) = range();
+    Ok(pm.data()[y0 * w * 4..y1 * w * 4].to_vec())
 }
 
 /// 字の点 (ink の不透明な所) のうち、下の色 (lum_under(j) = under の j バイト目からの点の相対輝度) と字の色のコントラスト比が
@@ -36,13 +45,14 @@ fn bad_ratio_of(ink: &Pixmap, text_hex: &str, lum_under: impl Fn(usize) -> f64) 
     let ink = ink.data();
     let lt = luminance(text_hex);
     let (mut n, mut bad) = (0usize, 0usize);
-    for y in Y0..Y1 {
+    let (y0, y1) = range();
+    for y in y0..y1 {
         for x in 0..w {
             let i = (y * w + x) * 4;
             if ink[i + 3] < 128 {
                 continue;
             }
-            let lb = lum_under(((y - Y0) * w + x) * 4);
+            let lb = lum_under(((y - y0) * w + x) * 4);
             let c = (lt.max(lb) + 0.05) / (lt.min(lb) + 0.05);
             n += 1;
             if c < MIN_CONTRAST {

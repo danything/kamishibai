@@ -110,5 +110,8 @@ mod tests {
         assert_eq!(blend("#000000", "#FFFFFF", 0.5), "#808080");
         assert_eq!(rgb_to_hex(hex_to_rgb("#2A2E36")), "#2A2E36");
         assert_eq!(mix("#2A2E36", "#2A2E36", 0.3), "#2A2E36");
+        // 3 桁の色は 6 桁に広げる (落ちない)
+        assert_eq!(hex_bytes("#abc"), [0xaa, 0xbb, 0xcc]);
+        assert_eq!(hex_bytes("#ab"), [0xab, 0, 0]);
     }
 }

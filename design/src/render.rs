@@ -270,7 +270,7 @@ pub fn run(tl: &Timeline, from_sec: Option<f64>, to_sec: Option<f64>) -> Result<
     write_checks(tl)?;
     // 全部を書いたときは、書いた MP4 のチラつきを調べる (2026-11-28。src/flicker.rs)
     if !partial {
-        crate::flicker::report(&out, &tl.dir, crate::tokens::tokens().motion.anim.flash_max_sec, Some(tl))?;
+        crate::flicker::report(&out, &tl.dir, crate::tokens::tokens().motion.anim.flash_max_sec, Some(tl), None)?;
     }
     Ok(())
 }
@@ -283,7 +283,7 @@ pub fn stills(tl: &Timeline, times: &[f64], dir: &Path, tag: &str, small: bool) 
     let bg = load(&tl.background)?;
     let mut images: HashMap<PathBuf, Arc<Pixmap>> = HashMap::new();
     for &t in times {
-        let f = (round(t * tl.fps) as i64).clamp(0, tl.total - 1);
+        let f = (round(t * tl.fps) as i64).clamp(0, (tl.total - 1).max(0));
         let sig = sig_at(tl, &order, f);
         load_needed(tl, &sig, &mut images)?;
         let pm = compose(tl, &bg, &images, &sig)?;
@@ -316,7 +316,7 @@ pub fn write_checks(tl: &Timeline) -> Result<()> {
         let (a, b) = ((c.frame - two).max(0), (c.frame + two).min(tl.total));
         std::fs::write(dir.join(format!("{}.wav", c.name)), pcm_wav(&mix_audio(tl, a, b)?, SAMPLE_RATE))?;
         for (tag, f) in [("before", c.frame - tenth), ("after", c.frame + tenth)] {
-            let sig = sig_at(tl, &order, f.clamp(0, tl.total - 1));
+            let sig = sig_at(tl, &order, f.clamp(0, (tl.total - 1).max(0)));
             let mut images: HashMap<PathBuf, Arc<Pixmap>> = HashMap::new();
             load_needed(tl, &sig, &mut images)?;
             let pm = compose(tl, &bg, &images, &sig)?;

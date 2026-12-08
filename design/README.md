@@ -284,9 +284,9 @@ Resolve を通さずに、`edit` と同じタイムライン (`src/edit/timeline
 ```sh
 ./run.sh render 01                    # edit 01 を流してから、01.mp4 を書く
 ./run.sh render 02 --from 60 --to 90  # 一部だけ (02-part.mp4)。見た目を確かめるとき
-./run.sh stills 01 --at 1.5,30,62.4 --small 1 --tag sub   # MP4 を書かずに、その時刻の静止画を build/01/stills/ に (small = 1/3 に縮めた絵も。2026-11-28)
+./run.sh stills 01 --at 1.5,30,62.4 --small --tag sub   # MP4 を書かずに、その時刻の静止画を build/01/stills/ に (--small = 1/3 に縮めた絵も。--small 0 で切る。2026-11-28)
 ./run.sh stills 01 --every 0.5 --from 0 --to 12 --tag digest  # 0.5 秒ごと
-./run.sh flicker 01                   # 書き出した 01.mp4 をコマごとに調べ、一瞬出て消えた所を build/01/flicker.md と flicker/ に (2026-11-28)
+./run.sh flicker 01                   # 書き出した 01.mp4 をコマごとに調べ、一瞬出て消えた所を build/01/flicker.md と flicker/ に (2026-11-28。窓の長さの fps は --fps、無ければ MP4 の fps)
 ```
 
 - 1 コマずつ、V1 → V5 を重ねる (resvg の tiny-skia)。字幕のフェードは FCPXML と同じ 0.1 秒の直線。動きのある部品は、タイムラインの `Still::motion` (クリップの頭からの秒 → そのコマの SVG) を resvg で描く口がある (今はまだどの部品も動かない)
