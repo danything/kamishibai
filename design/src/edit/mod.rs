@@ -301,11 +301,14 @@ pub fn run(a: Args) -> Result<Timeline> {
         }
     };
     let mut used: Vec<(String, usize)> = Vec::new();
-    // 台本の表を先に、足りない所を道具の側の表で補う
+    // 台本の表を先に、足りない所を作品の readings.toml、道具の側の表 (どの作品でも正しい読み) の順で補う
+    let work_readings = crate::work::readings();
+    let tool_readings: Vec<&readings_extra::Extra> = readings_extra::EXTRA_READINGS.iter().filter(|e| !work_readings.iter().any(|w| w.surface == e.surface)).collect();
     let mut all_readings = sc.readings.clone();
-    for e in readings_extra::EXTRA_READINGS {
-        if !sc.readings.iter().any(|r| r.surface == e.surface) {
-            all_readings.push(script::Reading { surface: e.surface.into(), reading: e.reading.into() });
+    let extra = work_readings.iter().map(|w| (w.surface.as_str(), w.reading.as_str())).chain(tool_readings.iter().map(|e| (e.surface, e.reading)));
+    for (surface, reading) in extra {
+        if !sc.readings.iter().any(|r| r.surface == surface) {
+            all_readings.push(script::Reading { surface: surface.into(), reading: reading.into() });
         }
     }
     // 小数の読みの規則 (2・5 を伸ばす。readings_extra::decimal_reading) が当たった数
@@ -993,8 +996,9 @@ pub fn run(a: Args) -> Result<Timeline> {
     let cps: Vec<f64> = subs_v.iter().map(|s| subs::chars(&s.lines.join("")) as f64 / ((s.end - s.start) as f64 / fps)).collect();
     let cps_max = cps.iter().cloned().fold(0.0, f64::max);
     let cps_avg = if cps.is_empty() { 0.0 } else { cps.iter().sum::<f64>() / cps.len() as f64 };
-    // 字幕に、読ませるためのカタカナの読みが残っていないか (表記に戻し忘れ)
-    let left_re = regex::Regex::new(r"ディーファイブ|ナルテック|いちナンバー|さんナンバー|イケア|ウェブ|さんし|じばいせき|かきゃくけんよう|どうぶち|にしつ|[0-9](キロ|メートル|センチ|ミリ)").unwrap();
+    // 字幕に、読ませるための読み (対応表の読み) や数の後の単位のカタカナが残っていないか (表記に戻し忘れ)
+    let left_words: Vec<String> = notation.iter().map(|(r, _)| regex::escape(&r.chars().filter(|c| !c.is_whitespace()).collect::<String>())).collect();
+    let left_re = regex::Regex::new(&format!("{}[0-9](キロ|メートル|センチ|ミリ)", left_words.iter().map(|w| format!("{w}|")).collect::<String>())).unwrap();
     let mut kana_left: Vec<String> = subs_v.iter().map(|s| s.lines.join("")).filter(|l| left_re.is_match(l)).collect();
     kana_left.dedup();
     println!(
@@ -2032,7 +2036,7 @@ pub fn run(a: Args) -> Result<Timeline> {
     // 話者ごとの字幕の色 (tokens の voice.speakers の subtitleColor = 色の役の名前。無い話者は板の上の明るい字。2026-11-30)
     let pal_now = palette(None)?;
     let sub_fg = |speaker: &str| -> Option<String> { t.voice.speaker(speaker).subtitle_color.and_then(|r| pal_now.role(&r).map(String::from)) };
-    let plate_fill = pal_now.dark_scene.clone().unwrap_or(pal_now.text.clone());
+    let plate_fill = pal_now.dark_scene_or();
     let plate_op = crate::tokens::sub_plate().map(|p| p.opacity).unwrap_or(0.0);
     let mut speaker_subs: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
     struct Piece {
@@ -2373,7 +2377,8 @@ pub fn run(a: Args) -> Result<Timeline> {
     rep.extend(["## 読みの置き換え (台本の「読みの注意」)", ""].map(String::from));
     rep.extend(used.iter().map(|(k, n)| format!("- {k} ({n} か所)")));
     rep.extend(sc.reading_skipped.iter().map(|r| format!("- 置き換えなし: {} | {} ({})", r.surface, r.reading, r.why)));
-    rep.extend(readings_extra::EXTRA_READINGS.iter().map(|e| format!("- 道具の側で足した読み (src/edit/readings_extra.rs。台本の表に足してほしい): {} → {} — {}", e.surface, e.reading, e.found)));
+    rep.extend(work_readings.iter().map(|e| format!("- 作品の側で足した読み (readings.toml。台本の表に足してほしい): {} → {} — {}", e.surface, e.reading, e.found)));
+    rep.extend(tool_readings.iter().map(|e| format!("- 道具の側で足した読み (src/edit/readings_extra.rs): {} → {} — {}", e.surface, e.reading, e.found)));
     rep.extend(readings_extra::UNSURE.iter().map(|(w, q)| format!("- **要確認** (読みのまま): {w} — {q}")));
     rep.push(String::new());
     rep.extend(["## 間の置き場所 (自動。編集で動かしてよい)", ""].map(String::from));
@@ -2563,7 +2568,7 @@ pub fn run(a: Args) -> Result<Timeline> {
     ));
     rep.extend(mismatch.iter().map(|m| format!("  - 食い違い: {m}")));
     rep.push(format!(
-        "- 字幕は表記で出す: 読み上げの文に直に書いてある読み (ディーファイブ・ナルテック・イケア・ウェブ) は、台本の「読みの注意」と `readings_extra.rs` の対応表を逆に使って表記 (D:5・NALTEC・IKEA・Web) に戻し、数の後の単位 (キロ・メートル・センチ・ミリ・平方メートル) は kg・km・m・cm・mm・m² にした。カタカナの読みが残った字幕: **{}**",
+        "- 字幕は表記で出す: 読み上げの文に直に書いてある読みは、対応表 (台本の「読みの注意」・作品の readings.toml・道具の `readings_extra.rs`) を逆に使って表記に戻し、数の後の単位 (キロ・メートル・センチ・ミリ・平方メートル) は kg・km・m・cm・mm・m² にした。カタカナの読みが残った字幕: **{}**",
         kana_left.len()
     ));
     rep.extend(kana_left.iter().map(|m| format!("  - 残り: {m}")));

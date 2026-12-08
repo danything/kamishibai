@@ -177,7 +177,7 @@ pub fn display_text(text: &str) -> String {
     trim(trim(&s).trim_end_matches(['。', '、'])).to_string()
 }
 
-/// 字幕の表記: 読み上げの文に、読ませるための書き方が直に書いてある所 (ディーファイブ・ナルテック・イケア) を、
+/// 字幕の表記: 読み上げの文に、読ませるための書き方が直に書いてある所 (イケア・ウェブなど) を、
 /// 対応表 (読み → 表記。長い読みから) で表記に戻す。数の後の単位のカタカナ (キロ・メートル・センチ・ミリ・
 /// 平方メートル) は記号 (kg・km・m・cm・mm・m²) にし、4 桁以上の数には 3 桁ごとのカンマを付ける (台本の字幕の列と同じ書き方)。
 /// キロは、文が距離の話 (高速・走る・年に・境目) なら km、ほかは kg
@@ -191,7 +191,7 @@ pub fn written(text: &str, notation: &[(String, String)]) -> String {
     static READING_RE: LazyLock<std::sync::Mutex<std::collections::HashMap<String, Option<Regex>>>> = LazyLock::new(Default::default);
     let mut s = super::script::strip_ruby(text);
     for (reading, surface) in notation {
-        // 表の読みは空白を詰めてある (「デリカ ディーファイブ」→「デリカディーファイブ」) ので、字の間の空白は無視して当てる
+        // 表の読みは空白を詰めてある (「ネクスコ ちゅうにほん」→「ネクスコちゅうにほん」) ので、字の間の空白は無視して当てる
         let r = READING_RE
             .lock()
             .unwrap()
