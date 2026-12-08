@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2560" height="1440" viewBox="0 0 2560 1440">
+  <!-- 確かめ用: banner.png に安全域 (中央 1546x423) と、パソコンで見える帯 (2560x423) を重ねる。上げない -->
+  <image href="banner.png" x="0" y="0" width="2560" height="1440"/>
+  <rect x="0" y="508.5" width="2560" height="423" fill="none" stroke="#B3353F" stroke-width="3" stroke-dasharray="16 10"/>
+  <rect x="507" y="508.5" width="1546" height="423" fill="none" stroke="#B3353F" stroke-width="5"/>
+</svg>

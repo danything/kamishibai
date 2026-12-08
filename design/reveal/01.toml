@@ -1,0 +1,1243 @@
+# 01 の図に、読み上げに合わせて要素を足す対応 (design/src/edit/reveal.rs)。台本は書き換えない。
+# scene = 場面・part = 部品 (out/svg の名前)・element = 要素 (部品の字か <!--el:名前--> の名前)・
+# sentence = 場面の中の文の番号 (1 から。0 なら図が出た時)・word = 文の中の語 (その語の所から。無くてよい)・
+# enter = 出入りの形 (fade・draw・count・grow・flip・move(dx, dy)・vanish)
+# このファイルがあれば edit はこれを読む (無い要素は自動で探す)。消せば、次の edit が下書きを書き直す
+
+[[reveal]]
+scene = "3"
+part = "plate-3"
+element = "袖ヶ浦"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "plate-3"
+element = "せ"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "plate-3"
+element = "1 70"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "plate-3"
+element = "300"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "plate-1"
+element = "袖ヶ浦"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "plate-1"
+element = "せ"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "plate-1"
+element = "1 70"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "plate-1"
+element = "100"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "notice-doc"
+element = "自動車の用途等の区分について"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "notice-doc"
+element = "(依命通達)"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "notice-doc"
+element = "荷物の床と人の床の比べ方"
+sentence = 4
+word = "荷物の床と人の床の比べ方"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "notice-doc"
+element = "乗車定員の上限"
+sentence = 3
+word = "乗車定員の上限"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "notice-doc"
+element = "書いていない"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "floor-plan"
+element = "仕切り"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "floor-plan"
+element = "2.60"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "floor-plan"
+element = "m²"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "floor-plan"
+element = "0.36 m²"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "floor-plan"
+element = "数えない"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "floor-plan"
+element = "2,000"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "floor-plan"
+element = "1,300"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "floor-plan"
+element = "前"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "floor-plan"
+element = "仕切り"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "floor-plan"
+element = "2.60"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "floor-plan"
+element = "m²"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "floor-plan"
+element = "0.36 m²"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "floor-plan"
+element = "数えない"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "floor-plan"
+element = "2,000"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "floor-plan"
+element = "1,300"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "floor-plan"
+element = "前"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "floor-plan"
+element = "仕切り"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "floor-plan"
+element = "2.60"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "floor-plan"
+element = "m²"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "floor-plan"
+element = "0.36 m²"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "floor-plan"
+element = "数えない"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "floor-plan"
+element = "2,000"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "floor-plan"
+element = "1,300"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "floor-plan"
+element = "前"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "weight-2t"
+element = "車両重量 1,810"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "weight-2t"
+element = "人 165"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "weight-2t"
+element = "荷物 100"
+sentence = 3
+word = "荷物 100"
+enter = "count"
+
+[[reveal]]
+scene = "10"
+part = "weight-2t"
+element = "1,500kg より下は省略"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "weight-2t"
+element = "2,000kg"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "weight-2t"
+element = "2,075kg"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "weight-2t"
+element = "2 トン以下は無理"
+sentence = 1
+word = "2 トン以下は無理"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "weight-2t"
+element = "→ 積める重さを大きく取る"
+sentence = 4
+word = "→ 積める重さを大きく取る"
+enter = "fade"
+
+[[reveal]]
+scene = "11a"
+part = "rear-opening"
+element = "約 1.3m"
+sentence = 2
+word = "約 1.3m"
+enter = "count"
+
+[[reveal]]
+scene = "11a"
+part = "rear-opening"
+element = "約 1.0〜1.2m"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11a"
+part = "rear-opening"
+element = "800mm を大きく超える"
+sentence = 3
+word = "800mm を大きく超える"
+enter = "count"
+
+[[reveal]]
+scene = "11a"
+part = "rear-opening"
+element = "測るのは「開いた口」の高さ"
+sentence = 4
+word = "測るのは「開いた口」の高さ"
+enter = "fade"
+
+[[reveal]]
+scene = "11a"
+part = "rear-opening"
+element = "(荷室の高さではない)"
+sentence = 4
+word = "(荷室の高さではない)"
+enter = "fade"
+
+[[reveal]]
+scene = "11a"
+part = "rear-opening"
+element = "写真からの目安"
+sentence = 2
+word = "写真からの目安"
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "partition-top"
+element = "前"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "partition-top"
+element = "仕切り (ワイヤーネット 約 60×120cm)"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "partition-top"
+element = "仕切りは席の横の 1 枚だけ"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "partition-side"
+element = "積載はこの高さまで"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "partition-side"
+element = "席の後ろは背もたれが仕切りの代わり"
+sentence = 7
+word = "席の後ろは背もたれが仕切りの代わり"
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "partition-side"
+element = "(最大積載量 500kg 以下のとき)"
+sentence = 8
+word = "(最大積載量 500kg 以下のとき)"
+enter = "count"
+
+[[reveal]]
+scene = "11c"
+part = "inspection-talk"
+element = "ボルトで留めていない"
+sentence = 1
+word = "ボルトで留めていない"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "inspection-talk"
+element = "検査官"
+sentence = 1
+word = "検査官"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "inspection-talk"
+element = "ボルトも回せば外れる"
+sentence = 3
+word = "ボルトも回せば外れる"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "inspection-talk"
+element = "そう返したら、そのまま通った (レガシィのとき)"
+sentence = 3
+word = "そう返したら、そのまま通った (レガシィのとき)"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-seats"
+element = "1 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-seats"
+element = "2 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-seats"
+element = "3 人"
+sentence = 2
+word = "3 人"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-seats"
+element = "4 人"
+sentence = 3
+word = "4 人"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-seats"
+element = "5 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-seats"
+element = "6 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-seats"
+element = "7 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-seats"
+element = "8 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-seats"
+element = "トラック"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-seats"
+element = "貨客兼用"
+sentence = 3
+word = "貨客兼用"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "1 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "2 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "3 人"
+sentence = 5
+word = "3 人"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "4 人"
+sentence = 8
+word = "4 人"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "5 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "6 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "7 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "8 人"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "トラック"
+sentence = 5
+word = "トラック"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "貨客兼用"
+sentence = 4
+word = "貨客兼用"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "8,000 円"
+sentence = 7
+word = "8,000 円"
+enter = "count"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "16,000 円"
+sentence = 7
+word = "16,000 円"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "ruler-tax"
+element = "自動車税 (1 年)"
+sentence = 7
+word = "自動車税 (1 年)"
+enter = "fade"
+
+[[reveal]]
+scene = "13"
+part = "per-person"
+element = "重量税"
+sentence = 1
+word = "重量税"
+enter = "fade"
+
+[[reveal]]
+scene = "13"
+part = "per-person"
+element = "車両総重量で決まる"
+sentence = 1
+word = "車両総重量で決まる"
+enter = "fade"
+
+[[reveal]]
+scene = "13"
+part = "per-person"
+element = "人数では変わらない"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "13"
+part = "per-person"
+element = "自賠責"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "13"
+part = "per-person"
+element = "用途で決まる"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "13"
+part = "per-person"
+element = "人数では変わらない#2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "13"
+part = "per-person"
+element = "高速"
+sentence = 2
+word = "高速"
+enter = "fade"
+
+[[reveal]]
+scene = "13"
+part = "per-person"
+element = "1 ナンバーかどうか"
+sentence = 2
+word = "1 ナンバーかどうか"
+enter = "fade"
+
+[[reveal]]
+scene = "13"
+part = "per-person"
+element = "人数では変わらない#3"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "13"
+part = "per-person"
+element = "人数で変わるのは 自動車税"
+sentence = 3
+word = "人数で変わるのは 自動車税"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "0"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "20,000"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "40,000"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "60,000"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "0#2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "2,000"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "4,000"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "6,000"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "8,000"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "1 年の高速の距離 (km)"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "高くなる額 (円)"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "安くなる額 35,425"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "休日"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "約 2,300"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "平日"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "約 5,800"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "fee-tag"
+element = "高速代"
+sentence = 2
+word = "高速代"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "fee-tag"
+element = "約1.2"
+sentence = 3
+word = "約1.2"
+enter = "count"
+
+[[reveal]]
+scene = "15"
+part = "fee-tag"
+element = "倍"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "fee-tag"
+element = "普通車 → 中型車"
+sentence = 2
+word = "普通車 → 中型車"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "0"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "20,000"
+sentence = 6
+word = "20,000"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "40,000"
+sentence = 6
+word = "40,000"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "60,000"
+sentence = 6
+word = "60,000"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "0#2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "2,000"
+sentence = 6
+word = "2,000"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "4,000"
+sentence = 6
+word = "4,000"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "6,000"
+sentence = 6
+word = "6,000"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "8,000"
+sentence = 6
+word = "8,000"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "1 年の高速の距離 (km)"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "高くなる額 (円)"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "安くなる額 35,425"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "休日"
+sentence = 8
+word = "休日"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "約 2,300"
+sentence = 9
+word = "約 2,300"
+enter = "count"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "平日"
+sentence = 7
+word = "平日"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "chart"
+element = "約 5,800"
+sentence = 7
+word = "約 5,800"
+enter = "count"
+
+[[reveal]]
+scene = "16"
+part = "calendar-yearly"
+element = "2026"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "calendar-yearly"
+element = "車検"
+sentence = 1
+word = "車検"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "calendar-yearly"
+element = "2027"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "calendar-yearly"
+element = "車検#2"
+sentence = 1
+word = "車検"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "calendar-yearly"
+element = "2028"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "calendar-yearly"
+element = "車検#3"
+sentence = 1
+word = "車検"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "calendar-yearly"
+element = "2029"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "calendar-yearly"
+element = "車検#4"
+sentence = 1
+word = "車検"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "calendar-yearly"
+element = "持込の手数料 1 回 2,600 円"
+sentence = 2
+word = "持込の手数料 1 回 2,600 円"
+enter = "count"
+
+[[reveal]]
+scene = "16"
+part = "calendar-yearly"
+element = "(2026 年 4 月から。前は 2,300 円)"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "flow"
+element = "座席を外す"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "flow"
+element = "事前の書類審査"
+sentence = 3
+word = "事前の書類審査"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "flow"
+element = "予約"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "flow"
+element = "構造等変更検査"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "flow"
+element = "変更登録"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "tk.doany.io/tools/weight"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "重量分布計算書"
+sentence = 5
+word = "重量分布計算書"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "前軸の重さ"
+sentence = 6
+word = "前軸の重さ"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "1,080 kg"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "後軸の重さ"
+sentence = 6
+word = "後軸の重さ"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "810 kg"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "座席の位置"
+sentence = 6
+word = "座席の位置"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "2 列目 左"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "車両総重量"
+sentence = 6
+word = "車両総重量"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "2,325 kg"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "積める重さの上限"
+sentence = 6
+word = "積める重さの上限"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "350 kg"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "todoroku-screen"
+element = "判定まではログインなし"
+sentence = 7
+word = "判定まではログインなし"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "plate-3"
+element = "袖ヶ浦"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "plate-3"
+element = "せ"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "plate-3"
+element = "1 70"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "plate-3"
+element = "300"
+sentence = 4
+word = "300"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "plate-1"
+element = "袖ヶ浦"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "plate-1"
+element = "せ"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "plate-1"
+element = "1 70"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "plate-1"
+element = "100"
+sentence = 4
+word = "100"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "end-screen"
+element = "次は、荷室にベッドを作る"
+sentence = 10
+word = "次は、荷室にベッドを作る"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "end-screen"
+element = "VOICEVOX:ずんだもん"
+sentence = 0
+enter = "fade"
+

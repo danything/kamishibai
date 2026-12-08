@@ -1,0 +1,6 @@
+# イメージに入れるのは Rust のソースと Cargo だけ
+*
+!Cargo.toml
+!Cargo.lock
+!rust-toolchain.toml
+!src/**/*.rs

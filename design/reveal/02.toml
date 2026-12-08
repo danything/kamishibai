@@ -1,0 +1,2013 @@
+# 02 の図に、読み上げに合わせて要素を足す対応 (design/src/edit/reveal.rs)。台本は書き換えない。
+# scene = 場面・part = 部品 (out/svg の名前)・element = 要素 (部品の字か <!--el:名前--> の名前)・
+# sentence = 場面の中の文の番号 (1 から。0 なら図が出た時)・word = 文の中の語 (その語の所から。無くてよい)・
+# enter = 出入りの形 (fade・draw・draw-down・count・grow・flip・move(dx, dy)・vanish・dim・shift(dx, dy)・out(dx, dy)・to(dx, dy, s)・sy(s))・sound = 効果音 (flip・thud・click。台本の音の列のものだけ)
+# 場面の中のカットは [[cut]] (scene・sentence・word・pic・in・out)。手で書く場面は reveal/NN/*.toml に分ける (そこに出る場面は、このファイルの行を使わない)
+# このファイルがあれば edit はこれを読む (無い要素は自動で探す)。消せば、次の edit が下書きを書き直す
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "枠と脚"
+sentence = 1
+word = "ベッド"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "コンパネ"
+sentence = 2
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "コンパネ"
+sentence = 2
+word = "載せるだけ"
+enter = "shift(0, 208)"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "マット"
+sentence = 2
+word = "荷物として"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "マット"
+sentence = 2
+word = "載せるだけ"
+enter = "shift(0, 368)"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "段の矢印"
+sentence = 2
+enter = "fade"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "段の矢印"
+sentence = 2
+word = "載せるだけ"
+enter = "vanish"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "見出し"
+sentence = 3
+word = "1ナンバー"
+enter = "fade"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "札 胴縁"
+sentence = 4
+word = "ホームセンター"
+enter = "draw"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "札 コンパネ"
+sentence = 4
+word = "コンパネ"
+enter = "draw"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "材料費"
+sentence = 5
+enter = "fade"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "約 8,400 円"
+sentence = 5
+word = "約8400円"
+enter = "count"
+
+[[reveal]]
+scene = "1"
+part = "m2-1-exploded"
+element = "作業 丸 1 日"
+sentence = 6
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "荷室の色"
+sentence = 2
+word = "荷室は"
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "人の床"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "荷物の床"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "席"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "3列目の席"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "3列目の席"
+sentence = 2
+word = "3列目"
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "2列目 右の席"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "2列目 右の席"
+sentence = 2
+word = "右側"
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "右側の枠"
+sentence = 3
+enter = "draw"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "台"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "ベッド (台)"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "囲み 2列目の右"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "後ろへの矢印"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "空き"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "左の枠"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "台なし"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "仕切り"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "そのまま"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "凡例 荷物の床"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "凡例 人の床"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m2-2-top"
+element = "固定しない"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "荷室の色"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "人の床"
+sentence = 4
+word = "1ナンバー"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "荷物の床"
+sentence = 4
+word = "1ナンバー"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "席"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "3列目の席"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "2列目 右の席"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "右側の枠"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "台"
+sentence = 1
+word = "右側だけ"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "ベッド (台)"
+sentence = 1
+word = "細長い台"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "囲み 2列目の右"
+sentence = 2
+word = "2列目の右"
+enter = "draw"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "後ろへの矢印"
+sentence = 2
+word = "後ろへ"
+enter = "draw"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "空き"
+sentence = 3
+word = "後ろの端"
+enter = "draw"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "左の枠"
+sentence = 3
+word = "左の席"
+enter = "draw"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "台なし"
+sentence = 3
+word = "台は"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "仕切り"
+sentence = 5
+word = "仕切り"
+enter = "draw"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "そのまま"
+sentence = 5
+word = "残す必要"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "凡例 荷物の床"
+sentence = 5
+word = "荷物の床"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "凡例 人の床"
+sentence = 5
+word = "と人の"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m2-2-top"
+element = "固定しない"
+sentence = 6
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "影 胴縁"
+sentence = 1
+word = "木が2つ"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "影 コンパネ"
+sentence = 1
+word = "木が2つ"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "影 マット"
+sentence = 1
+word = "マット"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "影 マット"
+sentence = 7
+word = "5つ折り"
+enter = "vanish"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "胴縁"
+sentence = 2
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "四角い角"
+sentence = 2
+word = "角を落とした"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "四角い角"
+sentence = 4
+word = "丸い"
+enter = "vanish"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "寸法 30"
+sentence = 3
+word = "30ミリ"
+enter = "draw"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "寸法 40"
+sentence = 3
+word = "40ミリ"
+enter = "grow"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "丸い角の囲み"
+sentence = 4
+word = "丸い"
+enter = "draw"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "傷つけにくい"
+sentence = 4
+word = "内装を"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "コンパネ"
+sentence = 5
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "JAS"
+sentence = 5
+word = "JAS"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "3×6"
+sentence = 6
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "約 90cm"
+sentence = 6
+word = "約90センチ"
+enter = "grow"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "約 180cm"
+sentence = 6
+word = "180センチ"
+enter = "draw"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "マット"
+sentence = 7
+word = "イケア"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "マット"
+sentence = 7
+word = "5つ折り"
+enter = "vanish"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "IKEA"
+sentence = 7
+word = "イケア"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "マット 面1"
+sentence = 7
+word = "5つ折り"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "マット 面2"
+sentence = 7
+word = "5つ折り"
+enter = "move(-104, 0)"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "マット 面3"
+sentence = 7
+word = "5つ折り"
+enter = "move(-208, 0)"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "マット 面4"
+sentence = 7
+word = "5つ折り"
+enter = "move(-312, 0)"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "マット 面5"
+sentence = 7
+word = "5つ折り"
+enter = "move(-416, 0)"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "木の 2 つの囲み"
+sentence = 8
+enter = "draw"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "ホームセンターで買える"
+sentence = 8
+word = "ホームセンター"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "注釈"
+sentence = 2
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m2-4-material"
+element = "注釈"
+sentence = 3
+enter = "vanish"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-top"
+element = "右側の枠"
+sentence = 1
+word = "右側"
+enter = "draw"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-top"
+element = "タイヤハウス"
+sentence = 2
+word = "タイヤハウス"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-top"
+element = "マット"
+sentence = 4
+word = "マット"
+enter = "move(-400, 0)"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-top"
+element = "長さの矢印"
+sentence = 2
+word = "台を置く"
+enter = "draw"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-top"
+element = "長さの矢印"
+sentence = 4
+word = "約185センチ"
+enter = "vanish"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-top"
+element = "幅の矢印"
+sentence = 2
+word = "と幅"
+enter = "grow"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-top"
+element = "幅の矢印"
+sentence = 3
+enter = "vanish"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-top"
+element = "幅の寸法線"
+sentence = 3
+enter = "grow"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-top"
+element = "約 80cm"
+sentence = 3
+word = "約80センチ"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-top"
+element = "長さの寸法"
+sentence = 4
+word = "約185センチ"
+enter = "draw"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-side"
+element = "見取り図"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-side"
+element = "見取り図"
+sentence = 5
+enter = "to(-549, 196.6, 0.4)"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-side"
+element = "床と台"
+sentence = 5
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-side"
+element = "高さの寸法線"
+sentence = 5
+word = "床から"
+enter = "grow"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-side"
+element = "約 40cm"
+sentence = 5
+word = "約40センチ"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-side"
+element = "ペール缶"
+sentence = 6
+word = "20リットル"
+enter = "move(240, 0)"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-side"
+element = "すき間"
+sentence = 6
+word = "高さです"
+enter = "grow"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-side"
+element = "タイヤハウス"
+sentence = 7
+word = "タイヤハウス"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m2-5-side"
+element = "囲み 前半分"
+sentence = 7
+word = "前半分"
+enter = "draw"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "影 ①"
+sentence = 1
+word = "3段"
+enter = "fade"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "影 ②"
+sentence = 1
+word = "3段"
+enter = "fade"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "影 ③"
+sentence = 1
+word = "3段"
+enter = "fade"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "① 骨組み"
+sentence = 2
+enter = "fade"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "② 床板"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "③ マット"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "手順の囲み"
+sentence = 2
+enter = "draw"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "脚 奥1"
+sentence = 4
+word = "6本"
+enter = "grow"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "脚 奥2"
+sentence = 4
+word = "6本"
+enter = "grow"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "脚 奥3"
+sentence = 4
+word = "6本"
+enter = "grow"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "桁 前の枠"
+sentence = 2
+word = "骨組み"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "桁 後ろの枠"
+sentence = 2
+word = "骨組み"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "横の材 1"
+sentence = 3
+word = "骨組みも"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "横の材 2"
+sentence = 3
+word = "骨組みも"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "横の材 3"
+sentence = 3
+word = "骨組みも"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "横の材 4"
+sentence = 3
+word = "骨組みも"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "横の材 5"
+sentence = 3
+word = "骨組みも"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "横の材 6"
+sentence = 3
+word = "骨組みも"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "はしご形の枠"
+sentence = 3
+word = "みたいな"
+enter = "fade"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "脚 前1"
+sentence = 4
+word = "6本"
+enter = "grow"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "脚 前2"
+sentence = 4
+word = "6本"
+enter = "grow"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "脚 前3"
+sentence = 4
+word = "6本"
+enter = "grow"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "脚 6 本ほど"
+sentence = 4
+word = "6本"
+enter = "fade"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "ビス"
+sentence = 4
+word = "ビス"
+enter = "fade"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "小さな図"
+sentence = 5
+word = "タイヤハウス"
+enter = "fade"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "小さな図 脚"
+sentence = 5
+word = "タイヤハウス"
+enter = "fade"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "小さな図 脚"
+sentence = 5
+word = "内側"
+enter = "shift(0, -30)"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "コンパネ 前"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "コンパネ 後ろ"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "継ぎ目"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "たわみ"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "間の括弧"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "コンパネ 戻し"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "マット たたみ"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "マット 面1"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "マット 面2"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "マット 面3"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "マット 面4"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "マット 面5"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "台の下"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "塗装なし"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6a"
+part = "m2-6-build"
+element = "ペール缶"
+sentence = 0
+enter = "vanish"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "影 ①"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "影 ②"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "影 ③"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "① 骨組み"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "② 床板"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "③ マット"
+sentence = 4
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "手順の囲み"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "手順の囲み"
+sentence = 1
+enter = "shift(0, 80)"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "手順の囲み"
+sentence = 4
+enter = "shift(0, 80)"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "脚 奥1"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "脚 奥2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "脚 奥3"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "桁 前の枠"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "桁 後ろの枠"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "横の材 1"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "横の材 2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "横の材 3"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "横の材 4"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "横の材 5"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "横の材 6"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "はしご形の枠"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "脚 前1"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "脚 前2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "脚 前3"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "脚 6 本ほど"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "ビス"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "小さな図"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "小さな図"
+sentence = 1
+word = "コンパネ"
+enter = "vanish"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "小さな図 脚"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "小さな図 脚"
+sentence = 0
+enter = "shift(0, -30)"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "小さな図 脚"
+sentence = 1
+word = "コンパネ"
+enter = "vanish"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "コンパネ 前"
+sentence = 1
+word = "コンパネ"
+enter = "move(0, -24)"
+sound = "thud"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "コンパネ 前"
+sentence = 3
+enter = "dim"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "コンパネ 後ろ"
+sentence = 2
+word = "切り分けた"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "コンパネ 後ろ"
+sentence = 2
+word = "突き合わせ"
+enter = "shift(-8, 0)"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "コンパネ 後ろ"
+sentence = 3
+enter = "dim"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "継ぎ目"
+sentence = 2
+word = "突き合わせ"
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "たわみ"
+sentence = 3
+word = "たわみ"
+enter = "draw"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "たわみ"
+sentence = 3
+word = "@end"
+enter = "vanish"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "間の括弧"
+sentence = 3
+word = "間を"
+enter = "draw"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "間の括弧"
+sentence = 3
+word = "@end"
+enter = "vanish"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "コンパネ 戻し"
+sentence = 3
+word = "ええと"
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "マット たたみ"
+sentence = 4
+word = "マット"
+enter = "move(0, -24)"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "マット たたみ"
+sentence = 4
+word = "広げて"
+enter = "vanish"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "マット 面1"
+sentence = 4
+word = "広げて"
+enter = "fade"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "マット 面2"
+sentence = 4
+word = "広げて"
+enter = "move(-168, 0)"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "マット 面3"
+sentence = 4
+word = "広げて"
+enter = "move(-336, 0)"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "マット 面4"
+sentence = 4
+word = "広げて"
+enter = "move(-504, 0)"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "マット 面5"
+sentence = 4
+word = "広げて"
+enter = "move(-672, 0)"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "台の下"
+sentence = 6
+enter = "move(0, 30)"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "塗装なし"
+sentence = 5
+word = "塗装"
+enter = "draw"
+
+[[reveal]]
+scene = "6b"
+part = "m2-6-build"
+element = "ペール缶"
+sentence = 6
+word = "荷物置き"
+enter = "move(240, 0)"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "斜めの 2 枚"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "斜めの 2 枚"
+sentence = 1
+enter = "vanish"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "前の板"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "前の板"
+sentence = 1
+word = "切って"
+enter = "shift(-16, 0)"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "前の板"
+sentence = 2
+enter = "shift(16, 0)"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "後ろの板"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "後ろの板"
+sentence = 1
+word = "切って"
+enter = "shift(16, 0)"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "後ろの板"
+sentence = 2
+enter = "shift(-16, 0)"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "切り落とし帯"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "切り落とし帯"
+sentence = 3
+word = "目安"
+enter = "shift(0, 12)"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "切り落とし帯"
+sentence = 3
+word = "目安"
+enter = "dim"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "元の幅"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "長さを切る線"
+sentence = 1
+word = "前と後ろ"
+enter = "grow"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "字 前"
+sentence = 1
+word = "切って"
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "字 後ろ"
+sentence = 1
+word = "切って"
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "2 枚で 約 180cm"
+sentence = 2
+word = "約180センチ"
+enter = "draw"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "幅を切る線"
+sentence = 3
+enter = "draw"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "約 80cm"
+sentence = 3
+word = "80センチ"
+enter = "grow"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "ジグソー"
+sentence = 4
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "ジグソー"
+sentence = 4
+word = "ジグソー"
+enter = "shift(0, 409.5)"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "ジグソー"
+sentence = 4
+word = "@end"
+enter = "vanish"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "図面の枠"
+sentence = 5
+word = "先に図に"
+enter = "draw"
+
+[[reveal]]
+scene = "7"
+part = "m2-7-cut"
+element = "切り落とし"
+sentence = 5
+word = "むだ"
+enter = "fade"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-load"
+element = "台①"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-load"
+element = "台①"
+sentence = 2
+word = "ドアから"
+enter = "shift(330, 0)"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-load"
+element = "台①"
+sentence = 2
+word = "押し込む"
+enter = "shift(314, 0)"
+sound = "thud"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-load"
+element = "台②"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-load"
+element = "台②"
+sentence = 3
+enter = "shift(674, 0)"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-load"
+element = "囲み 台①"
+sentence = 2
+word = "1つずつ"
+enter = "draw"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-load"
+element = "囲み 台①"
+sentence = 2
+word = "ドアから"
+enter = "shift(330, 0)"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-load"
+element = "囲み 台①"
+sentence = 2
+word = "押し込む"
+enter = "shift(314, 0)"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-load"
+element = "囲み 台①"
+sentence = 3
+enter = "vanish"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-load"
+element = "囲み 継ぎ目"
+sentence = 3
+word = "突き合わせた"
+enter = "draw"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-dates"
+element = "台① 塗り"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-dates"
+element = "台① 塗り"
+sentence = 6
+enter = "vanish"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-dates"
+element = "台① 塗り"
+sentence = 6
+word = "のあと"
+enter = "fade"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-dates"
+element = "台② 塗り"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-dates"
+element = "台② 塗り"
+sentence = 6
+enter = "vanish"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-dates"
+element = "台② 塗り"
+sentence = 6
+word = "のあと"
+enter = "fade"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-dates"
+element = "台② 塗り"
+sentence = 7
+enter = "shift(-700, 0)"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-dates"
+element = "3/8 検査の前"
+sentence = 6
+enter = "fade"
+
+[[reveal]]
+scene = "8"
+part = "m2-8-dates"
+element = "3/16 検査のあと"
+sentence = 6
+word = "のあと"
+enter = "fade"
+
+[[reveal]]
+scene = "9"
+part = "m2-9-section"
+element = "断面"
+sentence = 1
+word = "この台なら"
+enter = "fade"
+
+[[reveal]]
+scene = "9"
+part = "m2-9-section"
+element = "人"
+sentence = 1
+word = "まっすぐ"
+enter = "grow"
+
+[[reveal]]
+scene = "9"
+part = "m2-9-section"
+element = "長さの寸法線"
+sentence = 2
+word = "長さは"
+enter = "draw"
+
+[[reveal]]
+scene = "9"
+part = "m2-9-section"
+element = "約 185cm"
+sentence = 2
+word = "約185センチ"
+enter = "fade"
+
+[[reveal]]
+scene = "9"
+part = "m2-9-section"
+element = "小さな図"
+sentence = 3
+word = "細長い台"
+enter = "fade"
+
+[[reveal]]
+scene = "9"
+part = "m2-9-section"
+element = "1 人用"
+sentence = 3
+word = "1人用"
+enter = "fade"
+
+[[reveal]]
+scene = "9"
+part = "m2-9-section"
+element = "空きの寸法線"
+sentence = 4
+enter = "grow"
+
+[[reveal]]
+scene = "9"
+part = "m2-9-section"
+element = "座れるくらいの空き"
+sentence = 4
+word = "座れる"
+enter = "fade"
+
+[[reveal]]
+scene = "9"
+part = "m2-9-section"
+element = "注釈"
+sentence = 4
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "見出し"
+sentence = 1
+word = "こう"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "胴縁 名前"
+sentence = 2
+word = "8本"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "胴縁 値"
+sentence = 2
+word = "約2600円"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "柱 胴縁"
+sentence = 2
+word = "約2600円"
+enter = "grow"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "コンパネ 名前"
+sentence = 3
+word = "1枚"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "コンパネ 値"
+sentence = 3
+word = "約2000円"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "柱 コンパネ"
+sentence = 3
+word = "約2000円"
+enter = "grow"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "ビス 名前"
+sentence = 4
+word = "1箱"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "ビス 値"
+sentence = 4
+word = "約260円"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "柱 ビス"
+sentence = 4
+word = "約260円"
+enter = "grow"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "マット 名前"
+sentence = 5
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "マット 値"
+sentence = 5
+word = "約3500円"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "柱 マット"
+sentence = 5
+word = "約3500円"
+enter = "grow"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "合計の線"
+sentence = 6
+enter = "draw"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "柱の括弧"
+sentence = 6
+enter = "grow"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "合計"
+sentence = 6
+word = "約8400円"
+enter = "count"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "注 目安"
+sentence = 7
+word = "今の"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "注 払った額ではない"
+sentence = 7
+word = "実際に"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "注釈"
+sentence = 7
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m2-10-cost"
+element = "注釈"
+sentence = 7
+word = "ホームセンター"
+enter = "vanish"
+

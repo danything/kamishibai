@@ -1,0 +1,5 @@
+[toolchain]
+# Dockerfile の rust のイメージと同じ版 (run.sh の RUST_VERSION)。上げるときは 3 か所をそろえる
+channel = "1.100.0"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
+  <!-- 透かし: プロフィールのマークの単色版。枠を地の色で塗り、字と縁の線とボルトの穴を抜く (透過) -->
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="150">
+      <rect x="3" y="35" width="144" height="80" rx="6" fill="#fff"/>
+      <rect x="9" y="41" width="132" height="68" rx="3" fill="none" stroke="#000" stroke-width="2.5"/>
+      <circle cx="33" cy="50" r="3.5" fill="#000"/>
+      <circle cx="117" cy="50" r="3.5" fill="#000"/>
+      <text x="75" y="101" text-anchor="middle" font-family="BIZ UDPGothic" font-weight="700" font-size="56" fill="#000">Do</text>
+    </mask>
+  </defs>
+  <rect x="3" y="35" width="144" height="80" rx="6" fill="#F0EDE0" mask="url(#cut)"/>
+</svg>

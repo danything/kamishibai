@@ -1,0 +1,711 @@
+# 2026-11-30: 掛け合いの台本 (delica/01-dialogue-draft.md) に合わせて、文の番号と語を付け直した (下の古いコメントの文の番号は前の台本のもの)
+# ---- 動きの計画 (design/motion/01.md 第 6 版 §3) の場面 5・7・8a・8b (部品は src/mparts/s05_08.rs) ----
+# 隅のリスト (checklist-mini) は場面 7〜11b の部品に同じ位置・同じ形で入れ、前の場面で付いたチェックは頭から出しておく
+
+# ======== 場面 5 思い込みをほどく ========
+# 2026-11-29: 1 文目を「1ナンバーは2人乗りやないとあかん、とよう言われます。」、2 文目を「ほな、なんで3人乗りで通ったんか。」にした (冒頭から思い込みの話を移した)。吹き出しと「よく言われる」は 1 文目で出し、2 文目の頭で左へ寄せる
+# 05-04 の終わりで、同じ絵を 1 つの要素にした部品 (m-5-corner) に切り替える (見た目は変わらない)。05-05 でそれを左下へ縮める
+
+# corner: 見えない枠の中心 (960, 445) を 0.25 倍で左下 (x 320〜745・y 607〜760) へ
+# ======== 場面 7 前の席は数えない ========
+[[cut]]
+scene = "7"
+sentence = 0
+pic = "m-7-floor"
+in = "wipe"
+
+[[reveal]]
+scene = "7"
+part = "m-7-floor"
+element = "床の図"
+sentence = 1
+word = "人の場所"
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m-7-floor"
+element = "前の席"
+sentence = 1
+word = "人の場所"
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m-7-floor"
+element = "リスト"
+sentence = 1
+word = "数え方"
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m-7-floor"
+element = "破線"
+sentence = 2
+word = "運転席"
+enter = "grow"
+
+[[reveal]]
+scene = "7"
+part = "m-7-floor"
+element = "人の場所はここから"
+sentence = 2
+word = "後ろの座席"
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m-7-floor"
+element = "前の席"
+sentence = 3
+word = "数えへん"
+enter = "dim"
+
+[[reveal]]
+scene = "7"
+part = "m-7-floor"
+element = "数えない"
+sentence = 3
+word = "数えへん"
+enter = "fade"
+
+[[reveal]]
+scene = "7"
+part = "m-7-floor"
+element = "囲み"
+sentence = 5
+word = "比べる相手"
+enter = "draw"
+
+[[reveal]]
+scene = "7"
+part = "m-7-floor"
+element = "札 2列目の左"
+sentence = 5
+word = "左の1席"
+enter = "fade"
+
+# ======== 場面 8a 床の広さ (人の床) ========
+
+[[cut]]
+scene = "8a"
+sentence = 0
+pic = "m-8a-floor"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "床の図"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "前の席"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "リスト"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "囲み 7"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "札 2列目の左"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "囲み 7"
+sentence = 1
+enter = "vanish"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "札 2列目の左"
+sentence = 1
+enter = "vanish"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "問い"
+sentence = 1
+word = "どう比べる"
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "荷物の箱"
+sentence = 2
+word = "荷物を積む"
+enter = "move(40, 0)"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "問い"
+sentence = 2
+word = "人の床"
+enter = "vanish"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "人の床 真下"
+sentence = 2
+word = "真下に"
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "前 25cm"
+sentence = 2
+word = "25センチ"
+enter = "grow"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "囲み 席"
+sentence = 3
+enter = "draw"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "幅 510"
+sentence = 3
+word = "幅51"
+enter = "grow"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "奥行き 455"
+sentence = 3
+word = "奥行き"
+enter = "draw"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "幅 510"
+sentence = 3
+word = "@end"
+enter = "dim"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "奥行き 455"
+sentence = 3
+word = "@end"
+enter = "dim"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "囲み 席"
+sentence = 3
+word = "@end"
+enter = "dim"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "m²"
+sentence = 4
+word = "0.36"
+enter = "fade"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "0.36"
+sentence = 4
+word = "0.36"
+enter = "count"
+
+[[reveal]]
+scene = "8a"
+part = "m-8a-floor"
+element = "棒 人の床"
+sentence = 4
+word = "平方メートル"
+enter = "grow"
+
+# ======== 場面 8b 床の広さ (荷物の床) ========
+# 08b-04 の頭で、同じ絵を 1 つの要素にした部品 (m-8b-naltec) に替えて隅へ縮める。
+# 08b-06 の頭で、元の大きさの床の図の部品 (m-8b-cargo) に替え、床の図を fade で出し直す (切り替えが規程の枠と隅の図の vanish の代わり)。
+# 08b-05 の後の型 3 の間 (0.6 秒) には動きを置かない
+
+# 「ナルテック、ふんさ——」(2026-11-28) で切ったあとも規程の表紙のまま、「節約のために、飲み込みましょう。」を言い終わってから床の図へ (笑いどころの間の決まり)
+# corner + dim: 見えない枠の中心 (1040, 445) を 0.35 倍で左下 (x 120〜652・y 540〜760) へ
+
+# ---- 2026-11-29 (持ち主「笑いの要素が弱い。画面内で文字でちょろっと出してもわからん」): 場面 5 は「何回読んでも、書いてへん。」を声と大きい一枚 (m-g-kaitehen) にし、隅の注釈を外した。場面 8b は文を詰めた (文の番号を付け直した) ----
+
+# ---- 2026-11-29 (持ち主「どこにも書いてへんのですは別に笑えへん…是正したい」「結構辛口で炎上上等で良い」): 場面 5 を書き直した。大きい一枚 (m-g-kaitehen) と通達の表紙・虫めがねをやめ、読んだ決まりの札 5 枚と検索の窓「2人まで」→「0 件」。05-05 の後 0.6 秒・05-06 (四国めたん) の後 0.6 秒・05-07「ネットです。」の後 1.0 秒は画を止める (動きを置かない) ----
+
+[[cut]]
+scene = "5"
+sentence = 0
+pic = "m-5-myth"
+in = "wipe"
+
+[[cut]]
+scene = "5"
+sentence = 10
+word = "@end"
+pic = "m-5-corner"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "吹き出し"
+sentence = 1
+word = "2人乗り"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "よく言われる"
+sentence = 1
+word = "聞いた"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "吹き出し"
+sentence = 1
+word = "@end"
+enter = "shift(-560, 0)"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "よく言われる"
+sentence = 1
+word = "@end"
+enter = "shift(-560, 0)"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "札 法律"
+sentence = 2
+word = "法律"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "札 政令"
+sentence = 2
+word = "政令"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "札 省令"
+sentence = 2
+word = "省令"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "札 通達"
+sentence = 2
+word = "通達"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "札 審査事務規程"
+sentence = 2
+word = "審査事務規程"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "読んだ印"
+sentence = 3
+word = "全部"
+enter = "draw"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "検索の窓"
+sentence = 4
+word = "2人まで"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "0 件"
+sentence = 4
+word = "どこにも"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "出どころ"
+sentence = 6
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "取り消し線"
+sentence = 9
+word = "義務は"
+enter = "draw"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "荷物の床の四角"
+sentence = 10
+word = "荷物と"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "書いてある決まり"
+sentence = 10
+word = "荷物と"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "人の床の四角"
+sentence = 10
+word = "人の場所"
+enter = "fade"
+
+[[reveal]]
+scene = "5"
+part = "m-5-myth"
+element = "蛍光ペン"
+sentence = 10
+word = "決まりだけ"
+enter = "draw"
+
+[[reveal]]
+scene = "5"
+part = "m-5-corner"
+element = "まとめ"
+sentence = 11
+word = "5つ"
+enter = "to(-428, 238, 0.25)"
+
+[[reveal]]
+scene = "5"
+part = "m-5-corner"
+element = "条件の箱"
+sentence = 11
+word = "5つ"
+enter = "fade"
+
+# 縮んだ枠が、場面 6 の頭でチェック欄の 4・5 に重なって残っていたので、場面 5 の終わりで消す (2026-11-29)
+
+[[reveal]]
+scene = "5"
+part = "m-5-corner"
+element = "まとめ"
+sentence = 11
+word = "@end"
+enter = "vanish"
+
+[[cut]]
+scene = "8b"
+sentence = 0
+pic = "m-8b-floor"
+
+[[cut]]
+scene = "8b"
+sentence = 6
+pic = "m-8b-naltec"
+
+[[cut]]
+scene = "8b"
+sentence = 9
+pic = "m-8b-cargo"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "床の図"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "3列目の枠"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "人の床"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "リスト"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "荷物の箱"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "荷物の箱"
+sentence = 1
+enter = "vanish"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "荷物の床の外形"
+sentence = 1
+word = "もっと広く"
+enter = "draw"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "ステーションワゴン"
+sentence = 4
+word = "ステーション"
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "3列目の枠"
+sentence = 5
+word = "外した床"
+enter = "vanish"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "外した場所の床"
+sentence = 5
+word = "外した床"
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "凡例 荷物の床"
+sentence = 5
+word = "荷物の床に"
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-naltec"
+element = "床の図"
+sentence = 6
+word = "これは"
+enter = "to(-654, 205, 0.35)"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-naltec"
+element = "床の図"
+sentence = 6
+word = "これは"
+enter = "dim"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-naltec"
+element = "リスト"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-naltec"
+element = "規程の枠"
+sentence = 6
+word = "ナルテック"
+enter = "move(200, 0)"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-naltec"
+element = "該当の行"
+sentence = 6
+word = "規程"
+enter = "draw"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-naltec"
+element = "独立行政法人"
+sentence = 7
+word = "国でもない"
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-naltec"
+element = "囲み 4-17"
+sentence = 7
+word = "解釈を"
+enter = "draw"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-naltec"
+element = "?"
+sentence = 7
+word = "ええんか"
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-naltec"
+element = "独立行政法人"
+sentence = 8
+word = "飲み込み"
+enter = "dim"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-naltec"
+element = "?"
+sentence = 8
+word = "飲み込み"
+enter = "dim"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-cargo"
+element = "床の図"
+sentence = 9
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-cargo"
+element = "リスト"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-cargo"
+element = "もとの荷室"
+sentence = 9
+word = "もとの荷室"
+enter = "grow"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-cargo"
+element = "長さ 2,000"
+sentence = 9
+word = "合わせて"
+enter = "draw"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-cargo"
+element = "幅 1,300"
+sentence = 9
+word = "合わせて"
+enter = "grow"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-cargo"
+element = "2.60"
+sentence = 9
+word = "2.6"
+enter = "count"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-cargo"
+element = "棒 荷物の床"
+sentence = 10
+word = "7倍"
+enter = "grow"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-cargo"
+element = "チェック 1"
+sentence = 10
+word = "@end"
+enter = "draw"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-cargo"
+element = "チェック 2"
+sentence = 10
+word = "@end"
+enter = "draw"
+
+# 2026-11-29 (持ち主「因果関係が逆」): 08b-02「ナルテックの審査事務規程は、ステーションワゴンを…決めてます。」・08b-03「箱型も、これを準用できます。」を足し、後ろの文の番号を 2 つずらした。2026-12-02 に 08b-03 を「車検証が箱型の車でも、並行輸入車の審査の決まりでステーションワゴンに分けられる車は、同じ扱いです。」に替え、札を「別添3 6.2.10.」にした (台本の札は全文「別添3 並行輸入自動車審査要領 6.2.10.」。全文は右の安全域を越えるので画面では短く) (番号はそのまま)
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "札 4-17-1(2)"
+sentence = 2
+word = "審査事務規程"
+enter = "fade"
+
+[[reveal]]
+scene = "8b"
+part = "m-8b-floor"
+element = "札 別添3 6.2.10."
+sentence = 3
+word = "箱型"
+enter = "fade"

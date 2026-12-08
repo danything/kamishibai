@@ -1,0 +1,990 @@
+# 2026-11-30: 掛け合いの台本 (delica/01-dialogue-draft.md) に合わせて、文の番号と語を付け直した (下の古いコメントの文の番号は前の台本のもの)
+# ---- 動きの計画 (design/motion/01.md 第 6 版 §3) の場面 9a・10・11a・11b・11c (部品は src/mparts/s09_11.rs) ----
+# 写真の上に囲みを重ねる仕組みは無いので、9a の 350kg は「写真 → 手書きの所を寄せた写真 → 描き起こした図」、
+# 11b のネットは「写真 (囲みなし) → 描き起こした図 (寸法・金具の拡大)」にした。写真のカットの間は隅のリストは出ない
+
+# ======== 場面 9a 重さ (350kg) ========
+
+# ======== 場面 10 2 トンは切れない (9b の終わりの形から足す。2026-11-28 の 5 文) ========
+# 10-01 2トン以下…重量税は安くなります / 10-02 けど、デリカは…重いんです / 10-03 しかも最大積載量は最大の値にする決まりなんで、車を軽うしても、積める重さが増えるだけです /
+# 10-04 車両総重量は2325キロで、2トンは超えてまいます / 10-05 ここは、割り切るしかありません (2026-11-29: 前置きの「元にしたブログ」の文を消した)
+[[cut]]
+scene = "10"
+sentence = 0
+pic = "m-10-weight"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "上限"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "総重量の札"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "量ったあと"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "右 車両重量"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "右 人 165"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "350"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "9b で足した所"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "リスト"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "チェック 1"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "チェック 2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "チェック 3"
+sentence = 0
+enter = "fade"
+
+# ---- 10-01 (2026-11-29: 前置きの文とブログのカードを消した) ----
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "2t の線"
+sentence = 2
+word = "2トン以下"
+enter = "draw"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "2t の札"
+sentence = 2
+word = "税は安く"
+enter = "fade"
+
+# ---- 10-02 (9b で足した要素は 1 つの要素にまとめてあり、1 つの vanish で消える) ----
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "9b で足した所"
+sentence = 3
+word = "デリカは"
+enter = "vanish"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "囲み 車両重量"
+sentence = 3
+word = "重い"
+enter = "draw"
+
+# ---- 10-03 ----
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "囲み 荷物"
+sentence = 4
+word = "最大積載量は"
+enter = "draw"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "最大の値"
+sentence = 4
+word = "値にする"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "囲み 車両重量"
+sentence = 4
+word = "値にする"
+enter = "vanish"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "囲み 荷物"
+sentence = 4
+word = "値にする"
+enter = "vanish"
+
+# swap (車両重量 → 軽い車) + 人と荷物が下がる
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "右 車両重量"
+sentence = 4
+word = "軽うしても"
+enter = "vanish"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "軽い車"
+sentence = 4
+word = "軽うしても"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "右 人 165"
+sentence = 4
+word = "軽うしても"
+enter = "shift(0, 40)"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "350"
+sentence = 4
+word = "軽うしても"
+enter = "shift(0, 40)"
+
+# swap (荷物 350 → 上限の線まで伸びた荷物)
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "350"
+sentence = 4
+word = "増える"
+enter = "vanish"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "伸びた荷物"
+sentence = 4
+word = "増える"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "囲み 上限の線"
+sentence = 4
+word = "増えるだけ"
+enter = "draw"
+
+# 10-03 の後: 例えのブロックを元の 1,810・165・350 に戻す (swap)
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "軽い車"
+sentence = 5
+enter = "vanish"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "右 人 165"
+sentence = 5
+enter = "vanish"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "伸びた荷物"
+sentence = 5
+enter = "vanish"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "囲み 上限の線"
+sentence = 5
+enter = "vanish"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "最大の値"
+sentence = 5
+enter = "vanish"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "元の柱"
+sentence = 5
+enter = "fade"
+
+# ---- 10-04 ----
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "括弧"
+sentence = 5
+word = "車両総重量は"
+enter = "grow"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "2,325kg"
+sentence = 5
+word = "2325キロ"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "囲み 2t より上"
+sentence = 5
+word = "2トンは超え"
+enter = "draw"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "超える"
+sentence = 5
+word = "2トンは超え"
+enter = "fade"
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "2t の札"
+sentence = 5
+word = "@end"
+enter = "dim"
+
+# ---- 10-05 ----
+
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "割り切る"
+sentence = 7
+word = "割り切る"
+enter = "fade"
+
+# ======== 場面 11a 出し入れ口 ========
+
+# ドアは上へ 100px (120 だと上の端が y 120 より上に出る)
+# ======== 場面 11b 仕切り ========
+# 2026-11-29: ボルトの要素は外した (持ち主「ボルトで留めたとか言わんでええ」)
+# 上からの図では仕切りは横向きなので、grow は左から伸びる
+# チェック 5 は文の終わり。リストと表紙の vanish は、次の場面 11c の slide で一緒に出ていく形にした (文の後に 0.6 秒の余りが無いため)
+# ======== 場面 11c 検査官とのやりとり (前の車 (レガシィ) のときの話) ========
+# 11c-04 の頭で今の話の部品 (m-11c-docs) に切り替える (レーン・吹き出し・札の vanish の代わり)
+# ---- 笑いどころの注釈 (2026-11-28、持ち主「1 分に 1 回ぐらい」) ----
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "+100kg 天丼"
+sentence = 4
+word = "@end"
+enter = "fade"
+[[reveal]]
+scene = "10"
+part = "m-10-weight"
+element = "+100kg 天丼"
+sentence = 5
+word = "@end+2.0"
+enter = "vanish"
+
+# ---- 2026-11-29: 9a は写真を長く (表に替えるのを「250キロ」まで遅らせた)。11a・11b・11c は文を詰めた。11b の「カインズ」と 11c の「言うてみるもんですね」は声と大きい一枚 (m-g-cainz・m-g-iutemiru) にし、隅の注釈を外した。11c は 2 文目に金網の絵を出す ----
+
+
+[[cut]]
+scene = "9a"
+sentence = 4
+pic = "m-9a-seat"
+
+[[cut]]
+scene = "9a"
+sentence = 0
+pic = "photo:20260316_163248-door-s"
+
+[[cut]]
+scene = "9a"
+sentence = 7
+word = "250キロ"
+pic = "m-9a-calc"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-seat"
+element = "床のほか"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-seat"
+element = "席"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-seat"
+element = "リスト"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-seat"
+element = "チェック 1"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-seat"
+element = "チェック 2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-seat"
+element = "囲み 席"
+sentence = 5
+word = "2列目の"
+enter = "draw"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-seat"
+element = "床のほか"
+sentence = 5
+word = "1人分"
+enter = "dim"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-seat"
+element = "人 55kg"
+sentence = 5
+word = "55キロ"
+enter = "fade"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-calc"
+element = "リスト"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-calc"
+element = "チェック 1"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-calc"
+element = "チェック 2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-calc"
+element = "事前の計算"
+sentence = 7
+word = "250キロ"
+enter = "fade"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-calc"
+element = "250kg"
+sentence = 7
+word = "250キロ"
+enter = "fade"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-calc"
+element = "矢印"
+sentence = 8
+word = "100キロ"
+enter = "draw"
+
+[[reveal]]
+scene = "9a"
+part = "m-9a-calc"
+element = "+100kg ?"
+sentence = 8
+word = "100キロ"
+enter = "fade"
+
+[[cut]]
+scene = "11a"
+sentence = 0
+pic = "m-11a-rear"
+in = "slide(+1)"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "リスト"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "チェック 1"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "チェック 2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "チェック 3"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "ドア"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "ドア"
+sentence = 2
+word = "後ろのドア"
+enter = "shift(0, -100)"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "ドア"
+sentence = 2
+word = "後ろのドア"
+enter = "dim"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "写真からの目安"
+sentence = 3
+word = "写真から"
+enter = "fade"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "囲み 口"
+sentence = 3
+word = "開いた口"
+enter = "draw"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "幅 1.3m"
+sentence = 3
+word = "幅が約1.3"
+enter = "draw"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "高さ 1m"
+sentence = 3
+word = "高さは"
+enter = "grow"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "800 の四角"
+sentence = 4
+word = "800ミリ"
+enter = "move(200, 0)"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "チェック 4"
+sentence = 4
+word = "超える"
+enter = "draw"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "荷室の高さ"
+sentence = 5
+word = "荷室の高さ"
+enter = "grow"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "口の寸法 紺"
+sentence = 5
+word = "開いた口"
+enter = "fade"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "荷室の高さ"
+sentence = 5
+word = "開いた口"
+enter = "dim"
+
+[[reveal]]
+scene = "11a"
+part = "m-11a-rear"
+element = "測るのは口"
+sentence = 5
+word = "@end"
+enter = "fade"
+
+[[cut]]
+scene = "11b"
+sentence = 0
+pic = "photo:20260308_164802-net-s"
+
+[[cut]]
+scene = "11b"
+sentence = 4
+word = "荷物が横"
+pic = "m-11b-top"
+
+[[cut]]
+scene = "11b"
+sentence = 5
+pic = "m-11b-side"
+in = "slide(+1)"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-top"
+element = "リスト"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-top"
+element = "チェック 1"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-top"
+element = "チェック 2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-top"
+element = "チェック 3"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-top"
+element = "チェック 4"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-top"
+element = "仕切り"
+sentence = 4
+word = "席の横"
+enter = "grow"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-top"
+element = "荷物の箱"
+sentence = 4
+word = "荷物が横"
+enter = "move(40, 0)"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-top"
+element = "仕切り 紺"
+sentence = 4
+word = "残した席"
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-top"
+element = "1 枚だけ"
+sentence = 4
+word = "@end"
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "リスト"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "チェック 1"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "チェック 2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "チェック 3"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "チェック 4"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "囲み 背もたれ"
+sentence = 5
+word = "背もたれ"
+enter = "draw"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "通達"
+sentence = 7
+word = "通達では"
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "500kg 以下"
+sentence = 7
+word = "500キロ以下"
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "この車 350kg"
+sentence = 8
+word = "350キロ"
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "守る矢印"
+sentence = 9
+word = "守られる"
+enter = "draw"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "高さの線"
+sentence = 10
+enter = "draw"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "積載はこの高さまで"
+sentence = 10
+word = "荷物は"
+enter = "fade"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "箱 1"
+sentence = 10
+word = "低う積ん"
+enter = "move(0, -40)"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "箱 2"
+sentence = 10
+word = "低う積ん"
+enter = "move(0, -40)"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "箱 3"
+sentence = 10
+word = "低う積ん"
+enter = "move(0, -40)"
+
+[[reveal]]
+scene = "11b"
+part = "m-11b-side"
+element = "チェック 5"
+sentence = 10
+word = "@end"
+enter = "draw"
+
+[[cut]]
+scene = "11c"
+sentence = 0
+pic = "m-11c-talk"
+in = "slide(+1)"
+
+[[cut]]
+scene = "11c"
+sentence = 9
+word = "@end"
+pic = "m-g-iutemiru"
+
+[[cut]]
+scene = "11c"
+sentence = 11
+word = "通達や"
+pic = "m-11c-docs"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-talk"
+element = "レーン"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-talk"
+element = "決まりに書いてへん"
+sentence = 2
+word = "決まりに"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-talk"
+element = "レガシィの札"
+sentence = 3
+word = "レガシィ"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-talk"
+element = "金網"
+sentence = 3
+word = "100均"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-talk"
+element = "ラベル 検査官"
+sentence = 5
+word = "検査官には"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-talk"
+element = "吹き出し 検査官"
+sentence = 5
+word = "留めてへん"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-talk"
+element = "蛍光ペン"
+sentence = 5
+word = "@end"
+enter = "draw"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-talk"
+element = "吹き出し 返し"
+sentence = 7
+word = "ボルトで留めても"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-talk"
+element = "2 行目"
+sentence = 7
+word = "回せば外れる"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-talk"
+element = "ラベル 制作者"
+sentence = 8
+word = "返したら"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-talk"
+element = "通った"
+sentence = 8
+word = "通った"
+enter = "draw"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-docs"
+element = "枠 法令"
+sentence = 11
+word = "法令"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-docs"
+element = "枠 通達"
+sentence = 11
+word = "通達や"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-docs"
+element = "枠 規程"
+sentence = 11
+word = "規程"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-docs"
+element = "蛍光ペン 法令"
+sentence = 12
+word = "読み込んで"
+enter = "draw"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-docs"
+element = "蛍光ペン 通達"
+sentence = 12
+word = "読み込んで"
+enter = "draw"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-docs"
+element = "蛍光ペン 規程"
+sentence = 12
+word = "読み込んで"
+enter = "draw"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-docs"
+element = "矢印"
+sentence = 12
+word = "根拠を示して"
+enter = "draw"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-docs"
+element = "根拠"
+sentence = 12
+word = "根拠を示して"
+enter = "fade"
+
+[[reveal]]
+scene = "11c"
+part = "m-11c-docs"
+element = "根拠を示して返す"
+sentence = 12
+word = "言い返せる"
+enter = "fade"

@@ -1,0 +1,1268 @@
+# 2026-11-30: 掛け合いの台本 (delica/01-dialogue-draft.md) に合わせて、文の番号と語を付け直した (下の古いコメントの文の番号は前の台本のもの)
+# ---- 動きの計画 (design/motion/01.md 第 6 版 §3) の場面 17・17b・18・19 (部品は src/mparts/s17_19.rs) ----
+# 隅に寄せる・まとめて消す・まとめて薄くする所は、前の絵の最後の形を 1 つの要素 (「前の絵」「流れ図」「表」「4マス」) にした部品へカットで替え、その要素を 1 回だけ動かす
+# (要素ごとに動かすと、道具が 0.1 秒ずつずらすため)。to(dx, dy, s) の値は s17_19.rs の FLOW_CORNER・TABLE_CORNER と同じ
+
+# ================= 場面 17 手続きの流れ =================
+
+# 「流れ自体は、単純です。」の後で切る (型 2・無音 1.0 秒は何も動かさない)。書類の山は doc-pile.jpg (下の行)
+# 2026-11-28: 実際の書類の写真 (塗りつぶして隠した 6 枚を少しずつずらして重ねた delica/storyboard-photos/doc-pile.jpg。元は delica/doc-pile/) で、2.5 秒で 4% 寄る
+# 書類の山を見せ、赤ペンで「単純」を消して「書類は多め」と書き直してから流れ図に戻る (型 2。無音は 3.2 秒。2026-11-29)
+# ---- m-17-intro (17-01〜17-05) ----
+# ---- m-17-flow-a (17-06〜17-07): 札とカードが消え、薄い箱の流れ図 ----
+# ---- m-17-flow (17-08〜17-11) ----
+# 2026-11-29: 流れの文の順を「予約 (7) → 座席を外す (8) → 機械で QR (9) → 書面のこと (10・11) → 検査 (12) → 登録 (13)」にした (前は書面の話が予約の直後にあり、続く「座席を外して」が検査の当日に聞こえた)
+# ---- m-17-route (17-12〜17-14) ----
+# ---- m-17-flow2 (17-15): 道のりなどが消え、元の大きさの流れ図。予約と座席を外すを入れ替える ----
+# ---- m-17-etc (17-16〜17-17) ----
+# ---- m-17-toll (17-18) ----
+# ---- m-17-booking (17-19〜17-20) ----
+# ================= 場面 17b かかったお金 =================
+# 注釈「※ 値段は、覚えていません」を表を止めたまま 3 秒見せてから、税の表へ (2026-11-28、笑いどころの間の決まり)
+# 業者の注釈 (2026-11-29 に場面 1 から移した): 合計のあとの間 (0.8 秒) に出し、約 2.8 秒で消す (17b-09 の「値段は、覚えていません」とは重ならない)
+# ---- m-17b-tax (17b-10〜17b-14) ----
+# 画面の注釈は 17b-09 の後に出て、約 3 秒 (17b-10 の 2.5 秒と文の間) で消える
+# ================= 場面 18 トドロク =================
+# 2026-11-28: 計算書を先、台帳を後にした。最後の文で計算書の URL に戻る
+# ================= 場面 19 まとめ =================
+# 終わりの画面 (end-screen) は今の部品のまま、19-10 の文の後に出す
+# 終わりの画面は 19-09 から (YouTube の終わりの画面は 5 秒以上要る。19-10「次の動画は…」はこの上で読む。2026-11-27)
+# 三角の印は左 300px から入って留まる (計画の shift(+300, 0) を、出す形の move で)
+# 2026-11-28 (持ち主の決定・テンポの提案 A): 図の間に手持ちの写真を 2〜3 秒挟む。「検査は、2026年3月16日です。」の間だけ、その日の外観の写真 (写真だけゆっくり寄る)
+# 2026-11-28 (持ち主の決定・テンポの提案 A): まとめの最初の文「1ナンバーは、2人乗りやなくても通ります。」の間だけ、検査のあとの外観の写真を挟み、次の文で合計の図に戻る
+# 場面 5 の注釈の回収を写真の上で 3 秒見せてから、合計の図に戻る (2026-11-28、笑いどころの間の決まり)
+# ---- 笑いどころの注釈 (2026-11-28、持ち主「1 分に 1 回ぐらい」) ----
+
+# ---- 2026-11-29: 場面 17 は文を 16 に詰め、2・3 文目の業者の話を声と大きい一枚 (m-g-gyosha) にした。流れ図の並べ替え (m-17-flow2: 予約の箱が消え、座席の箱が検査の箱に重なっていた) と、ナンバーの写真・料金所の絵は外した。17b は「値段は、覚えてません。」を大きい一枚 (m-g-nedan) にし、足した文 (4月1日を過ぎてから…) で 4月1日の線を出す。18 は文を 5 つに詰め、画面の数字を消した。19 は文を 8 つに詰め、最後の「寝てみると、硬いです。」を大きい一枚 (m-g-katai) にしてから終わりの画面へ ----
+
+[[cut]]
+scene = "17b"
+sentence = 0
+pic = "m-17b-cost"
+in = "slide(+1)"
+
+[[cut]]
+scene = "17b"
+sentence = 9
+word = "自動車税"
+pic = "m-17b-tax"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "2026年3月の額"
+sentence = 1
+word = "2026年3月"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "見出し"
+sentence = 1
+word = "の額で"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "検査手数料"
+sentence = 2
+word = "検査の手数料"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "検査手数料 額"
+sentence = 2
+word = "2600円"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "登録手数料 行"
+sentence = 3
+word = "登録が"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "ナンバー 行"
+sentence = 4
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "重量税"
+sentence = 5
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "重量税 額"
+sentence = 5
+word = "9900円"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "自賠責"
+sentence = 6
+word = "自賠責は"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "12か月なら"
+sentence = 7
+word = "12か月"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "自賠責 額"
+sentence = 7
+word = "1万6900円"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "合計"
+sentence = 8
+word = "合わせて"
+enter = "draw"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "合計 額"
+sentence = 8
+word = "約3万1700円"
+enter = "count"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "合計の蛍光ペン"
+sentence = 8
+word = "約3万1700円"
+enter = "draw"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "仕切りの材料"
+sentence = 8
+word = "@end"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-cost"
+element = "数千円"
+sentence = 8
+word = "@end"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "表"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "表"
+sentence = 9
+word = "注意したい"
+enter = "to(-646, 184, 0.4)"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "自動車税"
+sentence = 9
+word = "自動車税"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "年度の帯"
+sentence = 10
+word = "年度の途中"
+enter = "draw"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "用途を変えた月"
+sentence = 10
+word = "用途を変えて"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "精算なし"
+sentence = 10
+word = "その年度"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "乗用 45,000円"
+sentence = 10
+word = "4万5000円"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "戻りの取り消し線"
+sentence = 10
+word = "返って"
+enter = "draw"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "4月1日の線"
+sentence = 11
+word = "4月1日"
+enter = "grow"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "4月1日の矢印"
+sentence = 13
+word = "4月1日"
+enter = "draw"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "4月1日より前に"
+sentence = 13
+word = "済ませ"
+enter = "fade"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "次の年度"
+sentence = 14
+word = "次の年度"
+enter = "grow"
+
+[[reveal]]
+scene = "17b"
+part = "m-17b-tax"
+element = "貨物 8,000円"
+sentence = 14
+word = "8000円"
+enter = "fade"
+
+[[cut]]
+scene = "18"
+sentence = 0
+pic = "m-18-screen"
+
+[[cut]]
+scene = "18"
+sentence = 6
+pic = "m-18-ledger"
+in = "slide(+1)"
+
+[[reveal]]
+scene = "18"
+part = "m-18-screen"
+element = "URL の蛍光ペン"
+sentence = 3
+word = "トドロクの"
+enter = "draw"
+
+[[reveal]]
+scene = "18"
+part = "m-18-screen"
+element = "URL への矢印"
+sentence = 3
+word = "重量分布"
+enter = "draw"
+
+[[reveal]]
+scene = "18"
+part = "m-18-screen"
+element = "前軸"
+sentence = 4
+word = "軸の重さ"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-screen"
+element = "後軸"
+sentence = 4
+word = "軸の重さ"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-screen"
+element = "座席の位置"
+sentence = 4
+word = "座席の位置"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-screen"
+element = "車両総重量"
+sentence = 4
+word = "車両総重量"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-screen"
+element = "上限"
+sentence = 4
+word = "上限と"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-screen"
+element = "判定"
+sentence = 4
+word = "判定が"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-screen"
+element = "ログイン"
+sentence = 5
+word = "無料"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "流れ図 小"
+sentence = 6
+word = "台帳"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "流れ図 小"
+sentence = 6
+word = "台帳"
+enter = "vanish"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "画面"
+sentence = 6
+word = "台帳"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "トドロク"
+sentence = 6
+word = "業者"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "工程 1"
+sentence = 6
+word = "工程に"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "工程 2"
+sentence = 6
+word = "工程に"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "工程 3"
+sentence = 6
+word = "工程に"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "工程 4"
+sentence = 6
+word = "工程に"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "工程 5"
+sentence = 6
+word = "工程に"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "工程 6"
+sentence = 6
+word = "工程に"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "工程 7"
+sentence = 6
+word = "工程に"
+enter = "fade"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "持ち物の囲み"
+sentence = 6
+word = "工程"
+enter = "draw"
+
+[[reveal]]
+scene = "18"
+part = "m-18-ledger"
+element = "現金の囲み"
+sentence = 6
+word = "台帳"
+enter = "draw"
+
+# ---- 2026-11-29 (長さを詰めた 2 回目): 場面 17 は「古い情報」の文と「今のナンバーのまま走れます」を外して 15 文に。19 は「休日によく乗るんやったら…」を外して 7 文に ----
+
+
+[[cut]]
+scene = "17"
+sentence = 0
+pic = "m-17-intro"
+
+[[cut]]
+scene = "17"
+sentence = 3
+word = "@end"
+pic = "m-g-gyosha"
+
+[[cut]]
+scene = "17"
+sentence = 4
+word = "@end"
+pic = "m-17-intro"
+
+[[cut]]
+scene = "17"
+sentence = 6
+pic = "m-17-flow-a"
+
+[[cut]]
+scene = "17"
+sentence = 6
+word = "@smash1"
+pic = "photo:doc-pile"
+over = "m-17-pen"
+
+# 2026-11-29: 書類の山の上で赤ペンの訂正 (m-17-pen) を見せ、次の文「まず、検査を予約。」の頭で流れ図に戻る
+[[cut]]
+scene = "17"
+sentence = 7
+pic = "m-17-flow"
+
+[[cut]]
+scene = "17"
+sentence = 13
+pic = "photo:20260316_163248-rear-s"
+
+[[cut]]
+scene = "17"
+sentence = 14
+pic = "m-17-route"
+
+[[cut]]
+scene = "17"
+sentence = 18
+pic = "m-17-booking"
+in = "slide(+1)"
+
+[[cut]]
+scene = "17"
+sentence = 19
+pic = "m-17-etc"
+in = "slide(+1)"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "見出し"
+sentence = 4
+word = "構造変更"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "車"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "検査場"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "車"
+sentence = 4
+enter = "shift(480, 0)"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "古い情報のカード"
+sentence = 5
+enter = "move(200, 0)"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "カードの蛍光ペン"
+sentence = 5
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "2025年4月〜"
+sentence = 5
+word = "2025年4月"
+enter = "flip"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "乗用車 →"
+sentence = 5
+word = "乗用車を"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "3.5t 以下の貨物"
+sentence = 5
+word = "3.5トン以下"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "札の囲み"
+sentence = 5
+word = "変更は"
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "古い情報のカード"
+sentence = 5
+word = "要らん"
+enter = "dim"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "カードの蛍光ペン"
+sentence = 5
+word = "要らん"
+enter = "dim"
+
+[[reveal]]
+scene = "17"
+part = "m-17-intro"
+element = "カードの取り消し線"
+sentence = 5
+word = "要らん"
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow-a"
+element = "前の絵"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow-a"
+element = "前の絵"
+sentence = 6
+enter = "vanish"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow-a"
+element = "箱"
+sentence = 6
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow-a"
+element = "取り消し線"
+sentence = 6
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow-a"
+element = "矢印"
+sentence = 6
+word = "流れ自体"
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "箱"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "取り消し線"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "矢印"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "ナンバー 300"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "明 予約"
+sentence = 7
+word = "予約"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "明 座席"
+sentence = 8
+word = "座席を"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "明 QR"
+sentence = 9
+word = "機械で"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "書類"
+sentence = 9
+word = "書類が"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "明 書面"
+sentence = 10
+word = "書面を"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "明 検査"
+sentence = 12
+word = "構造等変更検査"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "量り"
+sentence = 12
+word = "量って"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "明 登録"
+sentence = 12
+word = "登録を"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "ナンバー 300"
+sentence = 12
+word = "新しいナンバー"
+enter = "vanish"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "ナンバー 100"
+sentence = 12
+word = "新しいナンバー"
+enter = "flip"
+sound = "flip"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "検査の囲み"
+sentence = 12
+word = "@end"
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "検査の日"
+sentence = 12
+word = "@end"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-flow"
+element = "検査の日の矢印"
+sentence = 12
+word = "@end"
+enter = "grow-down"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "流れ図"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "流れ図"
+sentence = 14
+enter = "to(-535, 234, 0.35)"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "家と検査場"
+sentence = 14
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "仮ナンバー"
+sentence = 14
+word = "仮ナンバー"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "仮ナンバーの取り消し線"
+sentence = 14
+word = "要らん"
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "道"
+sentence = 15
+word = "残ってた"
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "車"
+sentence = 15
+word = "残ってた"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "車"
+sentence = 15
+word = "@end"
+enter = "shift(1000, 0)"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "日の帯"
+sentence = 16
+word = "改造して"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "括弧"
+sentence = 16
+word = "15日以内"
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "検査"
+sentence = 16
+word = "手続きする"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-route"
+element = "67条"
+sentence = 16
+word = "決まり"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-booking"
+element = "満 当日の朝"
+sentence = 18
+word = "取りにくい"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-booking"
+element = "満 当日"
+sentence = 18
+word = "取りにくい"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-booking"
+element = "満 翌日"
+sentence = 18
+word = "取りにくい"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-booking"
+element = "満 2 日後"
+sentence = 18
+word = "取りにくい"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-booking"
+element = "満 3 日後"
+sentence = 18
+word = "取りにくい"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-booking"
+element = "満 4 日後"
+sentence = 18
+word = "取りにくい"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-booking"
+element = "当日の囲み"
+sentence = 18
+word = "受けたい日"
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-booking"
+element = "満 当日の朝"
+sentence = 18
+word = "空きを"
+enter = "vanish"
+
+[[reveal]]
+scene = "17"
+part = "m-17-booking"
+element = "空き"
+sentence = 18
+word = "空きを"
+enter = "flip"
+
+[[reveal]]
+scene = "17"
+part = "m-17-booking"
+element = "空きのチェック"
+sentence = 18
+word = "見てみる"
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-etc"
+element = "300"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-etc"
+element = "300"
+sentence = 19
+word = "なったら"
+enter = "vanish"
+
+[[reveal]]
+scene = "17"
+part = "m-17-etc"
+element = "100"
+sentence = 19
+word = "なったら"
+enter = "flip"
+
+[[reveal]]
+scene = "17"
+part = "m-17-etc"
+element = "再セットアップ"
+sentence = 19
+word = "再セットアップ"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-etc"
+element = "再セットアップの囲み"
+sentence = 19
+word = "済ませて"
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-etc"
+element = "利用規程"
+sentence = 19
+word = "@end"
+enter = "move(200, 0)"
+
+[[cut]]
+scene = "19"
+sentence = 0
+pic = "m-19-sum"
+
+[[cut]]
+scene = "19"
+sentence = 6
+pic = "m-19-check"
+
+[[cut]]
+scene = "19"
+sentence = 10
+pic = "m-19-next"
+
+# 2026-11-30 掛け合いの台本で外した: [cut]] scene = "19" sentence = 7 pic = "m-g-katai"
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "吹き出し"
+sentence = 2
+word = "2人乗り"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "物差し"
+sentence = 3
+word = "3人まで"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "トラック"
+sentence = 3
+word = "トラック"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "4〜8 人"
+sentence = 3
+word = "区分"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "上向きの矢印"
+sentence = 3
+word = "@end"
+enter = "grow"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "3 マス目の枠"
+sentence = 4
+word = "税と自賠責"
+enter = "draw"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "維持費"
+sentence = 4
+word = "維持費で"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "約 −35,400円"
+sentence = 4
+word = "約3万5400円"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "金額の下線"
+sentence = 4
+word = "の得"
+enter = "draw"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "平日の線"
+sentence = 5
+word = "平日に"
+enter = "draw"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "5,800km"
+sentence = 5
+word = "5800キロ"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "面"
+sentence = 5
+word = "乗らへん"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "やる価値あり"
+sentence = 5
+word = "やる価値"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "休日の線"
+sentence = 5
+word = "@end"
+enter = "draw"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "左向きの矢印"
+sentence = 5
+word = "@end"
+enter = "draw"
+
+[[reveal]]
+scene = "19"
+part = "m-19-sum"
+element = "三角の印"
+sentence = 5
+word = "@end"
+enter = "move(-300, 0)"
+
+[[reveal]]
+scene = "19"
+part = "m-19-check"
+element = "4マス"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-check"
+element = "4マス"
+sentence = 6
+enter = "dim"
+
+[[reveal]]
+scene = "19"
+part = "m-19-check"
+element = "決まりや料金は変わる"
+sentence = 6
+word = "変わる"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-check"
+element = "手続きの前に"
+sentence = 6
+word = "手続きの前"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-check"
+element = "法令"
+sentence = 6
+word = "法令"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-check"
+element = "通達"
+sentence = 6
+word = "通達"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-check"
+element = "審査事務規程"
+sentence = 6
+word = "ナルテックの規程"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-check"
+element = "3 枚の下線"
+sentence = 6
+word = "確かめ"
+enter = "draw"
+
+[[reveal]]
+scene = "19"
+part = "m-19-next"
+element = "次は、荷室にベッドを作る"
+sentence = 10
+word = "ベッド"
+enter = "fade"
+
+[[reveal]]
+scene = "19"
+part = "m-19-next"
+element = "VOICEVOX"
+sentence = 10
+word = "ベッドの話"
+enter = "fade"
+
+# ---- 赤ペン (2026-11-29、持ち主「訂正を赤ペンで書いて捨てるの海外ぽいかもね」。四国めたんのつっこみの代わり) ----
+[[reveal]]
+scene = "17"
+part = "m-17-pen"
+element = "単純"
+sentence = 6
+word = "@end+0.7"
+enter = "fade"
+
+[[reveal]]
+scene = "17"
+part = "m-17-pen"
+element = "消し線"
+sentence = 6
+word = "@end+1.2"
+enter = "draw"
+
+[[reveal]]
+scene = "17"
+part = "m-17-pen"
+element = "書き直し"
+sentence = 6
+word = "@end+1.7"
+enter = "draw"
+
+word = "@end+1.7"
+enter = "draw"
+
+# 2026-11-30: 最後の落ち。持ち主の肉声「ヤフオクで売りました。」(8 文目) の頭で大きい一枚に替え、めたんの「……ほな、今日の計算、誰のためやったん。」(9 文目) も一枚のまま。10 文目で次の動画の絵へ
+[[cut]]
+scene = "19"
+sentence = 8
+pic = "m-g-yafuoku"

@@ -1,0 +1,617 @@
+# 2026-11-30: 掛け合いの台本 (delica/01-dialogue-draft.md) に合わせて、文の番号と語を付け直した (下の古いコメントの文の番号は前の台本のもの)
+# ---- 動きの計画 (design/motion/01.md) を手で入れた所 (場面 4・6・9b。2026-11-23) ----
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "前の席"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "2列目 左"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "2列目 中"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "2列目 右"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "3列目 左"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "3列目 中"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "3列目 右"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "見出し"
+sentence = 2
+word = "単純"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "囲み 3列目"
+sentence = 3
+word = "3列目"
+enter = "draw"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "囲み 3列目"
+sentence = 5
+word = "外して"
+enter = "vanish"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "3列目 左"
+sentence = 5
+word = "外して"
+enter = "out(0, -24)"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "3列目 中"
+sentence = 5
+word = "外して"
+enter = "out(0, -24)"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "3列目 右"
+sentence = 5
+word = "外して"
+enter = "out(0, -24)"
+sound = "thud"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "分かれ目"
+sentence = 4
+word = "4対6"
+enter = "draw"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "囲み 6の側"
+sentence = 5
+word = "6の側"
+enter = "draw"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "囲み 6の側"
+sentence = 5
+word = "外して"
+enter = "vanish"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "2列目 中"
+sentence = 5
+word = "外して"
+enter = "out(0, -24)"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "2列目 右"
+sentence = 5
+word = "外して"
+enter = "out(0, -24)"
+sound = "thud"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "残す席"
+sentence = 5
+word = "左の1席"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "見出し"
+sentence = 5
+word = "@end"
+enter = "dim"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "番号 1 2"
+sentence = 6
+word = "前の2席"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "番号 3"
+sentence = 6
+word = "前の2席"
+enter = "fade"
+
+[[reveal]]
+scene = "4"
+part = "m-seats"
+element = "前2 + 左1 = 3人"
+sentence = 6
+word = "前の2席"
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "1."
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "条件 1"
+sentence = 2
+word = "床が"
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "絵1 四角"
+sentence = 2
+word = "1平方メートル"
+enter = "draw"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "2."
+sentence = 3
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "条件 2"
+sentence = 4
+word = "荷物の床が"
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "絵2 床の大小"
+sentence = 4
+word = "広い"
+enter = "grow"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "3."
+sentence = 5
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "条件 3"
+sentence = 6
+word = "荷物の重さ"
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "絵3 天秤"
+sentence = 6
+word = "荷物の重さ"
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "絵3 ブロック"
+sentence = 6
+word = "大きい"
+enter = "move(0, -30)"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "55kg"
+sentence = 7
+word = "55キロ"
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "4."
+sentence = 8
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "条件 4"
+sentence = 9
+word = "荷物の"
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "絵4 口"
+sentence = 9
+word = "荷物の"
+enter = "draw"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "絵4 800"
+sentence = 9
+word = "800"
+enter = "draw"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "5."
+sentence = 10
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "条件 5"
+sentence = 11
+word = "人と荷物"
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "絵5 席と箱"
+sentence = 11
+word = "人と荷物"
+enter = "fade"
+
+[[reveal]]
+scene = "6"
+part = "m-checklist"
+element = "絵5 仕切り"
+sentence = 11
+word = "人と荷物"
+enter = "draw"
+
+# ---- 場面 9b (2026-11-28 の台本と計画: 最大積載量は決まりで算出される最大の値) ----
+
+# ---- 笑いどころの注釈 (2026-11-28、持ち主「1 分に 1 回ぐらい」) ----
+
+# ---- 場面 9b (2026-11-29): 文を 7 つに詰めた (最大の値にする決まりの文・全部足すと 2,325kg の文を外した)。上限の線は 1 文目から出して頭の空白をなくし、「※ 量ったのは車だけです」の注釈は外した ----
+
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "リスト"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "チェック 1"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "チェック 2"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "車両総重量の札"
+sentence = 1
+word = "車両総重量"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "上限の線"
+sentence = 1
+word = "上限"
+enter = "draw"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "上限 2,340kg"
+sentence = 2
+word = "2340"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "空の箱"
+sentence = 2
+word = "2340"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "この下に収める"
+sentence = 2
+word = "@end"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "出典 53条"
+sentence = 2
+word = "@end"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "空の箱"
+sentence = 2
+word = "@end"
+enter = "shift(0, -24)"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "事前の計算"
+sentence = 3
+word = "事前の"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "左 車両重量"
+sentence = 3
+word = "カタログの"
+enter = "move(0, 40)"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "車両重量 1,890"
+sentence = 3
+word = "1890"
+enter = "count"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "左 人と荷物"
+sentence = 3
+word = "@end"
+enter = "move(0, -40)"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "量ったあと"
+sentence = 4
+word = "検査場で"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "右 車両重量"
+sentence = 4
+word = "量ったら"
+enter = "move(0, 40)"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "車両重量 1,810"
+sentence = 4
+word = "1810"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "−80"
+sentence = 4
+word = "1810"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "蛍光ペン 上限"
+sentence = 5
+word = "2340から"
+enter = "draw"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "囲み 1810"
+sentence = 5
+word = "1810と"
+enter = "draw"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "右 人 165"
+sentence = 5
+word = "3人分"
+enter = "move(0, -60)"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "365"
+sentence = 5
+word = "引くと"
+enter = "grow-down"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "囲み 365"
+sentence = 6
+enter = "draw"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "50kg 刻み"
+sentence = 6
+word = "50キロ刻み"
+enter = "grow-down"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "400"
+sentence = 6
+word = "刻み"
+enter = "move(300, 0)"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "400"
+sentence = 6
+word = "切り捨て"
+enter = "out(60, 0)"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "空の箱"
+sentence = 6
+word = "350キロ"
+enter = "vanish"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "350"
+sentence = 6
+word = "350キロ"
+enter = "move(300, 0)"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "365 → 350kg"
+sentence = 6
+word = "350キロ"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "囲み 1810"
+sentence = 7
+enter = "vanish"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "囲み 365"
+sentence = 7
+enter = "vanish"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "括弧"
+sentence = 7
+word = "車が"
+enter = "grow-down"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "2,325kg"
+sentence = 7
+word = "車が"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "囲み −80"
+sentence = 7
+word = "80キロ"
+enter = "draw"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "+100kg"
+sentence = 7
+word = "増えた"
+enter = "fade"
+
+[[reveal]]
+scene = "9b"
+part = "m-weight"
+element = "チェック 3"
+sentence = 7
+word = "@end"
+enter = "draw"

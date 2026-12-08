@@ -1,0 +1,885 @@
+# 2026-11-30: 掛け合いの台本 (delica/01-dialogue-draft.md) に合わせて、文の番号と語を付け直した (下の古いコメントの文の番号は前の台本のもの)
+# ---- 動きの計画 (design/motion/01.md 第 6 版) の場面 12・13・14・14b・15・16 (2026-11-27) ----
+# 場面 12 の問いは、真ん中に描いた要素に to(600, -420, 0.4) をかけて右上の隅に置き、12-02 の頭で to(-1500, 1050, 2.5) で真ん中へ戻す (打ち消し合う)
+# 場面 14b の後半の「表」は前のカットの出し切った表と同じ絵。14b-08 の頭で左下へ縮めて寄せる (corner)
+
+# 2026-11-29: 場面 16 の頭を「1ナンバーの損は、もう一つあります。さっきも出た、車検が毎年になることです。」の 2 文にしたので、文の番号を 1 つずつずらした
+# ---- 12-10「席が1つ増えるだけで。」のあとの型 3 の間 (2026-11-28、笑いどころの間の決まり): 画を止め、無音の頭で 4 人目の箱を 1 回だけ明るくする ----
+# 2026-11-28: 14 と 14b の表を 1 つにした (自動車税・重量税・自賠責の 3 行。乗用 → 貨物 → 差)
+# 12-11 投稿主の理由 (2026-11-28)
+
+# 2026-11-29: 料金所の絵と「これで、高速代も安う——」の言いかけを外し、料金の札から入る
+[[cut]]
+scene = "15"
+sentence = 0
+pic = "m-15-fee"
+
+[[cut]]
+scene = "15"
+sentence = 2
+word = "@end"
+pic = "m-15-class"
+
+[[cut]]
+scene = "15"
+sentence = 6
+pic = "m-15-chart"
+
+[[reveal]]
+scene = "15"
+part = "m-15-fee"
+element = "普通車"
+sentence = 2
+word = "普通車"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-fee"
+element = "普通車"
+sentence = 2
+word = "中型車"
+enter = "vanish"
+
+[[reveal]]
+scene = "15"
+part = "m-15-fee"
+element = "中型車"
+sentence = 2
+word = "中型車"
+enter = "flip"
+
+[[reveal]]
+scene = "15"
+part = "m-15-fee"
+element = "山 1.0"
+sentence = 2
+word = "料金は"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-fee"
+element = "山 1.2"
+sentence = 2
+word = "1.2倍"
+enter = "grow"
+
+[[reveal]]
+scene = "15"
+part = "m-15-class"
+element = "小さな車"
+sentence = 4
+word = "5ナンバー"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-class"
+element = "矢印 1a"
+sentence = 4
+word = "しても4"
+enter = "draw"
+
+[[reveal]]
+scene = "15"
+part = "m-15-class"
+element = "4ナンバー"
+sentence = 4
+word = "しても4"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-class"
+element = "矢印 1b"
+sentence = 4
+word = "普通車のまま"
+enter = "draw"
+
+[[reveal]]
+scene = "15"
+part = "m-15-class"
+element = "高速: 普通車"
+sentence = 4
+word = "普通車のまま"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-class"
+element = "デリカ"
+sentence = 5
+word = "デリカは"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-class"
+element = "幅 1.7m 超え"
+sentence = 5
+word = "大きいんで"
+enter = "draw"
+
+[[reveal]]
+scene = "15"
+part = "m-15-class"
+element = "矢印 2a"
+sentence = 5
+word = "1ナンバー"
+enter = "draw"
+
+[[reveal]]
+scene = "15"
+part = "m-15-class"
+element = "1ナンバー"
+sentence = 5
+word = "1ナンバー"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-class"
+element = "矢印 2b"
+sentence = 5
+word = "中型車"
+enter = "draw"
+
+[[reveal]]
+scene = "15"
+part = "m-15-class"
+element = "高速: 中型車"
+sentence = 5
+word = "中型車"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "破線 35,400"
+sentence = 6
+word = "約3万5400円"
+enter = "draw"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "値 35,400"
+sentence = 6
+word = "約3万5400円"
+enter = "count"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "÷ 高速の料金の差"
+sentence = 6
+word = "料金の"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "平日の線"
+sentence = 7
+word = "平日なら"
+enter = "draw"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "平日の点"
+sentence = 7
+word = "5800キロ"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "平日の区間"
+sentence = 7
+word = "弱が"
+enter = "draw"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "休日割引"
+sentence = 8
+word = "休日割引"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "対象外"
+sentence = 8
+word = "無い"
+enter = "draw"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "休日割引"
+sentence = 9
+word = "休日によう"
+enter = "vanish"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "対象外"
+sentence = 9
+word = "休日によう"
+enter = "vanish"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "休日の線"
+sentence = 9
+word = "休日によう"
+enter = "draw"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "休日の点"
+sentence = 9
+word = "2300キロ"
+enter = "fade"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "休日の区間"
+sentence = 9
+word = "から31"
+enter = "draw"
+
+[[reveal]]
+scene = "15"
+part = "m-15-chart"
+element = "元が取れない側"
+sentence = 9
+word = "元が取れへん"
+enter = "fade"
+
+[[cut]]
+scene = "16"
+sentence = 0
+pic = "m-16-calendar"
+
+[[cut]]
+scene = "16"
+sentence = 6
+pic = "m-16-ahead"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "2026"
+sentence = 1
+word = "もう一つ"
+enter = "flip"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "2027"
+sentence = 2
+word = "毎年"
+enter = "flip"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "2028"
+sentence = 2
+word = "毎年"
+enter = "flip"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "2029"
+sentence = 2
+word = "毎年"
+enter = "flip"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "持込の手数料"
+sentence = 4
+word = "持ち込み"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "2,600 円"
+sentence = 4
+word = "1回2600円"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "お金 1"
+sentence = 4
+word = "1回2600円"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "お金 2"
+sentence = 4
+word = "1回2600円"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "お金 3"
+sentence = 4
+word = "1回2600円"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "お金 4"
+sentence = 4
+word = "1回2600円"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "2,600 円"
+sentence = 5
+word = "たかだか"
+enter = "to(0, 0, 0.85)"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "棒 35,400"
+sentence = 5
+word = "気にする"
+enter = "grow"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "棒 2,600"
+sentence = 5
+word = "気にする"
+enter = "grow"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "ラベル 1"
+sentence = 5
+word = "思う"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "m-16-calendar"
+element = "ラベル 2"
+sentence = 5
+word = "思う"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "m-16-ahead"
+element = "少し手前"
+sentence = 6
+word = "少し手前"
+enter = "fade"
+
+[[reveal]]
+scene = "16"
+part = "m-16-ahead"
+element = "カレンダー"
+sentence = 6
+enter = "fade"
+
+# ---- 2026-11-29 (長さを詰めた): 場面 14 は文を 6 つ、14b は 2 つにまとめた ----
+
+[[cut]]
+scene = "14"
+sentence = 0
+pic = "m-14-tax"
+in = "wipe"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "枠と見出し"
+sentence = 1
+word = "比べて"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "自動車税 名前"
+sentence = 1
+word = "維持費"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "重量税 名前"
+sentence = 1
+word = "維持費"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "自賠責 名前"
+sentence = 1
+word = "維持費"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "下線"
+sentence = 2
+word = "乗用"
+enter = "draw"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "45,000"
+sentence = 2
+word = "4万5000円"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "16,400"
+sentence = 2
+word = "1万6400円"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "8,825"
+sentence = 3
+word = "8825円"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "答えの線 維持費"
+sentence = 3
+word = "合わせて"
+enter = "draw"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "答え 70,225"
+sentence = 3
+word = "7万225円"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "下線"
+sentence = 5
+enter = "shift(343, 0)"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "8,000"
+sentence = 5
+word = "8000円"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "9,900"
+sentence = 5
+word = "9900円"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "カレンダー"
+sentence = 6
+word = "車検が毎年"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "12か月"
+sentence = 6
+word = "12か月"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "16,900"
+sentence = 6
+word = "1万6900円"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "上向きの矢印"
+sentence = 6
+word = "高う"
+enter = "grow"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "答え 34,800"
+sentence = 7
+word = "3万4800円"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "下線"
+sentence = 8
+enter = "shift(398, 0)"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "差 3 行"
+sentence = 8
+word = "差は"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "答え 約 −35,400"
+sentence = 8
+word = "約3万5400円"
+enter = "fade"
+
+[[reveal]]
+scene = "14"
+part = "m-14-tax"
+element = "蛍光ペン 差"
+sentence = 8
+word = "約3万5400円"
+enter = "draw"
+
+# ---- 2026-11-29 (長さを詰めた 2 回目): 場面 12 は 3・4 文目を 1 文にして 8 文に。場面 13 は外した ----
+
+
+[[cut]]
+scene = "12"
+sentence = 0
+pic = "m-12-ruler"
+in = "wipe"
+out = "slide(-1)"
+
+[[cut]]
+scene = "12"
+sentence = 8
+pic = "m-g-noseru"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "問い"
+sentence = 0
+enter = "to(600, -420, 0.4)"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "問い"
+sentence = 1
+enter = "to(-1500, 1050, 2.5)"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "問い"
+sentence = 1
+word = "@end"
+enter = "vanish"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "問い 紺"
+sentence = 1
+word = "@end"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "問い 紺"
+sentence = 2
+enter = "shift(0, -400)"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "マス 1"
+sentence = 2
+word = "貨物の車"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "マス 2"
+sentence = 2
+word = "貨物の車"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "マス 3"
+sentence = 2
+word = "貨物の車"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "マス 4"
+sentence = 2
+word = "貨物の車"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "マス 5"
+sentence = 2
+word = "貨物の車"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "マス 6"
+sentence = 2
+word = "貨物の車"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "マス 7"
+sentence = 2
+word = "貨物の車"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "マス 8"
+sentence = 2
+word = "貨物の車"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "青 4"
+sentence = 2
+word = "4人以上"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "青 5"
+sentence = 2
+word = "4人以上"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "青 6"
+sentence = 2
+word = "4人以上"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "青 7"
+sentence = 2
+word = "4人以上"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "青 8"
+sentence = 2
+word = "4人以上"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "貨客兼用"
+sentence = 2
+word = "貨客兼用車"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "囲み 4-8"
+sentence = 2
+word = "貨客兼用車"
+enter = "draw"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "積載量の税"
+sentence = 3
+word = "積める重さ"
+enter = "grow"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "排気量の税"
+sentence = 3
+word = "排気量"
+enter = "move(0, 24)"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "囲み 4-8"
+sentence = 4
+enter = "vanish"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "囲み 1-3"
+sentence = 4
+enter = "draw"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "トラック"
+sentence = 4
+word = "トラック"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "排気量 なし"
+sentence = 4
+word = "@end"
+enter = "draw"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "下線 1-3"
+sentence = 5
+word = "3人乗りで"
+enter = "draw"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "8,000 円"
+sentence = 5
+word = "8000円"
+enter = "count"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "下線 4-8"
+sentence = 5
+word = "4人乗り"
+enter = "draw"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "16,000 円"
+sentence = 5
+word = "1万6000円"
+enter = "count"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "×2"
+sentence = 6
+word = "倍に"
+enter = "draw"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "囲み 1-3"
+sentence = 7
+word = "1つ増える"
+enter = "vanish"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "囲み 3-4"
+sentence = 7
+word = "1つ増える"
+enter = "draw"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "光 4"
+sentence = 7
+word = "@end"
+enter = "fade"
+
+[[reveal]]
+scene = "12"
+part = "m-12-ruler"
+element = "乗せる人がおらん"
+sentence = 8
+word = "乗せる人"
+enter = "fade"
+
+# ---- 2026-11-29 (持ち主の決定「案 1」): 場面 14b「2028年度から」は読み上げから外したので、14b の cut と reveal を消した ----

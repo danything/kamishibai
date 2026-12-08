@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+  <!-- バナー。どの端末でも見える安全域は中央の 1546x423 (x 507-2053, y 508.5-931.5)。中身はその中だけ。
+       図面の型: 輪郭線・平面図 (外形線と中心線)・寸法は記号 (L・W) だけで数字は入れない・斜線部・注記・表題欄。
+       線は 3 種類: 輪郭線と表題欄の外枠 5・外形線 4・細線 (寸法・補助線・中心線・斜線) 2.2 -->
+  <defs>
+    <marker id="arr" viewBox="0 0 24 10" refX="24" refY="5" markerWidth="24" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L24 5 L0 10 Z" fill="#2A2E36"/>
+    </marker>
+    <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#D1AF72" stroke-width="4"/>
+    </pattern>
+  </defs>
+  <rect width="2560" height="1440" fill="#F0EDE0"/>
+
+  <g transform="translate(0,8)">
+  <!-- 輪郭線 (安全域の上下の中央に) -->
+  <rect x="556" y="530" width="1448" height="364" fill="none" stroke="#2A2E36" stroke-width="5"/>
+
+  <g stroke="#2A2E36" stroke-linejoin="round" fill="none">
+    <!-- 斜線部 (荷室の床) -->
+    <rect x="692" y="646" width="178" height="168" fill="url(#hatch)" stroke-width="2.2"/>
+    <!-- 車体 (前が右。前は丸く、後ろは角ばる) -->
+    <path d="M684 626 H1140 Q1222 626 1222 692 V768 Q1222 834 1140 834 H684 Q662 834 662 812 V648 Q662 626 684 626 Z" stroke-width="4"/>
+    <!-- 前の窓・後ろの窓 -->
+    <path d="M1078 644 Q1112 730 1078 816" stroke-width="4"/>
+    <path d="M682 652 Q672 730 682 808" stroke-width="4"/>
+    <!-- 屋根の縁 -->
+    <line x1="692" y1="640" x2="1070" y2="640" stroke-width="2.2"/>
+    <line x1="692" y1="820" x2="1070" y2="820" stroke-width="2.2"/>
+    <!-- 鏡 -->
+    <path d="M1060 626 L1054 612 L1080 612 L1086 626" fill="#F0EDE0" stroke-width="4"/>
+    <path d="M1060 834 L1054 848 L1080 848 L1086 834" fill="#F0EDE0" stroke-width="4"/>
+    <!-- 座席 (背もたれと座面)。2 列目と前 -->
+    <g stroke-width="4">
+      <rect x="906" y="650" width="12" height="58"/><rect x="918" y="650" width="42" height="58"/>
+      <rect x="906" y="752" width="12" height="58"/><rect x="918" y="752" width="42" height="58"/>
+      <rect x="996" y="650" width="12" height="58"/><rect x="1008" y="650" width="42" height="58"/>
+      <rect x="996" y="752" width="12" height="58"/><rect x="1008" y="752" width="42" height="58"/>
+    </g>
+    <!-- 中心線 (一点鎖線。外形から少しはみ出す) -->
+    <line x1="636" y1="730" x2="1250" y2="730" stroke-width="2.2" stroke-dasharray="40 9 5 9"/>
+    <!-- 寸法補助線と寸法線 -->
+    <g stroke-width="2.2">
+      <line x1="662" y1="616" x2="662" y2="558"/>
+      <line x1="1222" y1="616" x2="1222" y2="558"/>
+      <line x1="662" y1="572" x2="1222" y2="572" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <line x1="652" y1="626" x2="596" y2="626"/>
+      <line x1="652" y1="834" x2="596" y2="834"/>
+      <line x1="608" y1="626" x2="608" y2="834" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    </g>
+  </g>
+  <g font-family="BIZ UDPGothic" font-size="30" fill="#2A2E36">
+    <text x="942" y="562" text-anchor="middle" font-size="28">L</text>
+    <text x="590" y="730" text-anchor="middle" transform="rotate(-90 590 730)">W</text>
+  </g>
+
+  <!-- 注記 -->
+  <g font-family="BIZ UDPGothic" font-size="30" fill="#2A2E36">
+    <text x="1380" y="592">注記</text>
+    <text x="1380" y="636">1. 寸法は自動車検査証の記載による。</text>
+    <text x="1380" y="678">2. 斜線部は物品積載設備を示す。</text>
+  </g>
+
+  <!-- 表題欄 (右下) -->
+  <g stroke="#2A2E36" fill="none">
+    <rect x="1380" y="704" width="624" height="190" stroke-width="5"/>
+    <line x1="1380" y1="812" x2="2004" y2="812" stroke-width="2.2"/>
+    <line x1="1850" y1="704" x2="1850" y2="812" stroke-width="2.2"/>
+  </g>
+  <g font-family="BIZ UDPGothic" font-size="22" fill="#65676A">
+    <text x="1394" y="728">社名</text>
+    <text x="1864" y="728">尺度</text>
+    <text x="1394" y="836">図名</text>
+  </g>
+  <text x="1404" y="794" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#2A2E36">Doa</text>
+  <text x="1927" y="784" text-anchor="middle" font-family="BIZ UDPGothic" font-size="36" fill="#2A2E36">NTS</text>
+  <text x="1404" y="880" font-family="BIZ UDPGothic" font-size="38" fill="#2A2E36">車の改造と手続きの記録</text>
+  </g>
+</svg>

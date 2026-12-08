@@ -1,0 +1,505 @@
+# 2026-11-30: 掛け合いの台本 (delica/01-dialogue-draft.md) に合わせて、文の番号と語を付け直した (下の古いコメントの文の番号は前の台本のもの)
+# ---- 動きの計画 (design/motion/01.md) の場面 1・2・3 (部品は src/mparts/s00_03.rs)。場面 0 (ダイジェスト) は今のまま ----
+# 場面 1: ① 得 → ② 意外さ (m-1-hook-a。corner は線画・ナンバー枠・分類 100 の to(-261, 202, 0.4)。3 つとも見えない枠で同じ中心) → slide → ③ 損 → ④ 分かること (m-1-hook-b)
+
+# 2026-11-29 (持ち主「冒頭で2人乗りやないとアカンとか業者に頼まずとか言わんくてよくね」): 冒頭の問いと「業者に頼まず」をやめ、
+# 何をしたか (1 ナンバーにした・座席を外して貨物として登録し直した) を先に言う形にした。変更前の車検証の写真のカット・吹き出し・
+# 取り消し線・「3人乗りで通った」・業者の注釈 (場面 17b へ移した)・「4 人なら?」は外した。文の番号は新しい 10 文に合わせた
+# 1 3ナンバーの…1ナンバーにしました / 2 座席を外して… / 3 維持費は… / 4 ただ、1ナンバーになると…約1.2倍です / 5 せやから…
+# 6 通る条件、手続き、かかったお金 / 7 ひと通り見せます / 8 席は、3人分残してあります / 9 なぜ3人にしたのか / 10 これは、あとで答えます
+[[cut]]
+scene = "1"
+sentence = 0
+pic = "m-1-hook-a"
+out = "slide(-1)"
+
+[[cut]]
+scene = "1"
+sentence = 11
+pic = "m-1-hook-b"
+in = "slide(+1)"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "線画"
+sentence = 1
+enter = "draw"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "ナンバー枠"
+sentence = 1
+word = "自動車税"
+enter = "fade"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "分類 300"
+sentence = 1
+word = "自動車税"
+enter = "fade"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "分類 300"
+sentence = 8
+word = "1ナンバー"
+enter = "vanish"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "分類 100"
+sentence = 8
+word = "1ナンバー"
+enter = "flip"
+sound = "flip"
+
+# 2 文目 (座席を外して貨物に): 線画とナンバー枠を左下へ寄せ、右に座席の図。文の終わりで座席の図を消して、維持費の字の場所を空ける
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "線画"
+sentence = 8
+enter = "to(-261, 202, 0.4)"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "ナンバー枠"
+sentence = 8
+enter = "to(-261, 202, 0.4)"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "分類 100"
+sentence = 8
+enter = "to(-261, 202, 0.4)"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "座席"
+sentence = 8
+word = "座席"
+enter = "fade"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "座席"
+sentence = 8
+word = "@end"
+enter = "vanish"
+
+# 維持費の 1 つの数 (2026-11-28)
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "維持費"
+sentence = 9
+word = "税と自賠責"
+enter = "fade"
+[[reveal]]
+scene = "1"
+part = "m-1-hook-a"
+element = "維持費 値"
+sentence = 9
+word = "約3万"
+enter = "fade"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-b"
+element = "物差しと左"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-b"
+element = "右 1.2"
+sentence = 11
+word = "約1.2倍"
+enter = "count"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-b"
+element = "境目は?"
+sentence = 13
+word = "どっちが得か"
+enter = "fade"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-b"
+element = "破線"
+sentence = 13
+word = "どっちが得か"
+enter = "grow-down"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-b"
+element = "物差しと左"
+sentence = 14
+enter = "out(0, -40)"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-b"
+element = "右 1.2"
+sentence = 14
+enter = "out(0, -40)"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-b"
+element = "境目は?"
+sentence = 14
+enter = "out(0, -40)"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-b"
+element = "破線"
+sentence = 14
+enter = "out(0, -40)"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-b"
+element = "なぜ 3 人?"
+sentence = 14
+word = "3人分"
+enter = "fade"
+
+[[reveal]]
+scene = "1"
+part = "m-1-hook-b"
+element = "なぜ 3 人?"
+sentence = 15
+word = "あとで"
+enter = "to(600, -390, 0.4)"
+
+# 場面 2: 章のカードへの wipe は道具が付ける。写真の上には重ねられないので、車検証の写真のカットのあと「用途」で描いた欄 (m-2-cert) に替える
+
+# 2026-11-29: 車検証の写真のカット (2 秒) は外した (写真と章の札が重なり、いきなり欄に替わっていた)
+[[cut]]
+scene = "2"
+sentence = 0
+pic = "m-2-cert"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "囲み"
+sentence = 1
+word = "用途"
+enter = "draw"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "乗用"
+sentence = 3
+word = "普通車で"
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "ナンバー"
+sentence = 3
+word = "3ナンバー"
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "ナンバー 300"
+sentence = 3
+word = "3ナンバー"
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "乗用"
+sentence = 4
+word = "貨物"
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "貨物"
+sentence = 4
+word = "貨物"
+enter = "flip"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "ナンバー 300"
+sentence = 4
+word = "1ナンバー"
+enter = "vanish"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "ナンバー 100"
+sentence = 4
+word = "1ナンバー"
+enter = "flip"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "乗用 → 貨物"
+sentence = 5
+word = "乗用から"
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "矢印"
+sentence = 5
+word = "税金の区分"
+enter = "draw"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "札 自動車税の区分"
+sentence = 5
+word = "税金の区分"
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "m-2-cert"
+element = "蛍光ペン"
+sentence = 5
+word = "という話"
+enter = "draw"
+
+# 場面 3: m-3-car (線画は初めから 300) → slide → m-3-cards (3 枚のカード。注釈は部品の中の要素なので slide で一緒に入る)
+
+[[cut]]
+scene = "3"
+sentence = 0
+pic = "m-3-car"
+out = "slide(-1)"
+
+# 2026-11-29: 「ヤフオクで、売りました。」は隅の注釈をやめ、声と大きい一枚 (m-g-yafuoku) にした
+# 2026-11-30 掛け合いの台本で外した: [cut]] scene = "3" sentence = 5 word = "@end" pic = "m-g-yafuoku"
+[[cut]]
+scene = "3"
+sentence = 3
+word = "書類と"
+pic = "m-3-cards"
+in = "slide(+1)"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "線画"
+sentence = 1
+enter = "draw"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "ナンバー枠"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "分類 300"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "札 三菱 デリカ D:5"
+sentence = 1
+word = "デリカ"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "札 ディーゼル"
+sentence = 1
+word = "ディーファイブ"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "札 約2.3L"
+sentence = 1
+word = "ディーファイブ"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 1"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 2"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 3"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 4"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 5"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 6"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 7"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 8"
+sentence = 1
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 4"
+sentence = 2
+enter = "out(0, 16)"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 5"
+sentence = 2
+enter = "out(0, 16)"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 6"
+sentence = 2
+enter = "out(0, 16)"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 7"
+sentence = 2
+enter = "out(0, 16)"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "席 8"
+sentence = 2
+enter = "out(0, 16)"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "分類 300"
+sentence = 2
+enter = "vanish"
+
+[[reveal]]
+scene = "3"
+part = "m-3-car"
+element = "分類 100"
+sentence = 2
+enter = "flip"
+
+# 2026-11-30 掛け合いの台本で外した: [reveal]] scene = "3" part = "m-3-car" element = "線画" sentence = 4 word = "手元に" enter = "dim"
+# 2026-11-30 掛け合いの台本で外した: [reveal]] scene = "3" part = "m-3-car" element = "札 手放しました" sentence = 4 word = "手元に" enter = "fade"
+[[reveal]]
+scene = "3"
+part = "m-3-cards"
+element = "注釈"
+sentence = 3
+word = "ここからは"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-cards"
+element = "カード 書類"
+sentence = 3
+word = "書類"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-cards"
+element = "カード 写真"
+sentence = 3
+word = "写真"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-cards"
+element = "カード 絵"
+sentence = 3
+word = "描き起こした"
+enter = "fade"
+
+[[reveal]]
+scene = "3"
+part = "m-3-cards"
+element = "注釈"
+sentence = 3
+word = "描き起こした"
+enter = "vanish"
+
+
+# ---- 笑いどころの注釈 (2026-11-28、持ち主「1 分に 1 回ぐらい」)。場面 1 の業者の注釈は 2026-11-29 に場面 17b へ移した ----
