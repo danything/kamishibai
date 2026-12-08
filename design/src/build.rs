@@ -8,7 +8,6 @@ use crate::err::{Ctx, Result};
 use crate::fusion::TEMPLATES;
 use crate::js::{fixed, num, round};
 use crate::raster::{png, png_width};
-use crate::scenes::{LEGEND, tax_table};
 use crate::svg::{self, wrap_svg};
 use crate::text::{TextOpts, svg_text};
 use crate::tokens::{Palette, dark_variant, palette, palette_names, tokens, type_style};
@@ -58,7 +57,7 @@ fn specimen(pal: &Palette) -> String {
     let c = svg::Ctx { p: pal };
     let header = 200.0;
     let cols = 2usize;
-    let rows = crate::scenes::all().len().div_ceil(cols) as f64;
+    let rows = crate::parts::all().len().div_ceil(cols) as f64;
     let sheet_w = cols as f64 * CELL_W + (cols as f64 + 1.0) * GAP;
     let sheet_h = header + rows * (CELL_H + CAP + GAP) + GAP;
     let sheet_bg = if pal.dark { "#0E0F10" } else { "#F4F2EC" };
@@ -72,8 +71,8 @@ fn specimen(pal: &Palette) -> String {
         &type_style("sm"),
         &TextOpts::fill(ink).opacity(0.7),
     ));
-    for (i, s) in crate::scenes::all().into_iter().enumerate() {
-        let part = (s.make)(&c);
+    for (i, s) in crate::parts::all().iter().enumerate() {
+        let part = crate::parts::make(s, &c);
         let x = GAP + (i % cols) as f64 * (CELL_W + GAP);
         let y = header + (i / cols) as f64 * (CELL_H + CAP + GAP);
         parts.push(svg_text(x, y + 40.0, &format!("{} — {}", s.id, s.title), &type_style("sm"), &TextOpts::fill(ink)));
@@ -86,11 +85,10 @@ fn specimen(pal: &Palette) -> String {
 fn candidate_sheet(pal: &Palette) -> String {
     let t = tokens();
     let (vw, vh) = (t.video.width, t.video.height);
-    let c = svg::Ctx { p: pal };
     let header = 200.0;
     let sheet_w = 2.0 * CELL_W + 3.0 * GAP;
     let row_h = CAP + CELL_H + GAP;
-    let sheet_h = header + 3.0 * row_h + GAP;
+    let sheet_h = header + (1 + crate::work::config().palette_sheet.len()).div_ceil(2) as f64 * row_h + GAP;
     let ink = "#24262B";
     let xs22 = type_style("xs").size(22.0);
     let mut parts = vec![format!("<rect width=\"{}\" height=\"{}\" fill=\"#FAFAF8\"/>", num(sheet_w), num(sheet_h))];
@@ -148,41 +146,20 @@ fn candidate_sheet(pal: &Palette) -> String {
         parts.push(svg_text(x, y + CAP + 506.0, "目安: 本文 7・小さな字 4.5・線と面 3 (WCAG 1.4.11 の非テキストの 3:1)", &ts, &TextOpts::fill(ink).opacity(0.6)));
         parts.push(svg_text(x, y + CAP + 534.0, "△ の面は色の差だけで見分けない (縁の線・文字を足す)。方眼は補助なので 3 に届かなくてよい", &ts, &TextOpts::fill(ink).opacity(0.6)));
     }
-    // 2. 章のカード
-    panel(&mut parts, 1, "章のカード", &svg::chapter_full(&c, "04", "なぜ 3 人までか", Some("自動車税は人数で区分が変わる")).body);
-    // 3. 床の色分け
-    let leg = svg::legend(&c, &LEGEND);
-    panel(&mut parts, 2, "床の色分け (人の床・荷物の床・仕切り)", &format!("{}{}{}", svg::background(&c).body, svg::floor_plan(&c).body, leg.body));
-    // 4. 税金の表
-    panel(&mut parts, 3, "税金の表", &format!("{}{}", svg::background(&c).body, svg::table(&c, &tax_table()).body));
-    // 5. 字幕
-    panel(
-        &mut parts,
-        4,
-        "字幕・ロワーサード・出典",
-        &format!(
-            "{}{}{}{}",
-            svg::background(&c).body,
-            svg::chapter_corner(&c, "02", "条件は 5 つ").body,
-            svg::lower_third(&c, "出典", "国土交通省 自動車の用途等の区分").body,
-            svg::subtitle(&c, "荷物の床が\n人の床より広い").body
-        ),
-    );
-    // 6. 暗い場面 (写真を暗くして字を載せる所)
+    // 2 枚目から: 作品の work.toml の palette_sheet (部品を重ねる。dark なら暗い場面の色で)
     let dv = dark_variant(pal);
-    let d = svg::Ctx { p: &dv };
-    panel(
-        &mut parts,
-        5,
-        &format!("暗い場面 (地 darkScene {})", pal.dark_scene.as_deref().unwrap_or("—")),
-        &format!(
-            "{}{}{}{}",
-            svg::background(&d).body,
-            svg::bubble(&d, "2人乗りやないとあかん？", true).body,
-            svg::subtitle(&d, "1ナンバーは\n2人乗りでなくても通る").body,
-            svg::source_note(&d, "写真: 2026 年 3 月").body
-        ),
-    );
+    for (i, pn) in crate::work::config().palette_sheet.iter().enumerate() {
+        let cx = svg::Ctx { p: if pn.dark { &dv } else { pal } };
+        let body: String = pn
+            .parts
+            .iter()
+            .map(|pp| match pp {
+                crate::work::PanelPart::Id(id) => crate::parts::find(id).map(|s| crate::parts::make(s, &cx).body).unwrap_or_default(),
+                crate::work::PanelPart::Inline(k) => crate::parts::make_kind(k, &cx).body,
+            })
+            .collect();
+        panel(&mut parts, i + 1, &pn.title.replace("{darkScene}", pal.dark_scene.as_deref().unwrap_or("—")), &body);
+    }
     svg_doc(sheet_w, sheet_h, &parts)
 }
 
@@ -258,13 +235,13 @@ pub fn run(palette_name: Option<&str>) -> Result<()> {
     // (持ち主「棒グラフの数字が右で切れている」、2026-11-23)。地を全面に塗る部品 (背景・目安・サムネなど) は数えない
     let (sx, sy) = (t.safe_area.title.x, t.safe_area.title.y);
     let mut outside: Vec<String> = Vec::new();
-    for s in crate::scenes::all() {
-        let file = wrap_svg(&(s.make)(&c), None);
+    for s in crate::parts::all() {
+        let file = wrap_svg(&crate::parts::make(s, &c), None);
         write(out.join(format!("svg/{}.svg", s.id)), &file)?;
         let pm = crate::raster::render(&file, None)?;
         write(out.join(format!("png/{}.png", s.id)), pm.encode_png().map_err(|e| format!("PNG に書けない: {e}"))?)?;
         let (w, h) = (pm.width() as f64, pm.height() as f64);
-        let full = ["background", "grain", "guides", "thumbnail", "subtitle-ruby-dark", "end-screen-guide", "chapter-full", "end-screen"].contains(&s.id);
+        let full = crate::parts::is_full(&s.kind);
         if let Some((x0, y0, x1, y1)) = crate::edit::pictures::pixmap_box(&pm)
             && !full
             && w == t.video.width
@@ -273,7 +250,7 @@ pub fn run(palette_name: Option<&str>) -> Result<()> {
             outside.push(format!("{} ({}): 描いた所 x {}〜{}・y {}〜{} (安全域 x {}〜{}・y {}〜{})", s.id, s.title, x0, x1, y0, y1, sx, w - sx, sy, h - sy));
         }
     }
-    println!("部品: {} 個 ({})", crate::scenes::all().len(), p.name);
+    println!("部品: {} 個 ({})", crate::parts::all().len(), p.name);
     if outside.is_empty() {
         println!("部品の安全域: どの部品も文字の安全域の内側");
     } else {
@@ -347,8 +324,8 @@ pub fn run(palette_name: Option<&str>) -> Result<()> {
         files.push((path.to_string(), text.into_bytes()));
         // アイコン: 同じ名前の .png (推奨 104×58。2 倍で作る)
         let base = path.rsplit('/').next().unwrap_or(path).trim_end_matches(".setting");
-        if let Some(scene) = icons.iter().find(|(n, _)| *n == base).and_then(|(_, id)| crate::scenes::all().into_iter().find(|s| s.id == *id)) {
-            let icon = png_width(&wrap_svg(&(scene.make)(&c), Some(&p)), 208)?;
+        if let Some(scene) = icons.iter().find(|(n, _)| *n == base).and_then(|(_, id)| crate::parts::find(id)) {
+            let icon = png_width(&wrap_svg(&crate::parts::make(scene, &c), Some(&p)), 208)?;
             let icon_path = path.replace(".setting", ".png");
             write(out.join("fusion").join(&icon_path), &icon)?;
             files.push((icon_path, icon));

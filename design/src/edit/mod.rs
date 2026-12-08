@@ -2,8 +2,8 @@
 //! 使い方: ./run.sh edit 01        (<作品>/01/script.md → <作品>/build/01/。<作品> は KAMISHIBAI_WORK)
 //!         ./run.sh edit --script /work/02/script.md --out /work/build/02 [--fps 24]
 //! 写真は /photos (run.sh が <作品>/photos か PHOTOS を読み取り専用で置く) から、1920×1080 の PNG にして build に写す。
+pub mod anim;
 pub mod fcpxml;
-pub mod hook;
 pub mod kansai;
 pub mod legibility;
 pub mod loudness;
@@ -138,6 +138,13 @@ fn list_dir(d: &Path) -> Vec<String> {
     let mut v: Vec<String> = fs::read_dir(d).map(|it| it.filter_map(|e| e.ok()).map(|e| e.file_name().to_string_lossy().into_owned()).collect()).unwrap_or_default();
     v.sort();
     v
+}
+
+/// 文 (台本の書き方)・声の聞こえる所の頭と終わり (フレーム)
+struct Spoken<'a> {
+    text: &'a str,
+    a: i64,
+    b: i64,
 }
 
 struct Clip {
@@ -392,7 +399,7 @@ pub fn run(a: Args) -> Result<Timeline> {
     let mut scene_clips: Vec<Vec<usize>> = Vec::new();
     let (mut made, mut reused) = (0, 0);
     let mut wanted = vec!["manifest.json".to_string()];
-    // 関西のアクセント (tokens.json の voice.accent)。型は kansai/NN.tsv (読むだけ)
+    // 関西のアクセント (tokens.json の voice.accent)。型は <作品>/NN/kansai.tsv (読むだけ)
     let kansai_v = if t.voice.accent == "kansai" {
         let Some(k) = &t.voice.kansai else { bail!("voice.accent が kansai なのに voice.kansai が無い") };
         Some(k)
@@ -1051,9 +1058,9 @@ pub fn run(a: Args) -> Result<Timeline> {
     let mut kb_fitted = 0usize;
     // 動きを付けた部品 (場面・部品・動き)
     let mut anim_log: Vec<String> = Vec::new();
-    // 図に要素を足していく対応 (reveal/NN.toml。無ければ下書きを書く)
+    // 図に要素を足していく対応 (NN/reveal.toml。無ければ下書きを書く)
     let reveal_path = resolve(&s(&crate::work::episode(&video).join("reveal.toml")));
-    // reveal/NN/*.toml (手で書いた場面) に出てくる場面は、reveal/NN.toml (自動の下書き) の行を使わない
+    // NN/reveal/*.toml (手で書いた場面) に出てくる場面は、NN/reveal.toml (自動の下書き) の行を使わない
     let reveal_rules = {
         let main = reveal::parse_rules(&fs::read_to_string(&reveal_path).unwrap_or_default());
         let all = reveal::load(&reveal_path);
@@ -1200,26 +1207,19 @@ pub fn run(a: Args) -> Result<Timeline> {
                 a = b;
             }
         }
-        // 01 の場面 1 (絵 15 の 4 段) は、読み上げの文の時刻に合わせて段ごとの絵を重ねる (hook.rs)
-        let spoken: Vec<hook::Spoken> = st
+        // 場面の文 (台本の書き方)・声の聞こえる所の頭と終わり (フレーム)
+        let spoken: Vec<Spoken> = st
             .placed
             .iter()
             .map(|p| {
                 let c = &clips[p.clip];
-                hook::Spoken { text: &c.text, a: p.start + ff(c.sil.lead_sec), b: p.start + p.dur - ff(c.sil.trail_sec) }
+                Spoken { text: &c.text, a: p.start + ff(c.sil.lead_sec), b: p.start + p.dur - ff(c.sil.trail_sec) }
             })
             .collect();
-        let hook_layers = if scene.digest.is_some() || cut_rules.iter().any(|c| c.scene == scene.id) { None } else { hook::layers(&video, &scene.id, &scene.picture, &spoken, ra, rb, &out_dir, fps)? };
         let mut names: Vec<String> = Vec::new();
         let mut unmatched_all: Vec<pictures::Unmatched> = Vec::new();
-        if let Some(ls) = hook_layers {
-            for s in ls {
-                names.push(base_name(&s.file));
-                v2.push((s.start, s.start + s.dur, s.file.clone(), false));
-                stills.push(s);
-            }
-        } else if scene.digest.is_none() && cut_rules.iter().any(|c| c.scene == scene.id) {
-            // reveal の [[cut]]: 文と語の所で絵を替える (design/motion/NN.md のカット)。最初のカットは場面の頭から
+        if scene.digest.is_none() && cut_rules.iter().any(|c| c.scene == scene.id) {
+            // reveal の [[cut]]: 文と語の所で絵を替える (<作品>/NN/motion.md のカット)。最初のカットは場面の頭から
             let mut cs: Vec<&reveal::CutRule> = cut_rules.iter().filter(|c| c.scene == scene.id).collect();
             let at_of = |c: &reveal::CutRule| -> i64 {
                 // 「@smash1」: その場面の 1 つ目のスマッシュカット (切る) の、切った瞬間
@@ -1479,9 +1479,9 @@ pub fn run(a: Args) -> Result<Timeline> {
             let part_id = base_name(&file).trim_start_matches("part-").trim_end_matches(".png").to_string();
             let anim_t = &t.motion.anim;
             let voice_starts: Vec<i64> = st.placed.iter().map(|q| q.start + ff(clips[q.clip].sil.lead_sec)).filter(|&s| s >= a0 && s < a1).collect();
-            let animated: Option<(hook::Gen, Vec<(i64, f64)>)> = if !sg.kb || is_photo {
+            let animated: Option<(anim::Gen, Vec<(i64, f64)>)> = if !sg.kb || is_photo {
                 None
-            } else if let Some(tb) = crate::scenes::table_of(&part_id) {
+            } else if let Some(tb) = crate::parts::table_of(&part_id) {
                 let n = crate::svg::table_rows(&tb);
                 // 行 k は、区間の中の文を行の数で割った所の文の頭 (文が無ければ区間を等分)
                 let starts: Vec<(i64, f64)> = (0..n)
@@ -1491,15 +1491,14 @@ pub fn run(a: Args) -> Result<Timeline> {
                     })
                     .collect();
                 let tb2 = std::sync::Arc::new(tb);
-                Some((std::sync::Arc::new(move |c: &crate::svg::Ctx, pr: &[f64]| crate::svg::table_anim(c, &tb2, pr)) as hook::Gen, starts))
-            } else if part_id == "bar-compare" {
+                Some((std::sync::Arc::new(move |c: &crate::svg::Ctx, pr: &[f64]| crate::svg::table_anim(c, &tb2, pr)) as anim::Gen, starts))
+            } else if let Some((bars, note)) = crate::parts::bars_of(&part_id) {
                 Some((
-                    std::sync::Arc::new(|c: &crate::svg::Ctx, pr: &[f64]| crate::svg::bar_compare_anim(c, &crate::scenes::floor_bars(), Some("約 7 倍"), pr.first().copied().unwrap_or(1.0)))
-                        as hook::Gen,
+                    std::sync::Arc::new(move |c: &crate::svg::Ctx, pr: &[f64]| crate::svg::bar_compare_anim(c, &bars, note, pr.first().copied().unwrap_or(1.0))) as anim::Gen,
                     vec![(ff(0.2), anim_t.bar_grow_sec)],
                 ))
             } else if let Ok(src) = fs::read_to_string(crate::work::out().join(format!("svg/{part_id}.svg"))) {
-                // ほかの図: 土台を先に出し、要素 (字) を、読み上げでその字に触れた文の時刻に足す (reveal.rs・reveal/NN.toml)
+                // ほかの図: 土台を先に出し、要素 (字) を、読み上げでその字に触れた文の時刻に足す (reveal.rs・NN/reveal.toml)
                 let (base, els) = reveal::split(&src);
                 if els.is_empty() {
                     None
@@ -1660,7 +1659,7 @@ pub fn run(a: Args) -> Result<Timeline> {
                     }
                     let rise = anim_t.row_rise;
                     let (els2, acts2) = (std::sync::Arc::new(els), std::sync::Arc::new(acts));
-                    let draw: hook::Gen = std::sync::Arc::new(move |_c: &crate::svg::Ctx, pr: &[f64]| {
+                    let draw: anim::Gen = std::sync::Arc::new(move |_c: &crate::svg::Ctx, pr: &[f64]| {
                         let mut body = base.clone();
                         for (k, e) in els2.iter().enumerate() {
                             let a: Vec<(reveal::Enter, f64)> = acts2[k].iter().map(|(i, en)| (en.clone(), pr.get(*i).copied().unwrap_or(1.0))).collect();
@@ -1677,13 +1676,13 @@ pub fn run(a: Args) -> Result<Timeline> {
             match animated {
                 Some((draw, anims)) if !sg.on_top => {
                     let pal = palette(None)?;
-                    hook::push_anim(&mut stills, &out_dir, &pal, &format!("anim-{part_id}-{}{}", scene.id, sg.tag), draw, a0, a1, &anims, 0, fps)?;
+                    anim::push_anim(&mut stills, &out_dir, &pal, &format!("anim-{part_id}-{}{}", scene.id, sg.tag), draw, a0, a1, &anims, 0, fps)?;
                     anim_log.push(format!(
                         "| {} | {part_id} | {} |",
                         scene.id,
-                        if part_id == "bar-compare" {
+                        if crate::parts::bars_of(&part_id).is_some() {
                             "棒が伸びる".to_string()
-                        } else if crate::scenes::table_of(&part_id).is_some() {
+                        } else if crate::parts::table_of(&part_id).is_some() {
                             format!("行を {} 回に分けて出し、答えを数え上げる", anims.len())
                         } else {
                             format!("要素 {} 個を、読み上げに合わせて足す", anims.len())
@@ -1731,7 +1730,7 @@ pub fn run(a: Args) -> Result<Timeline> {
                     trans: None,
                 });
             }
-            // 章のカードへのつなぎ (wipe): 地の色の板が左から右へ横切る。章の頭で板がちょうど画面を覆い、その後ろでカードに替わる (design/motion/01.md §1.1)
+            // 章のカードへのつなぎ (wipe): 地の色の板が左から右へ横切る。章の頭で板がちょうど画面を覆い、その後ろでカードに替わる (<作品>/01/motion.md §1.1)
             let wn = ff(t.motion.anim.wipe_sec).max(2);
             let ws = (st.start - wn / 2).max(0);
             let wf = out_dir.join("pictures/wipe.png");
@@ -1753,10 +1752,10 @@ pub fn run(a: Args) -> Result<Timeline> {
             });
             stills.push(Still { file: wf, name: format!("つなぎ wipe {}", ch.no), track: Track::Chapter, start: ws, dur: wn, fade_in: 0, fade_out: 0, motion: Some(motion), kb: None, trans: None });
         }
-        // 02 は右下を画面の注釈だけの場所にする (design/motion/02.md §1.7・§6 の 8・9): 場面 10 の注は表の注と同じなので出さず、ほかは右上へ
+        // 02 は右下を画面の注釈だけの場所にする (<作品>/02/motion.md §1.7・§6 の 8・9): 場面 10 の注は表の注と同じなので出さず、ほかは右上へ
         // 01 も 2026-11-30 から右上 (掛け合いの字幕は 2 行で横に長く、右下のクレジットに字幕の板が重なった)
         let corner_top = true;
-        if let Some(c) = scene.corner.as_ref().filter(|_| !(video == "02" && scene.id == "10")) {
+        if let Some(c) = scene.corner.as_ref().filter(|_| !crate::work::episode_config(&video).no_corner.contains(&scene.id)) {
             let f = out_dir.join(format!("pictures/corner-{}.png", scene.id));
             write(&f, png(&pictures::corner_note(c, corner_top)?)?)?;
             stills.push(Still { file: f, name: c.clone(), track: Track::Corner, start: st.start, dur: st.end - st.start, fade_in: 0, fade_out: 0, motion: None, kb: None, trans: None });
@@ -1807,7 +1806,7 @@ pub fn run(a: Args) -> Result<Timeline> {
             }
         }
     }
-    // 場面のつなぎ (reveal/NN.toml の [[trans]]): 入りは場面の最初の絵、抜けは最後の絵に付ける
+    // 場面のつなぎ (NN/reveal.toml の [[trans]]): 入りは場面の最初の絵、抜けは最後の絵に付ける
     for tr in reveal::load_trans(&reveal_path) {
         let Some(st) = times.iter().find(|x| sc.scenes[x.scene].id == tr.scene) else { continue };
         let n = ff(tr.sec);
@@ -1837,7 +1836,7 @@ pub fn run(a: Args) -> Result<Timeline> {
             hold_extra_new.iter().filter(|(k, v)| hold_extra.get(*k) != Some(*v)).count()
         );
     }
-    // reveal/NN.toml が無ければ、自動で探した対応を下書きとして書く (手で直したら、次の edit はそれを読む)
+    // NN/reveal.toml が無ければ、自動で探した対応を下書きとして書く (手で直したら、次の edit はそれを読む)
     if !reveal_path.exists() && !reveal_auto.is_empty() {
         fs::create_dir_all(crate::work::episode(&video))?;
         fs::write(&reveal_path, reveal::write_rules(&reveal_auto, &video))?;

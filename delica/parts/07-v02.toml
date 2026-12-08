@@ -1,0 +1,1458 @@
+[[part]]
+id = "m2-1-exploded"
+title = "ベッドの分解図を組む (暗い場面。02 場面 1)"
+kind = "svg"
+svg = '''
+<rect width="1920" height="1080" fill="#{darkScene}"/>
+<!--el:枠と脚-->
+<line x1="732.8" y1="562" x2="732.8" y2="664" stroke="#{bg}" stroke-width="5" stroke-linecap="butt"/>
+<line x1="1040" y1="562" x2="1040" y2="664" stroke="#{bg}" stroke-width="5" stroke-linecap="butt"/>
+<line x1="1347.2" y1="562" x2="1347.2" y2="664" stroke="#{bg}" stroke-width="5" stroke-linecap="butt"/>
+<line x1="720" y1="560" x2="1036.16" y2="560" stroke="#{bg}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="727.68" y1="560" x2="647.68" y2="650" stroke="#{bg}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="878.08" y1="560" x2="798.08" y2="650" stroke="#{bg}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1028.48" y1="560" x2="948.48" y2="650" stroke="#{bg}" stroke-width="3" stroke-linecap="butt"/>
+<rect x="640" y="650" width="316.16" height="14" rx="0" fill="#{cargo}" stroke="#{bg}" stroke-width="1.5"/>
+<line x1="1043.84" y1="560" x2="1360" y2="560" stroke="#{bg}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1051.52" y1="560" x2="971.52" y2="650" stroke="#{bg}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1201.92" y1="560" x2="1121.92" y2="650" stroke="#{bg}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1352.32" y1="560" x2="1272.32" y2="650" stroke="#{bg}" stroke-width="3" stroke-linecap="butt"/>
+<rect x="963.84" y="650" width="316.16" height="14" rx="0" fill="#{cargo}" stroke="#{bg}" stroke-width="1.5"/>
+<line x1="652.8" y1="664" x2="652.8" y2="754" stroke="#{bg}" stroke-width="5" stroke-linecap="butt"/>
+<line x1="960" y1="664" x2="960" y2="754" stroke="#{bg}" stroke-width="5" stroke-linecap="butt"/>
+<line x1="1267.2" y1="664" x2="1267.2" y2="754" stroke="#{bg}" stroke-width="5" stroke-linecap="butt"/>
+<!--el:コンパネ-->
+<polygon points="720,340 1036.8,340 956.8,430 640,430" fill="#{cargo}" stroke="#{bg}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="640,430 956.8,430 956.8,442 640,442" fill="#{cargo}" stroke="#{bg}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="956.8,430 1036.8,340 1036.8,352 956.8,442" fill="#{cargo}" stroke="#{bg}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1042.8,340 1360,340 1280,430 962.8,430" fill="#{cargo}" stroke="#{bg}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="962.8,430 1280,430 1280,442 962.8,442" fill="#{cargo}" stroke="#{bg}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1280,430 1360,340 1360,352 1280,442" fill="#{cargo}" stroke="#{bg}" stroke-width="1.5" stroke-linejoin="round"/>
+<!--el:マット-->
+<polygon points="720,150 1360,150 1280,240 640,240" fill="#{darkTextMuted}" stroke="#{bg}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="640,240 1280,240 1280,270 640,270" fill="#{darkTextMuted}" stroke="#{bg}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="1280,240 1360,150 1360,180 1280,270" fill="#{darkTextMuted}" stroke="#{bg}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<line x1="848" y1="150" x2="768" y2="240" stroke="#{bg}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="768" y1="240" x2="768" y2="270" stroke="#{bg}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="976" y1="150" x2="896" y2="240" stroke="#{bg}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="896" y1="240" x2="896" y2="270" stroke="#{bg}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="1104" y1="150" x2="1024" y2="240" stroke="#{bg}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="1024" y1="240" x2="1024" y2="270" stroke="#{bg}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="1232" y1="150" x2="1152" y2="240" stroke="#{bg}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="1152" y1="240" x2="1152" y2="270" stroke="#{bg}" stroke-width="1" stroke-linecap="butt"/>
+<!--el:段の矢印-->
+<line x1="1000" y1="282" x2="1000" y2="328" stroke="#{darkTextMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="993.43,315.64 1000,328 1006.57,315.64" fill="none" stroke="#{darkTextMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<line x1="1000" y1="454" x2="1000" y2="548" stroke="#{darkTextMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="993.43,535.64 1000,548 1006.57,535.64" fill="none" stroke="#{darkTextMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<!--el:見出し-->
+<text x="120" y="190" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{bg}" letter-spacing="1.28">1ナンバーのまま</text>
+<!--el:札 胴縁-->
+<text x="486.56" y="724" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{bg}" letter-spacing="1.44">胴縁</text>
+<line x1="572" y1="714" x2="646" y2="714" stroke="#{bg}" stroke-width="1.5" stroke-linecap="butt"/>
+<!--el:札 コンパネ-->
+<text x="422.1" y="600" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{bg}" letter-spacing="1.44">コンパネ</text>
+<line x1="572" y1="590" x2="646" y2="644" stroke="#{bg}" stroke-width="1.5" stroke-linecap="butt"/>
+<!--el:材料費-->
+<text x="1440" y="300" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{darkTextMuted}" letter-spacing="1.44">材料費</text>
+<!--el:約 8,400 円-->
+<text y="380" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{bg}"><tspan x="1440">約</tspan><tspan x="1505.28"> </tspan><tspan x="1527.91">8</tspan><tspan x="1577.82">,</tspan><tspan x="1600.24">4</tspan><tspan x="1650.16">0</tspan><tspan x="1700.08">0</tspan><tspan x="1749.99"> </tspan><tspan x="1772.61">円</tspan></text>
+<text x="1440" y="425" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{darkTextMuted}" letter-spacing="1.12">今の値段の目安</text>
+<!--el:作業 丸 1 日-->
+<text y="520" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{bg}"><tspan x="1440">作</tspan><tspan x="1489.92">業</tspan><tspan x="1539.84"> </tspan><tspan x="1557.77">丸</tspan><tspan x="1607.69"> </tspan><tspan x="1628.74">1</tspan><tspan x="1664.02"> </tspan><tspan x="1681.94">日</tspan></text>'''
+
+[[part]]
+id = "m2-2-card"
+title = "前の動画の札 (写真の上に重ねる層。02 場面 2)"
+kind = "svg"
+svg = '''
+<!--el:札-->
+<rect x="1420" y="190" width="360" height="203" rx="4" fill="#{bg}" stroke="#{text}" stroke-width="2"/>
+<g opacity="0.35">
+<line x1="1484" y1="360" x2="1732.5" y2="360" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<path d="M1494.5,343.5 L1494,322 L1497.5,275 Q1499.5,267 1505,266.5 L1610,269 L1652.5,275 L1685,297.5 L1711,310.5 Q1722,315 1723.5,322 L1725,334 L1721,343.5 L1706,343.5 A23.55 23.55 0 1 0 1659,343.5 L1563.5,343.5 L1563.5,343.5 A23.55 23.55 0 1 0 1516.5,343.5 Z" fill="#{surface}" stroke="#{text}" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1502.5,297 1503,272 1547.5,270.5 1547.5,296.5" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1555,296.5 1555,270.25 1607.5,270.5 1607.5,296.5" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1614,296.5 1614,271 1648.5,275.5 1675,296.5" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="1551.5" y1="339" x2="1551.5" y2="297.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1611" y1="339" x2="1611" y2="297.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1710" y1="316" x2="1720" y2="319" stroke="#{text}" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="1540" cy="342.5" r="17.5" fill="#{text}"/><circle cx="1540" cy="342.5" r="9.5" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<circle cx="1682.5" cy="342.5" r="17.5" fill="#{text}"/><circle cx="1682.5" cy="342.5" r="9.5" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+</g>
+<text x="1440" y="234" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">前の動画 (01)</text>
+<!--el:デリカ D:5-->
+<text x="1420" y="166" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{bg}" letter-spacing="1.44">デリカ D:5</text>
+<!--el:3 人乗りの 1 ナンバー-->
+<text y="441" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{bg}"><tspan x="1420">3</tspan><tspan x="1448.8"> </tspan><tspan x="1462.25">人</tspan><tspan x="1499.69">乗</tspan><tspan x="1537.13">り</tspan><tspan x="1570.24">の</tspan><tspan x="1607.68"> </tspan><tspan x="1623.47">1</tspan><tspan x="1649.93"> </tspan><tspan x="1663.37">ナ</tspan><tspan x="1698.65">ン</tspan><tspan x="1732.86">バ</tspan><tspan x="1769.95">ー</tspan></text>'''
+
+[[part]]
+id = "m2-2-top"
+title = "上から見た荷室とベッド (02 場面 2・3)"
+kind = "svg"
+svg = '''
+<rect x="300" y="230" width="1229.8" height="466.7" rx="62.4" fill="none" stroke="#{text}" stroke-width="3"/>
+<line x1="1559.8" y1="463.35" x2="1629.8" y2="463.35" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1617.44,469.92 1629.8,463.35 1617.44,456.78" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1580.8" y="439.35" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>
+<!--el:荷室の色-->
+<polygon points="927.2,256 372.8,256 372.8,670.7 1045.6,670.7 1045.6,396.4 927.2,396.4" fill="#{cargo}" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
+<!--el:人の床-->
+<polygon points="1347.8,256 927.2,256 927.2,396.4 1045.6,396.4 1045.6,670.7 1347.8,670.7" fill="#{people}" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.8"/>
+<!--el:荷物の床-->
+<polygon points="927.2,256 372.8,256 372.8,670.7 1045.6,670.7 1045.6,396.4 927.2,396.4" fill="#{cargo}" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.8"/>
+<!--el:席-->
+<rect x="1112.5" y="271.6" width="118.3" height="132.6" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1112.5" y="522.5" width="118.3" height="132.6" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="927.25" y="266.4" width="118.3" height="123.5" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="927.25" y="401.6" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="927.25" y="536.8" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="657.5" y="266.4" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="657.5" y="401.6" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="657.5" y="536.8" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<!--el:3列目の席-->
+<rect x="657.5" y="266.4" width="118.3" height="123.5" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="657.5" y="401.6" width="118.3" height="123.5" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="657.5" y="536.8" width="118.3" height="123.5" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<!--el:2列目 右の席-->
+<rect x="927.25" y="401.6" width="118.3" height="123.5" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="927.25" y="536.8" width="118.3" height="123.5" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<!--el:右側の枠-->
+<rect x="372.8" y="462.7" width="672.75" height="208" rx="4" fill="none" stroke="#{text}" stroke-width="2" stroke-dasharray="12 8"/>
+<!--el:台-->
+<line x1="552.2" y1="471.8" x2="561.3" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="552.2" y1="490" x2="579.5" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="552.2" y1="508.2" x2="597.7" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="552.2" y1="526.4" x2="615.9" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="552.2" y1="544.6" x2="634.1" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="552.2" y1="562.8" x2="652.3" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="552.2" y1="581" x2="670.5" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="552.2" y1="599.2" x2="688.7" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="552.2" y1="617.4" x2="706.9" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="552.2" y1="635.6" x2="725.1" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="552.2" y1="653.8" x2="743.3" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="553.5" y1="670.7" x2="761.5" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="571.7" y1="670.7" x2="779.7" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="589.9" y1="670.7" x2="797.9" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="608.1" y1="670.7" x2="816.1" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="626.3" y1="670.7" x2="834.3" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="644.5" y1="670.7" x2="852.5" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="662.7" y1="670.7" x2="870.7" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="680.9" y1="670.7" x2="888.9" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="699.1" y1="670.7" x2="907.1" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="717.3" y1="670.7" x2="925.3" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="735.5" y1="670.7" x2="943.5" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="753.7" y1="670.7" x2="961.7" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="771.9" y1="670.7" x2="979.9" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="790.1" y1="670.7" x2="998.1" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="808.3" y1="670.7" x2="1016.3" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="826.5" y1="670.7" x2="1034.5" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="844.7" y1="670.7" x2="1046.2" y2="469.2" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="862.9" y1="670.7" x2="1046.2" y2="487.4" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="881.1" y1="670.7" x2="1046.2" y2="505.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="899.3" y1="670.7" x2="1046.2" y2="523.8" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="917.5" y1="670.7" x2="1046.2" y2="542" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="935.7" y1="670.7" x2="1046.2" y2="560.2" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="953.9" y1="670.7" x2="1046.2" y2="578.4" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="972.1" y1="670.7" x2="1046.2" y2="596.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="990.3" y1="670.7" x2="1046.2" y2="614.8" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="1008.5" y1="670.7" x2="1046.2" y2="633" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="1026.7" y1="670.7" x2="1046.2" y2="651.2" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="1044.9" y1="670.7" x2="1046.2" y2="669.4" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<rect x="552.2" y="462.7" width="494" height="208" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<line x1="799.2" y1="462.7" x2="799.2" y2="670.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<!--el:ベッド (台)-->
+<text x="704.92" y="626.8" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}" letter-spacing="1.44">ベッド (台)</text>
+<!--el:囲み 2列目の右-->
+<rect x="915.25" y="389.6" width="142.3" height="282.7" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<!--el:後ろへの矢印-->
+<line x1="970.8" y1="505.6" x2="580.8" y2="505.6" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="593.16,499.03 580.8,505.6 593.16,512.17" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<!--el:空き-->
+<line x1="372.8" y1="566.7" x2="552.2" y2="566.7" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="372.8" y1="556.7" x2="372.8" y2="576.7" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="552.2" y1="556.7" x2="552.2" y2="576.7" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="434.22" y="550.7" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">空き</text>
+<!--el:左の枠-->
+<rect x="372.8" y="266.4" width="544.05" height="123.5" rx="4" fill="none" stroke="#{text}" stroke-width="2" stroke-dasharray="12 8"/>
+<!--el:台なし-->
+<text x="604.08" y="338.15" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">台なし</text>
+<!--el:仕切り-->
+<line x1="889.55" y1="400.3" x2="1071.55" y2="400.3" stroke="#{text}" stroke-width="3" stroke-linecap="butt" stroke-dasharray="8 6"/>
+<!--el:そのまま-->
+<text x="1075.55" y="432.3" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">そのまま</text>
+<!--el:凡例 荷物の床-->
+<rect x="1590" y="222" width="36" height="36" rx="4" fill="#{cargo}"/>
+<text x="1642" y="252" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">荷物の床</text>
+<!--el:凡例 人の床-->
+<rect x="1590" y="282" width="36" height="36" rx="4" fill="#{people}"/>
+<text x="1642" y="312" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">人の床</text>
+<!--el:固定しない-->
+<text x="591.94" y="752.7" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">固定しない (載せるだけ)</text>'''
+
+[[part]]
+id = "m2-4-material"
+title = "材料 3 つ (02 場面 4)"
+kind = "svg"
+svg = '''
+<!--el:影 胴縁-->
+<g opacity="0.35">
+<rect x="170" y="300" width="150" height="200" rx="18" fill="#{cargo}" stroke="#{text}" stroke-width="3"/>
+</g>
+<!--el:影 コンパネ-->
+<g opacity="0.35">
+<rect x="620" y="300" width="546" height="273" rx="2" fill="#{cargo}" stroke="#{text}" stroke-width="3"/>
+</g>
+<!--el:影 マット-->
+<g opacity="0.35">
+<rect x="1250" y="340" width="104" height="160" rx="2" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1250" y="340" width="104" height="160" rx="2" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<line x1="1256" y1="348" x2="1348" y2="348" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="1256" y1="356" x2="1348" y2="356" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="1256" y1="364" x2="1348" y2="364" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+</g>
+<!--el:胴縁-->
+<rect x="170" y="300" width="150" height="200" rx="18" fill="#{cargo}" stroke="#{text}" stroke-width="3"/>
+<text x="150" y="560" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">胴縁 (角を落とす)</text>
+<!--el:四角い角-->
+<rect x="170" y="300" width="150" height="200" rx="0" fill="none" stroke="#{textMuted}" stroke-width="2" stroke-dasharray="8 6"/>
+<!--el:寸法 30-->
+<line x1="170" y1="270" x2="320" y2="270" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="170" y1="260" x2="170" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="320" y1="260" x2="320" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="256" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="223.16">3</tspan><tspan x="245.56">0</tspan></text>
+<!--el:寸法 40-->
+<line x1="360" y1="300" x2="360" y2="500" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="350" y1="300" x2="370" y2="300" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="350" y1="500" x2="370" y2="500" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="410" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="376">4</tspan><tspan x="398.4">0</tspan></text>
+<!--el:丸い角の囲み-->
+<rect x="144" y="274" width="80" height="80" rx="40" fill="none" stroke="#{text}" stroke-width="3"/>
+<!--el:傷つけにくい-->
+<text x="170" y="610" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">手や内装を傷つけにくい</text>
+<!--el:コンパネ-->
+<rect x="620" y="300" width="546" height="273" rx="2" fill="#{cargo}" stroke="#{text}" stroke-width="3"/>
+<text x="761.47" y="640" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">コンパネを 1 枚</text>
+<!--el:JAS-->
+<rect x="837" y="402.5" width="112" height="60" rx="14" fill="none" stroke="#{text}" stroke-width="3"/>
+<text x="854.3" y="446.5" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}" letter-spacing="1.44">JAS</text>
+<!--el:3×6-->
+<text y="350" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}"><tspan x="640">3</tspan><tspan x="668.8">×</tspan><tspan x="700.48">6</tspan></text>
+<!--el:約 90cm-->
+<line x1="590" y1="300" x2="590" y2="573" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="580" y1="300" x2="600" y2="300" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="580" y1="573" x2="600" y2="573" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="446.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="444.26">約</tspan><tspan x="473.38"> </tspan><tspan x="483.84">9</tspan><tspan x="506.24">0</tspan><tspan x="528.64">c</tspan><tspan x="547.68">m</tspan></text>
+<!--el:約 180cm-->
+<line x1="620" y1="270" x2="1166" y2="270" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="620" y1="260" x2="620" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1166" y1="260" x2="1166" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="256" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="816.93">約</tspan><tspan x="846.05"> </tspan><tspan x="858.33">1</tspan><tspan x="878.91">8</tspan><tspan x="901.31">0</tspan><tspan x="923.71">c</tspan><tspan x="942.75">m</tspan></text>
+<!--el:マット-->
+<rect x="1250" y="340" width="104" height="160" rx="2" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1250" y="340" width="104" height="160" rx="2" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<line x1="1256" y1="348" x2="1348" y2="348" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="1256" y1="356" x2="1348" y2="356" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="1256" y1="364" x2="1348" y2="364" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<!--el:IKEA-->
+<text x="1251.61" y="560" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}" letter-spacing="1.44">IKEA</text>
+<!--el:マット 面1-->
+<rect x="1250" y="340" width="104" height="160" rx="2" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1250" y="340" width="104" height="160" rx="2" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<!--el:マット 面2-->
+<rect x="1354" y="340" width="104" height="160" rx="2" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1354" y="340" width="104" height="160" rx="2" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<!--el:マット 面3-->
+<rect x="1458" y="340" width="104" height="160" rx="2" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1458" y="340" width="104" height="160" rx="2" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<!--el:マット 面4-->
+<rect x="1562" y="340" width="104" height="160" rx="2" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1562" y="340" width="104" height="160" rx="2" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<!--el:マット 面5-->
+<rect x="1666" y="340" width="104" height="160" rx="2" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1666" y="340" width="104" height="160" rx="2" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<!--el:木の 2 つの囲み-->
+<rect x="130" y="220" width="1066" height="450" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<!--el:ホームセンターで買える-->
+<text x="469.14" y="730" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">ホームセンターで買える</text>'''
+
+[[part]]
+id = "m2-5-top"
+title = "荷室の右側を測る (上から。02 場面 5 の前半)"
+kind = "svg"
+svg = '''
+<rect x="300" y="230" width="1229.8" height="466.7" rx="62.4" fill="none" stroke="#{text}" stroke-width="3"/>
+<line x1="1559.8" y1="463.35" x2="1629.8" y2="463.35" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1617.44,469.92 1629.8,463.35 1617.44,456.78" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1580.8" y="439.35" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>
+<rect x="1112.5" y="271.6" width="118.3" height="132.6" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1112.5" y="522.5" width="118.3" height="132.6" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="927.25" y="266.4" width="118.3" height="123.5" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="927.25" y="401.6" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="927.25" y="536.8" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="657.5" y="266.4" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="657.5" y="401.6" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="657.5" y="536.8" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<!--el:右側の枠-->
+<rect x="372.8" y="462.7" width="672.75" height="208" rx="4" fill="none" stroke="#{text}" stroke-width="2" stroke-dasharray="12 8"/>
+<!--el:タイヤハウス-->
+<rect x="463.8" y="614.8" width="182" height="55.9" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<circle cx="468.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="468.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="468.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="468.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="468.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="468.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<!--el:マット-->
+<rect x="560" y="465.3" width="481" height="202.8" rx="2" fill="#{textMuted}" opacity="0.5"/>
+<rect x="560" y="465.3" width="481" height="202.8" rx="2" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<line x1="656.2" y1="465.3" x2="656.2" y2="668.1" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="752.4" y1="465.3" x2="752.4" y2="668.1" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="848.6" y1="465.3" x2="848.6" y2="668.1" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="944.8" y1="465.3" x2="944.8" y2="668.1" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<!--el:長さの矢印-->
+<line x1="800.5" y1="490" x2="560" y2="490" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="572.36,483.43 560,490 572.36,496.57" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<line x1="800.5" y1="490" x2="1041" y2="490" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="1028.64,496.57 1041,490 1028.64,483.43" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<!--el:幅の矢印-->
+<line x1="892.8" y1="566.7" x2="892.8" y2="462.7" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="899.37,475.06 892.8,462.7 886.23,475.06" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<line x1="892.8" y1="566.7" x2="892.8" y2="670.7" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="886.23,658.34 892.8,670.7 899.37,658.34" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<!--el:幅の寸法線-->
+<line x1="892.8" y1="462.7" x2="892.8" y2="670.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="882.8" y1="462.7" x2="902.8" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="882.8" y1="670.7" x2="902.8" y2="670.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<!--el:約 80cm-->
+<text y="594" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="908.8">約</tspan><tspan x="937.92"> </tspan><tspan x="948.38">8</tspan><tspan x="970.78">0</tspan><tspan x="993.18">c</tspan><tspan x="1012.22">m</tspan></text>
+<text x="908.8" y="630" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">写真からの目安</text>
+<!--el:長さの寸法-->
+<line x1="560" y1="490" x2="1041" y2="490" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="560" y1="480" x2="560" y2="500" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1041" y1="480" x2="1041" y2="500" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="476" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="724.43">約</tspan><tspan x="753.55"> </tspan><tspan x="765.83">1</tspan><tspan x="786.41">8</tspan><tspan x="808.81">5</tspan><tspan x="831.21">c</tspan><tspan x="850.25">m</tspan></text>'''
+
+[[part]]
+id = "m2-5-side"
+title = "台の高さとタイヤハウス (横から。02 場面 5 の後半)"
+kind = "svg"
+svg = '''
+<!--el:見取り図-->
+<rect x="300" y="230" width="1229.8" height="466.7" rx="62.4" fill="none" stroke="#{text}" stroke-width="3"/>
+<rect x="1112.5" y="271.6" width="118.3" height="132.6" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1112.5" y="522.5" width="118.3" height="132.6" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="927.25" y="266.4" width="118.3" height="123.5" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="927.25" y="401.6" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="927.25" y="536.8" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="657.5" y="266.4" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="657.5" y="401.6" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="657.5" y="536.8" width="118.3" height="123.5" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="372.8" y="462.7" width="672.75" height="208" rx="4" fill="none" stroke="#{text}" stroke-width="2" stroke-dasharray="12 8"/>
+<rect x="463.8" y="614.8" width="182" height="55.9" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<circle cx="468.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="619.3" r="2" fill="#{textMuted}"/>
+<circle cx="468.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="628.3" r="2" fill="#{textMuted}"/>
+<circle cx="468.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="637.3" r="2" fill="#{textMuted}"/>
+<circle cx="468.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="646.3" r="2" fill="#{textMuted}"/>
+<circle cx="468.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="655.3" r="2" fill="#{textMuted}"/>
+<circle cx="468.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="477.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="486.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="495.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="504.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="513.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="522.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="531.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="540.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="549.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="558.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="567.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="576.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="585.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="594.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="603.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="612.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="621.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="630.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<circle cx="639.3" cy="664.3" r="2" fill="#{textMuted}"/>
+<rect x="560" y="465.3" width="481" height="202.8" rx="2" fill="#{textMuted}" opacity="0.5"/>
+<rect x="560" y="465.3" width="481" height="202.8" rx="2" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<line x1="656.2" y1="465.3" x2="656.2" y2="668.1" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="752.4" y1="465.3" x2="752.4" y2="668.1" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="848.6" y1="465.3" x2="848.6" y2="668.1" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="944.8" y1="465.3" x2="944.8" y2="668.1" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="892.8" y1="462.7" x2="892.8" y2="670.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="882.8" y1="462.7" x2="902.8" y2="462.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="882.8" y1="670.7" x2="902.8" y2="670.7" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="594" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="908.8">約</tspan><tspan x="937.92"> </tspan><tspan x="948.38">8</tspan><tspan x="970.78">0</tspan><tspan x="993.18">c</tspan><tspan x="1012.22">m</tspan></text>
+<line x1="560" y1="490" x2="1041" y2="490" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="560" y1="480" x2="560" y2="500" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1041" y1="480" x2="1041" y2="500" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="476" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="724.43">約</tspan><tspan x="753.55"> </tspan><tspan x="765.83">1</tspan><tspan x="786.41">8</tspan><tspan x="808.81">5</tspan><tspan x="831.21">c</tspan><tspan x="850.25">m</tspan></text>
+<!--el:床と台-->
+<line x1="780" y1="640" x2="1800" y2="640" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<rect x="820" y="454" width="798" height="18" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="1.5"/>
+<rect x="836.8" y="472" width="10" height="168" rx="0" fill="#{text}"/>
+<rect x="1198" y="472" width="10" height="168" rx="0" fill="#{text}"/>
+<rect x="1534" y="472" width="10" height="168" rx="0" fill="#{text}"/>
+<!--el:高さの寸法線-->
+<line x1="780" y1="472" x2="780" y2="640" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="770" y1="472" x2="790" y2="472" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="770" y1="640" x2="790" y2="640" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<!--el:約 40cm-->
+<text y="566" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="634.26">約</tspan><tspan x="663.38"> </tspan><tspan x="673.84">4</tspan><tspan x="696.24">0</tspan><tspan x="718.64">c</tspan><tspan x="737.68">m</tspan></text>
+<!--el:ペール缶-->
+<rect x="946" y="493" width="126" height="147" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text y="576.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="978.2">2</tspan><tspan x="1000.6">0</tspan><tspan x="1023">L</tspan></text>
+<!--el:すき間-->
+<line x1="1009" y1="474" x2="1009" y2="491" stroke="#{text}" stroke-width="2" stroke-linecap="butt" stroke-dasharray="4 4"/>
+<!--el:タイヤハウス-->
+<path d="M1492,640 A147 147 0 0 1 1786,640" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<text x="1560.46" y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">タイヤハウス</text>
+<!--el:囲み 前半分-->
+<rect x="1480" y="442" width="150" height="210" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>'''
+
+[[part]]
+id = "m2-6-build"
+title = "組み方 3 段 (02 場面 6a・6b)"
+kind = "svg"
+svg = '''
+<!--el:影 ①-->
+<g opacity="0.35">
+<text x="120" y="330" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">①</text>
+<text x="180" y="330" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">骨組み</text>
+</g>
+<!--el:影 ②-->
+<g opacity="0.35">
+<text x="120" y="410" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">②</text>
+<text x="180" y="410" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">床板</text>
+</g>
+<!--el:影 ③-->
+<g opacity="0.35">
+<text x="120" y="490" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">③</text>
+<text x="180" y="490" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">マット</text>
+</g>
+<!--el:① 骨組み-->
+<text x="120" y="330" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{emphasis}" letter-spacing="1.92">①</text>
+<text x="180" y="330" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">骨組み</text>
+<!--el:② 床板-->
+<text x="120" y="410" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{emphasis}" letter-spacing="1.92">②</text>
+<text x="180" y="410" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">床板</text>
+<!--el:③ マット-->
+<text x="120" y="490" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{emphasis}" letter-spacing="1.92">③</text>
+<text x="180" y="490" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">マット</text>
+<!--el:手順の囲み-->
+<rect x="104" y="280" width="290" height="68" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<!--el:脚 奥1-->
+<rect x="666.8" y="400.6" width="8" height="130" rx="0" fill="#{text}"/>
+<!--el:脚 奥2-->
+<rect x="1070" y="400.6" width="8" height="130" rx="0" fill="#{text}"/>
+<!--el:脚 奥3-->
+<rect x="1473.2" y="400.6" width="8" height="130" rx="0" fill="#{text}"/>
+<!--el:桁 前の枠-->
+<polygon points="660,380 1075,380 1063,393.2 648,393.2" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="648,393.2 1063,393.2 1063,407.2 648,407.2" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1063,393.2 1075,380 1075,394 1063,407.2" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="572,476.8 987,476.8 975,490 560,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="560,490 975,490 975,504 560,504" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="975,490 987,476.8 987,490.8 975,504" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<!--el:桁 後ろの枠-->
+<polygon points="1085,380 1500,380 1488,393.2 1073,393.2" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1073,393.2 1488,393.2 1488,407.2 1073,407.2" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1488,393.2 1500,380 1500,394 1488,407.2" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="997,476.8 1412,476.8 1400,490 985,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="985,490 1400,490 1400,504 985,504" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1400,490 1412,476.8 1412,490.8 1400,504" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<!--el:横の材 1-->
+<polygon points="648,393.2 668.2,393.2 592.2,476.8 572,476.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="572,476.8 592.2,476.8 592.2,490.8 572,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="592.2,476.8 668.2,393.2 668.2,407.2 592.2,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<!--el:横の材 2-->
+<polygon points="847.9,393.2 868.1,393.2 792.1,476.8 771.9,476.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="771.9,476.8 792.1,476.8 792.1,490.8 771.9,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="792.1,476.8 868.1,393.2 868.1,407.2 792.1,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<!--el:横の材 3-->
+<polygon points="1042.8,393.2 1063,393.2 987,476.8 966.8,476.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="966.8,476.8 987,476.8 987,490.8 966.8,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="987,476.8 1063,393.2 1063,407.2 987,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<!--el:横の材 4-->
+<polygon points="1073,393.2 1093.2,393.2 1017.2,476.8 997,476.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="997,476.8 1017.2,476.8 1017.2,490.8 997,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1017.2,476.8 1093.2,393.2 1093.2,407.2 1017.2,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<!--el:横の材 5-->
+<polygon points="1267.9,393.2 1288.1,393.2 1212.1,476.8 1191.9,476.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1191.9,476.8 1212.1,476.8 1212.1,490.8 1191.9,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1212.1,476.8 1288.1,393.2 1288.1,407.2 1212.1,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<!--el:横の材 6-->
+<polygon points="1467.8,393.2 1488,393.2 1412,476.8 1391.8,476.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1391.8,476.8 1412,476.8 1412,490.8 1391.8,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1412,476.8 1488,393.2 1488,407.2 1412,490.8" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<!--el:はしご形の枠-->
+<text x="560" y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">はしご形の枠</text>
+<!--el:脚 前1-->
+<rect x="578.8" y="497.4" width="8" height="130" rx="0" fill="#{text}"/>
+<!--el:脚 前2-->
+<rect x="982" y="497.4" width="8" height="130" rx="0" fill="#{text}"/>
+<!--el:脚 前3-->
+<rect x="1385.2" y="497.4" width="8" height="130" rx="0" fill="#{text}"/>
+<!--el:脚 6 本ほど-->
+<text y="614" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="1430">脚</tspan><tspan x="1467.44"> </tspan><tspan x="1480.89">6</tspan><tspan x="1509.69"> </tspan><tspan x="1523.13">本</tspan><tspan x="1560.57">ほ</tspan><tspan x="1597.66">ど</tspan></text>
+<!--el:ビス-->
+<circle cx="576.1" cy="483.4" r="5" fill="#{emphasis}"/>
+<circle cx="664.1" cy="386.6" r="5" fill="#{emphasis}"/>
+<circle cx="776" cy="483.4" r="5" fill="#{emphasis}"/>
+<circle cx="864" cy="386.6" r="5" fill="#{emphasis}"/>
+<circle cx="970.9" cy="483.4" r="5" fill="#{emphasis}"/>
+<circle cx="1058.9" cy="386.6" r="5" fill="#{emphasis}"/>
+<circle cx="1001.1" cy="483.4" r="5" fill="#{emphasis}"/>
+<circle cx="1089.1" cy="386.6" r="5" fill="#{emphasis}"/>
+<circle cx="1196" cy="483.4" r="5" fill="#{emphasis}"/>
+<circle cx="1284" cy="386.6" r="5" fill="#{emphasis}"/>
+<circle cx="1395.9" cy="483.4" r="5" fill="#{emphasis}"/>
+<circle cx="1483.9" cy="386.6" r="5" fill="#{emphasis}"/>
+<!--el:小さな図-->
+<rect x="1540" y="250" width="260" height="200" rx="4" fill="#{bg}" stroke="#{textMuted}" stroke-width="1.5"/>
+<line x1="1550" y1="410" x2="1790" y2="410" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<rect x="1570" y="374" width="110" height="36" rx="0" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<circle cx="1574.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1583.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1592.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1601.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1610.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1619.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1628.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1637.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1646.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1655.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1664.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1673.5" cy="378.5" r="2" fill="#{textMuted}"/>
+<circle cx="1574.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1583.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1592.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1601.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1610.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1619.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1628.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1637.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1646.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1655.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1664.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1673.5" cy="387.5" r="2" fill="#{textMuted}"/>
+<circle cx="1574.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1583.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1592.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1601.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1610.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1619.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1628.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1637.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1646.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1655.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1664.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1673.5" cy="396.5" r="2" fill="#{textMuted}"/>
+<circle cx="1574.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<circle cx="1583.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<circle cx="1592.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<circle cx="1601.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<circle cx="1610.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<circle cx="1619.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<circle cx="1628.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<circle cx="1637.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<circle cx="1646.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<circle cx="1655.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<circle cx="1664.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<circle cx="1673.5" cy="405.5" r="2" fill="#{textMuted}"/>
+<rect x="1625" y="300" width="165" height="110" rx="0" fill="none" stroke="#{text}" stroke-width="2"/>
+<rect x="1634" y="308" width="12" height="12" rx="0" fill="#{text}"/>
+<text x="1591.46" y="442" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">タイヤハウス</text>
+<!--el:小さな図 脚-->
+<rect x="1634" y="386" width="12" height="12" rx="0" fill="#{text}"/>
+<!--el:コンパネ 前-->
+<polygon points="660,368 1077.5,368 977.5,478 560,478" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="560,478 977.5,478 977.5,490 560,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="977.5,478 1077.5,368 1077.5,380 977.5,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<!--el:コンパネ 後ろ-->
+<g transform="translate(8 0)">
+<polygon points="1077.5,368 1500,368 1400,478 977.5,478" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="977.5,478 1400,478 1400,490 977.5,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1400,478 1500,368 1500,380 1400,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+</g>
+<!--el:継ぎ目-->
+<line x1="977.48" y1="478" x2="1077.48" y2="368" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="977.48" y1="478" x2="977.48" y2="490" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:たわみ-->
+<polyline points="995.1,490 1014.6,495.6 1034.1,500.6 1053.6,504.6 1073.1,507.1 1092.6,508 1112,507.1 1131.5,504.6 1151,500.6 1170.5,495.6 1190,490" fill="none" stroke="#{text}" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<!--el:間の括弧-->
+<line x1="995.12" y1="530" x2="1190" y2="530" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="995.12" y1="520" x2="995.12" y2="540" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1190" y1="520" x2="1190" y2="540" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<!--el:コンパネ 戻し-->
+<polygon points="660,368 1077.5,368 977.5,478 560,478" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="560,478 977.5,478 977.5,490 560,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="977.5,478 1077.5,368 1077.5,380 977.5,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1077.5,368 1500,368 1400,478 977.5,478" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="977.5,478 1400,478 1400,490 977.5,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1400,478 1500,368 1500,380 1400,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="977.48" y1="478" x2="1077.48" y2="368" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="977.48" y1="478" x2="977.48" y2="490" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:マット たたみ-->
+<polygon points="660,328 828,328 728,438 560,438" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="560,438 728,438 728,478 560,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="728,438 828,328 828,368 728,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<!--el:マット 面1-->
+<polygon points="660,358 828,358 728,468 560,468" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="560,468 728,468 728,478 560,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="728,468 828,358 828,368 728,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<!--el:マット 面2-->
+<polygon points="828,358 996,358 896,468 728,468" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="728,468 896,468 896,478 728,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="896,468 996,358 996,368 896,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<!--el:マット 面3-->
+<polygon points="996,358 1164,358 1064,468 896,468" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="896,468 1064,468 1064,478 896,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="1064,468 1164,358 1164,368 1064,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<!--el:マット 面4-->
+<polygon points="1164,358 1332,358 1232,468 1064,468" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="1064,468 1232,468 1232,478 1064,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="1232,468 1332,358 1332,368 1232,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<!--el:マット 面5-->
+<polygon points="1332,358 1500,358 1400,468 1232,468" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="1232,468 1400,468 1400,478 1232,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="1400,468 1500,358 1500,368 1400,478" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<!--el:台の下-->
+<rect x="560" y="504" width="840" height="130" rx="0" fill="#{cargo}" opacity="0.45"/>
+<!--el:塗装なし-->
+<line x1="896" y1="498" x2="896" y2="680" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="908" y="708" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">塗装なし</text>
+<!--el:ペール缶-->
+<rect x="1080.8" y="534" width="76" height="100" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1080.8" y="528" width="76" height="14" rx="7" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text x="1061.4" y="678" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">荷物置き</text>'''
+
+[[part]]
+id = "m2-7-cut"
+title = "コンパネの切り方 (02 場面 7)"
+kind = "svg"
+svg = '''
+<!--el:斜めの 2 枚-->
+<polygon points="660,368 1077.5,368 977.5,478 560,478" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="560,478 977.5,478 977.5,490 560,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="977.5,478 1077.5,368 1077.5,380 977.5,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1077.5,368 1500,368 1400,478 977.5,478" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="977.5,478 1400,478 1400,490 977.5,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1400,478 1500,368 1500,380 1400,490" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="977.48" y1="478" x2="1077.48" y2="368" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="977.48" y1="478" x2="977.48" y2="490" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:前の板-->
+<rect x="500" y="240" width="409.5" height="409.5" rx="0" fill="#{cargo}"/>
+<polyline points="909.5,240 500,240 500,649.5 909.5,649.5" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="round"/>
+<!--el:後ろの板-->
+<rect x="909.5" y="240" width="409.5" height="409.5" rx="0" fill="#{cargo}"/>
+<polyline points="909.5,240 1319,240 1319,649.5 909.5,649.5" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="round"/>
+<!--el:切り落とし帯-->
+<rect x="500" y="600" width="819" height="49.5" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<!--el:元の幅-->
+<text y="649.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="1359">元</tspan><tspan x="1388.12">の</tspan><tspan x="1417.24">幅</tspan><tspan x="1446.36"> </tspan><tspan x="1456.82">約</tspan><tspan x="1485.94"> </tspan><tspan x="1496.4">9</tspan><tspan x="1518.8">0</tspan><tspan x="1541.2">c</tspan><tspan x="1560.24">m</tspan></text>
+<!--el:長さを切る線-->
+<line x1="909.5" y1="220" x2="909.5" y2="669.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt" stroke-dasharray="14 10"/>
+<!--el:字 前-->
+<text x="680.75" y="420" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">前</text>
+<!--el:字 後ろ-->
+<text x="1066" y="420" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">後ろ</text>
+<!--el:2 枚で 約 180cm-->
+<line x1="500" y1="196" x2="1319" y2="196" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="500" y1="186" x2="500" y2="206" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1319" y1="186" x2="1319" y2="206" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="182" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="578.19">2</tspan><tspan x="600.58"> </tspan><tspan x="611.04">枚</tspan><tspan x="640.16">で</tspan><tspan x="668.72"> </tspan><tspan x="679.18">約</tspan><tspan x="708.3"> </tspan><tspan x="720.58">1</tspan><tspan x="741.16">8</tspan><tspan x="763.56">0</tspan><tspan x="785.96">c</tspan><tspan x="805">m</tspan></text>
+<!--el:幅を切る線-->
+<line x1="480" y1="600" x2="1339" y2="600" stroke="#{text}" stroke-width="2" stroke-linecap="butt" stroke-dasharray="14 10"/>
+<!--el:約 80cm-->
+<line x1="1359" y1="240" x2="1359" y2="600" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1349" y1="240" x2="1369" y2="240" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1349" y1="600" x2="1369" y2="600" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="410" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1375">約</tspan><tspan x="1404.12"> </tspan><tspan x="1414.58">8</tspan><tspan x="1436.98">0</tspan><tspan x="1459.38">c</tspan><tspan x="1478.42">m</tspan></text>
+<text x="1375" y="446" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">目安</text>
+<!--el:ジグソー-->
+<rect x="891.5" y="156" width="36" height="20" rx="6" fill="none" stroke="#{text}" stroke-width="3"/>
+<rect x="869.5" y="176" width="80" height="34" rx="8" fill="#{text}"/>
+<line x1="909.5" y1="210" x2="909.5" y2="242" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<!--el:図面の枠-->
+<polyline points="480,150 440,150 440,190" fill="none" stroke="#{text}" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1500,150 1540,150 1540,190" fill="none" stroke="#{text}" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="480,700 440,700 440,660" fill="none" stroke="#{text}" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1500,700 1540,700 1540,660" fill="none" stroke="#{text}" stroke-width="2" stroke-linejoin="round"/>
+<!--el:切り落とし-->
+<text x="520" y="646" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">切り落とし</text>'''
+
+[[part]]
+id = "m2-11-joke"
+title = "写真の上の注釈「と、作り直す 1 回」(02 場面 11。2026-11-28)"
+kind = "svg"
+svg = '''
+<!--el:注釈-->
+<rect x="1444.142421875" y="621.6" width="379.857578125" height="78.4" rx="6" fill="#{darkScene}" opacity="0.55"/>
+<text x="1464.14" y="671.6" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{bg}" letter-spacing="1.44">※ と、作り直す 1 回</text>'''
+
+[[part]]
+id = "m2-8-load"
+title = "台を後ろのドアから入れる (上から。02 場面 8)"
+kind = "svg"
+svg = '''
+<rect x="760" y="260" width="946" height="359" rx="48.00000000000001" fill="none" stroke="#{text}" stroke-width="3"/>
+<line x1="1736" y1="439.5" x2="1806" y2="439.5" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1793.64,446.07 1806,439.5 1793.64,432.93" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1757" y="415.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>
+<rect x="1385" y="292" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1385" y="485" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1242.5" y="288" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1242.5" y="392" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="1242.5" y="496" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="1035" y="288" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="1035" y="392" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="1035" y="496" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<line x1="1213.5" y1="391" x2="1353.5" y2="391" stroke="#{text}" stroke-width="3" stroke-linecap="butt" stroke-dasharray="8 6"/>
+<rect x="886" y="556" width="140" height="43" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<circle cx="890.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="899.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="908.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="917.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="926.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="935.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="944.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="953.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="962.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="971.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="980.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="989.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="998.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="1007.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="1016.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="1025.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="890.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="899.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="908.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="917.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="926.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="935.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="944.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="953.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="962.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="971.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="980.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="989.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="998.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="1007.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="1016.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="1025.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="890.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="899.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="908.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="917.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="926.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="935.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="944.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="953.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="962.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="971.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="980.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="989.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="998.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="1007.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="1016.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="1025.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="890.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="899.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="908.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="917.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="926.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="935.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="944.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="953.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="962.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="971.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="980.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="989.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="998.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="1007.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="1016.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="1025.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="890.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="899.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="908.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="917.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="926.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="935.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="944.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="953.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="962.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="971.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="980.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="989.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="998.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="1007.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="1016.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="1025.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<rect x="640" y="290" width="120" height="299" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="632.24" y="659" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">後ろのドア</text>
+<!--el:台①-->
+<rect x="500" y="439" width="190" height="160" rx="0" fill="#{cargo}"/>
+<line x1="500" y1="446" x2="507" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="500" y1="460" x2="521" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="500" y1="474" x2="535" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="500" y1="488" x2="549" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="500" y1="502" x2="563" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="500" y1="516" x2="577" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="500" y1="530" x2="591" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="500" y1="544" x2="605" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="500" y1="558" x2="619" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="500" y1="572" x2="633" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="500" y1="586" x2="647" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="501" y1="599" x2="661" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="515" y1="599" x2="675" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="529" y1="599" x2="689" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="543" y1="599" x2="690" y2="452" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="557" y1="599" x2="690" y2="466" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="571" y1="599" x2="690" y2="480" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="585" y1="599" x2="690" y2="494" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="599" y1="599" x2="690" y2="508" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="613" y1="599" x2="690" y2="522" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="627" y1="599" x2="690" y2="536" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="641" y1="599" x2="690" y2="550" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="655" y1="599" x2="690" y2="564" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="669" y1="599" x2="690" y2="578" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="683" y1="599" x2="690" y2="592" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<rect x="500" y="439" width="190" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="3"/>
+<text x="571" y="531" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">①</text>
+<!--el:台②-->
+<rect x="280" y="439" width="190" height="160" rx="0" fill="#{cargo}"/>
+<line x1="280" y1="446" x2="287" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="280" y1="460" x2="301" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="280" y1="474" x2="315" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="280" y1="488" x2="329" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="280" y1="502" x2="343" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="280" y1="516" x2="357" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="280" y1="530" x2="371" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="280" y1="544" x2="385" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="280" y1="558" x2="399" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="280" y1="572" x2="413" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="280" y1="586" x2="427" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="281" y1="599" x2="441" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="295" y1="599" x2="455" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="309" y1="599" x2="469" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="323" y1="599" x2="470" y2="452" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="337" y1="599" x2="470" y2="466" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="351" y1="599" x2="470" y2="480" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="365" y1="599" x2="470" y2="494" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="379" y1="599" x2="470" y2="508" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="393" y1="599" x2="470" y2="522" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="407" y1="599" x2="470" y2="536" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="421" y1="599" x2="470" y2="550" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="435" y1="599" x2="470" y2="564" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="449" y1="599" x2="470" y2="578" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="463" y1="599" x2="470" y2="592" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<rect x="280" y="439" width="190" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="3"/>
+<text x="351" y="531" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">②</text>
+<!--el:囲み 台①-->
+<rect x="490" y="429" width="210" height="180" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<!--el:囲み 継ぎ目-->
+<rect x="1134" y="429" width="20" height="180" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>'''
+
+[[part]]
+id = "m2-8-dates"
+title = "検査の前とあと (上から。02 場面 8)"
+kind = "svg"
+svg = '''
+<rect x="760" y="260" width="946" height="359" rx="48.00000000000001" fill="none" stroke="#{text}" stroke-width="3"/>
+<line x1="1736" y1="439.5" x2="1806" y2="439.5" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1793.64,446.07 1806,439.5 1793.64,432.93" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1757" y="415.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>
+<rect x="1385" y="292" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1385" y="485" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1242.5" y="288" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1242.5" y="392" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="1242.5" y="496" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="1035" y="288" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="1035" y="392" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="1035" y="496" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<line x1="1213.5" y1="391" x2="1353.5" y2="391" stroke="#{text}" stroke-width="3" stroke-linecap="butt" stroke-dasharray="8 6"/>
+<rect x="886" y="556" width="140" height="43" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<circle cx="890.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="899.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="908.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="917.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="926.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="935.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="944.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="953.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="962.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="971.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="980.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="989.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="998.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="1007.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="1016.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="1025.5" cy="560.5" r="2" fill="#{textMuted}"/>
+<circle cx="890.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="899.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="908.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="917.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="926.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="935.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="944.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="953.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="962.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="971.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="980.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="989.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="998.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="1007.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="1016.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="1025.5" cy="569.5" r="2" fill="#{textMuted}"/>
+<circle cx="890.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="899.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="908.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="917.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="926.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="935.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="944.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="953.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="962.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="971.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="980.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="989.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="998.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="1007.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="1016.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="1025.5" cy="578.5" r="2" fill="#{textMuted}"/>
+<circle cx="890.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="899.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="908.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="917.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="926.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="935.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="944.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="953.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="962.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="971.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="980.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="989.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="998.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="1007.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="1016.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="1025.5" cy="587.5" r="2" fill="#{textMuted}"/>
+<circle cx="890.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="899.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="908.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="917.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="926.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="935.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="944.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="953.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="962.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="971.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="980.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="989.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="998.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="1007.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="1016.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<circle cx="1025.5" cy="596.5" r="2" fill="#{textMuted}"/>
+<rect x="640" y="290" width="120" height="299" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="632.24" y="659" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">後ろのドア</text>
+<rect x="1144" y="439" width="190" height="160" rx="0" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="954" y="439" width="190" height="160" rx="0" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<!--el:台① 塗り-->
+<rect x="1144" y="439" width="190" height="160" rx="0" fill="#{cargo}"/>
+<line x1="1144" y1="446" x2="1151" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1144" y1="460" x2="1165" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1144" y1="474" x2="1179" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1144" y1="488" x2="1193" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1144" y1="502" x2="1207" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1144" y1="516" x2="1221" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1144" y1="530" x2="1235" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1144" y1="544" x2="1249" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1144" y1="558" x2="1263" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1144" y1="572" x2="1277" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1144" y1="586" x2="1291" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1145" y1="599" x2="1305" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1159" y1="599" x2="1319" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1173" y1="599" x2="1333" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1187" y1="599" x2="1334" y2="452" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1201" y1="599" x2="1334" y2="466" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1215" y1="599" x2="1334" y2="480" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1229" y1="599" x2="1334" y2="494" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1243" y1="599" x2="1334" y2="508" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1257" y1="599" x2="1334" y2="522" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1271" y1="599" x2="1334" y2="536" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1285" y1="599" x2="1334" y2="550" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1299" y1="599" x2="1334" y2="564" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1313" y1="599" x2="1334" y2="578" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1327" y1="599" x2="1334" y2="592" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<rect x="1144" y="439" width="190" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="3"/>
+<text x="1215" y="531" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">①</text>
+<!--el:台② 塗り-->
+<rect x="954" y="439" width="190" height="160" rx="0" fill="#{cargo}"/>
+<line x1="954" y1="446" x2="961" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="954" y1="460" x2="975" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="954" y1="474" x2="989" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="954" y1="488" x2="1003" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="954" y1="502" x2="1017" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="954" y1="516" x2="1031" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="954" y1="530" x2="1045" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="954" y1="544" x2="1059" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="954" y1="558" x2="1073" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="954" y1="572" x2="1087" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="954" y1="586" x2="1101" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="955" y1="599" x2="1115" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="969" y1="599" x2="1129" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="983" y1="599" x2="1143" y2="439" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="997" y1="599" x2="1144" y2="452" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1011" y1="599" x2="1144" y2="466" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1025" y1="599" x2="1144" y2="480" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1039" y1="599" x2="1144" y2="494" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1053" y1="599" x2="1144" y2="508" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1067" y1="599" x2="1144" y2="522" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1081" y1="599" x2="1144" y2="536" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1095" y1="599" x2="1144" y2="550" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1109" y1="599" x2="1144" y2="564" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1123" y1="599" x2="1144" y2="578" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<line x1="1137" y1="599" x2="1144" y2="592" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.5"/>
+<rect x="954" y="439" width="190" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="3"/>
+<text x="1025" y="531" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">②</text>
+<!--el:3/8 検査の前-->
+<text y="220" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="760">3</tspan><tspan x="788.8">/</tspan><tspan x="808.24">8</tspan><tspan x="837.04"> </tspan><tspan x="850.49">検</tspan><tspan x="887.93">査</tspan><tspan x="925.37">の</tspan><tspan x="962.81">前</tspan></text>
+<!--el:3/16 検査のあと-->
+<text y="220" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}"><tspan x="1180">3</tspan><tspan x="1208.8">/</tspan><tspan x="1230.58">1</tspan><tspan x="1257.04">6</tspan><tspan x="1285.84"> </tspan><tspan x="1299.29">検</tspan><tspan x="1336.73">査</tspan><tspan x="1374.17">の</tspan><tspan x="1411.61">あ</tspan><tspan x="1449.05">と</tspan></text>'''
+
+[[part]]
+id = "m2-9-section"
+title = "寝たときの断面 (02 場面 9)"
+kind = "svg"
+svg = '''
+<!--el:断面-->
+<line x1="580" y1="690" x2="1460" y2="690" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="580" y1="144" x2="1460" y2="144" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<path d="M1292,690 A147 147 0 0 1 1586,690" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="620" y="504" width="756" height="18" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="1.5"/>
+<rect x="636.8" y="522" width="10" height="168" rx="0" fill="#{text}"/>
+<rect x="998" y="522" width="10" height="168" rx="0" fill="#{text}"/>
+<rect x="1334" y="522" width="10" height="168" rx="0" fill="#{text}"/>
+<rect x="628" y="484" width="777" height="20" rx="2" fill="#{textMuted}" opacity="0.5"/>
+<rect x="628" y="484" width="777" height="20" rx="2" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<!--el:人-->
+<circle cx="670" cy="452" r="30" fill="#{textMuted}"/>
+<rect x="710" y="438" width="624" height="30" rx="15" fill="#{textMuted}"/>
+<!--el:長さの寸法線-->
+<line x1="628" y1="254" x2="1405" y2="254" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="628" y1="244" x2="628" y2="264" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1405" y1="244" x2="1405" y2="264" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<!--el:約 185cm-->
+<text y="240" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="940.43">約</tspan><tspan x="969.55"> </tspan><tspan x="981.83">1</tspan><tspan x="1002.41">8</tspan><tspan x="1024.81">5</tspan><tspan x="1047.21">c</tspan><tspan x="1066.25">m</tspan></text>
+<!--el:小さな図-->
+<rect x="120" y="610" width="354.75" height="134.63" rx="17.999999999999996" fill="none" stroke="#{text}" stroke-width="3"/>
+<line x1="192.75" y1="679.75" x2="195.38" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="192.75" y1="685" x2="200.63" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="192.75" y1="690.25" x2="205.88" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="192.75" y1="695.5" x2="211.13" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="192.75" y1="700.75" x2="216.38" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="192.75" y1="706" x2="221.63" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="192.75" y1="711.25" x2="226.88" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="192.75" y1="716.5" x2="232.13" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="192.75" y1="721.75" x2="237.38" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="192.75" y1="727" x2="242.63" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="192.75" y1="732.25" x2="247.88" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="193.13" y1="737.13" x2="253.13" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="198.38" y1="737.13" x2="258.38" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="203.63" y1="737.13" x2="263.63" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="208.88" y1="737.13" x2="268.88" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="214.13" y1="737.13" x2="274.13" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="219.38" y1="737.13" x2="279.38" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="224.63" y1="737.13" x2="284.63" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="229.88" y1="737.13" x2="289.88" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="235.13" y1="737.13" x2="295.13" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="240.38" y1="737.13" x2="300.38" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="245.63" y1="737.13" x2="305.63" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="250.88" y1="737.13" x2="310.88" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="256.13" y1="737.13" x2="316.13" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="261.38" y1="737.13" x2="321.38" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="266.63" y1="737.13" x2="326.63" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="271.88" y1="737.13" x2="331.88" y2="677.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="277.13" y1="737.13" x2="335.25" y2="679" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="282.38" y1="737.13" x2="335.25" y2="684.25" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="287.63" y1="737.13" x2="335.25" y2="689.5" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="292.88" y1="737.13" x2="335.25" y2="694.75" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="298.13" y1="737.13" x2="335.25" y2="700" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="303.38" y1="737.13" x2="335.25" y2="705.25" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="308.63" y1="737.13" x2="335.25" y2="710.5" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="313.88" y1="737.13" x2="335.25" y2="715.75" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="319.13" y1="737.13" x2="335.25" y2="721" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="324.38" y1="737.13" x2="335.25" y2="726.25" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="329.63" y1="737.13" x2="335.25" y2="731.5" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="334.88" y1="737.13" x2="335.25" y2="736.75" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<rect x="192.75" y="677.13" width="142.5" height="60" rx="4" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<line x1="264" y1="677.13" x2="264" y2="737.13" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<!--el:1 人用-->
+<circle cx="321.3" cy="707.1" r="8" fill="#{textMuted}"/>
+<rect x="206.75" y="702.13" width="108.5" height="10" rx="5" fill="#{textMuted}"/>
+<text x="120" y="594" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}" letter-spacing="1.44">1 人用</text>
+<!--el:空きの寸法線-->
+<line x1="590" y1="144" x2="590" y2="484" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="580" y1="144" x2="600" y2="144" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="580" y1="484" x2="600" y2="484" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<!--el:座れるくらいの空き-->
+<text x="249.64" y="314" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">座れるくらいの空き</text>
+<!--el:マットの厚み-->
+<line x1="1431" y1="484" x2="1431" y2="504" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1421" y1="484" x2="1441" y2="484" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1421" y1="504" x2="1441" y2="504" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="502" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="1449">厚</tspan><tspan x="1486.44">さ</tspan><tspan x="1523.16"> </tspan><tspan x="1536.61">約</tspan><tspan x="1574.05"> </tspan><tspan x="1587.5">3</tspan><tspan x="1616.29">c</tspan><tspan x="1640.78">m</tspan></text>'''
+
+[[part]]
+id = "m2-10-cost"
+title = "材料費の表と費用の柱 (02 場面 10)"
+kind = "svg"
+svg = '''
+<!--el:見出し-->
+<text x="560" y="240" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">材料</text>
+<text x="1100" y="240" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">数</text>
+<text x="1664" y="240" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">円</text>
+<line x1="560" y1="262" x2="1700" y2="262" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<rect x="220" y="160" width="120" height="480" rx="0" fill="none" stroke="#{textMuted}" stroke-width="1.5"/>
+<!--el:胴縁 名前-->
+<text y="320" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="560">胴</tspan><tspan x="609.92">縁</tspan><tspan x="659.84"> </tspan><tspan x="677.77">3</tspan><tspan x="716.17">0</tspan><tspan x="754.57">×</tspan><tspan x="796.81">4</tspan><tspan x="835.21">0</tspan></text>
+<text y="320" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1100.01">8</tspan><tspan x="1138.4"> </tspan><tspan x="1156.33">本</tspan><tspan x="1206.25">ほ</tspan><tspan x="1255.7">ど</tspan></text>
+<!--el:胴縁 値-->
+<text y="320" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1463.67">約</tspan><tspan x="1513.59"> </tspan><tspan x="1531.52">2</tspan><tspan x="1569.92">,</tspan><tspan x="1586.73">6</tspan><tspan x="1625.13">0</tspan><tspan x="1663.53">0</tspan></text>
+<!--el:柱 胴縁-->
+<rect x="220" y="491.43" width="120" height="148.57" rx="0" fill="#{cargo}" opacity="1"/>
+<line x1="220" y1="491.43" x2="340" y2="491.43" stroke="#{bg}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:コンパネ 名前-->
+<text y="390" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="560">コ</tspan><tspan x="604.65">ン</tspan><tspan x="650.25">パ</tspan><tspan x="699.71">ネ</tspan><tspan x="745.78"> </tspan><tspan x="763.71">3</tspan><tspan x="802.11">×</tspan><tspan x="844.35">6</tspan></text>
+<text y="390" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1103.12">1</tspan><tspan x="1138.4"> </tspan><tspan x="1156.33">枚</tspan></text>
+<!--el:コンパネ 値-->
+<text y="390" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1534.64">1</tspan><tspan x="1569.92">,</tspan><tspan x="1586.73">9</tspan><tspan x="1625.13">8</tspan><tspan x="1663.53">0</tspan></text>
+<!--el:柱 コンパネ-->
+<rect x="220" y="378.29" width="120" height="113.14" rx="0" fill="#{cargo}" opacity="1"/>
+<line x1="220" y1="378.29" x2="340" y2="378.29" stroke="#{bg}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:ビス 名前-->
+<text y="460" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="560">ビ</tspan><tspan x="608.49">ス</tspan></text>
+<text y="460" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1103.12">1</tspan><tspan x="1138.4"> </tspan><tspan x="1156.33">箱</tspan></text>
+<!--el:ビス 値-->
+<text y="460" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1518.87">約</tspan><tspan x="1568.79"> </tspan><tspan x="1586.73">2</tspan><tspan x="1625.13">6</tspan><tspan x="1663.53">0</tspan></text>
+<!--el:柱 ビス-->
+<rect x="220" y="363.43" width="120" height="14.86" rx="0" fill="#{text}" opacity="1"/>
+<line x1="220" y1="363.43" x2="340" y2="363.43" stroke="#{bg}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:マット 名前-->
+<text y="530" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="560.01">5</tspan><tspan x="598.4"> </tspan><tspan x="616.33">つ</tspan><tspan x="665.29">折</tspan><tspan x="715.21">り</tspan><tspan x="759.36">の</tspan><tspan x="809.28">マ</tspan><tspan x="855.36">ッ</tspan><tspan x="898.08">ト</tspan></text>
+<text y="530" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1103.12">1</tspan><tspan x="1138.4"> </tspan><tspan x="1156.33">枚</tspan></text>
+<!--el:マット 値-->
+<text y="530" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1531.52">3</tspan><tspan x="1569.92">,</tspan><tspan x="1586.73">4</tspan><tspan x="1625.13">9</tspan><tspan x="1663.53">9</tspan></text>
+<!--el:柱 マット-->
+<rect x="220" y="163.49" width="120" height="199.94" rx="0" fill="#{textMuted}" opacity="0.5"/>
+<line x1="220" y1="163.49" x2="340" y2="163.49" stroke="#{bg}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:合計の線-->
+<line x1="560" y1="566" x2="1700" y2="566" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:柱の括弧-->
+<line x1="370" y1="163.49" x2="370" y2="640" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="360" y1="163.49" x2="380" y2="163.49" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="360" y1="640" x2="380" y2="640" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<!--el:合計-->
+<text x="560" y="630" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">合計</text>
+<text y="630" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{emphasis}"><tspan x="1462.71">約</tspan><tspan x="1512.63"> </tspan><tspan x="1530.56">8</tspan><tspan x="1568.96">,</tspan><tspan x="1586.73">4</tspan><tspan x="1625.13">0</tspan><tspan x="1663.53">0</tspan></text>
+<!--el:注 目安-->
+<text y="700" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="560">2</tspan><tspan x="582.4">0</tspan><tspan x="604.8">2</tspan><tspan x="627.2">6</tspan><tspan x="649.6"> </tspan><tspan x="660.06">年</tspan><tspan x="689.18"> </tspan><tspan x="701.46">1</tspan><tspan x="723.86">1</tspan><tspan x="744.44"> </tspan><tspan x="754.89">月</tspan><tspan x="784.01">の</tspan><tspan x="813.13">値</tspan><tspan x="842.25">段</tspan><tspan x="871.37">の</tspan><tspan x="900.49">目</tspan><tspan x="929.61">安</tspan></text>
+<!--el:注 払った額ではない-->
+<text x="968.07" y="700" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">(実際に払った額ではない)</text>'''
+
+[[part]]
+id = "m2-8-photo1"
+title = "完成の写真に台の縁の囲み (重ねる層。02 場面 8 の 08-01)"
+kind = "svg"
+svg = '''
+<!--el:囲み 前の台-->
+<rect x="912" y="452" width="330" height="84" rx="4" fill="none" stroke="#{bg}" stroke-width="3"/>
+<!--el:囲み 後ろの台-->
+<rect x="912" y="542" width="446" height="120" rx="4" fill="none" stroke="#{bg}" stroke-width="3"/>'''
+
+[[part]]
+id = "m2-8-photo2"
+title = "段違いの写真に縁の線 (重ねる層。02 場面 8 の 08-04)"
+kind = "svg"
+svg = '''
+<!--el:上の板の縁-->
+<line x1="345" y1="252" x2="1365" y2="322" stroke="#{bg}" stroke-width="3" stroke-linecap="round"/>
+<!--el:下の板の縁-->
+<line x1="470" y1="490" x2="1675" y2="372" stroke="#{bg}" stroke-width="3" stroke-linecap="round"/>
+<!--el:突き合わせ-->
+<line x1="1250" y1="318" x2="1250" y2="410" stroke="#{bg}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1240" y1="318" x2="1260" y2="318" stroke="#{bg}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1240" y1="410" x2="1260" y2="410" stroke="#{bg}" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="1044.59" y="376" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{bg}" letter-spacing="1.44">突き合わせ</text>
+<!--el:消し線-->
+<path d="M1034.5915625 368 C1106.484515625 360 1178.37746875 365 1240 356" fill="none" stroke="#E04A55" stroke-width="7" stroke-linecap="round"/>
+<!--el:段違い-->
+<text x="1230" y="440" font-family="Klee One" font-weight="600" font-size="56" fill="#E04A55" text-anchor="end">段違い</text>'''
+
+[[part]]
+id = "m2-8-photo3"
+title = "1 月 17 日の写真に日付と継ぎ目 (重ねる層。02 場面 8 の 08-05)"
+kind = "svg"
+svg = '''
+<!--el:1月17日-->
+<text y="200" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{bg}"><tspan x="1423.12">1</tspan><tspan x="1458.4">月</tspan><tspan x="1511.44">1</tspan><tspan x="1546.73">7</tspan><tspan x="1585.12">日</tspan></text>
+<!--el:天板の継ぎ目-->
+<polyline points="560,372 735,432 1365,612" fill="none" stroke="#{bg}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'''
+
+[[part]]
+id = "m2-8-photo4"
+title = "3 月 8 日の写真に日付と札 (重ねる層。02 場面 8 の 08-05。2026-11-29)"
+kind = "svg"
+svg = '''
+<!--el:3月8日-->
+<rect x="1380" y="150" width="420" height="150" rx="4" fill="#{darkScene}" opacity="0.75"/>
+<text y="210" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{bg}"><tspan x="1410.01">3</tspan><tspan x="1448.4">月</tspan><tspan x="1498.33">8</tspan><tspan x="1536.72">日</tspan></text>
+<text x="1410" y="270" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{bg}" letter-spacing="1.44">検査の前・台なし</text>'''
+
+[[part]]
+id = "m2-8-photo5"
+title = "完成の写真に 3 月 16 日と札 (重ねる層。02 場面 8 の 08-07。2026-11-29)"
+kind = "svg"
+svg = '''
+<!--el:3月16日-->
+<rect x="1380" y="150" width="420" height="150" rx="4" fill="#{darkScene}" opacity="0.75"/>
+<text y="210" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{bg}"><tspan x="1410.01">3</tspan><tspan x="1448.4">月</tspan><tspan x="1501.44">1</tspan><tspan x="1536.73">6</tspan><tspan x="1575.12">日</tspan></text>
+<text x="1410" y="270" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{bg}" letter-spacing="1.44">検査のあと・荷物</text>'''
+
+[[part]]
+id = "m2-11-notes"
+title = "まとめの字・囲み・札 (完成の写真に重ねる層。02 場面 11)"
+kind = "svg"
+svg = '''
+<rect x="0" y="0" width="1920" height="168" rx="4" fill="#{bg}" opacity="0.85"/>
+<!--el:約 8,400 円-->
+<rect x="96" y="690" width="605.32" height="70" rx="4" fill="#{darkScene}" opacity="0.7"/>
+<text y="740" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{bg}"><tspan x="120">約</tspan><tspan x="169.92"> </tspan><tspan x="187.85">8</tspan><tspan x="226.25">,</tspan><tspan x="244.02">4</tspan><tspan x="282.42">0</tspan><tspan x="320.82">0</tspan><tspan x="359.21"> </tspan><tspan x="377.14">円</tspan></text>
+<!--el:+ 丸 1 日-->
+<text y="740" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{bg}"><tspan x="443.07">+</tspan><tspan x="485.3"> </tspan><tspan x="503.23">丸</tspan><tspan x="553.15"> </tspan><tspan x="574.2">1</tspan><tspan x="609.48"> </tspan><tspan x="627.4">日</tspan></text>
+<!--el:ネタ 作り直し-->
+<rect x="632.14" y="325.2" width="655.72" height="209.6" rx="6" fill="#{darkScene}" opacity="0.85"/>
+<rect x="632.14" y="325.2" width="655.72" height="209.6" rx="6" fill="none" stroke="#{bg}" stroke-width="3"/>
+<text x="692.14" y="466.29" font-family="BIZ UDPGothic" font-weight="700" font-size="96" fill="#{bg}" letter-spacing="1.92">+ 直す 1 回</text>
+<!--el:囲み 台の縁-->
+<rect x="415" y="676" width="962" height="56" rx="4" fill="none" stroke="#{bg}" stroke-width="3"/>
+<!--el:胴縁 + コンパネ-->
+<text x="1400" y="716" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{bg}" letter-spacing="1.44">胴縁 + コンパネ</text>
+<!--el:1ナンバーのまま-->
+<text x="927.58" y="200" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{bg}" letter-spacing="1.28">1ナンバーのまま</text>
+<!--el:固定しない =-->
+<text x="510.49" y="200" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{bg}" letter-spacing="1.28">固定しない = </text>
+<!--el:載せる矢印-->
+<line x1="1170" y1="250" x2="1170" y2="372" stroke="#{bg}" stroke-width="3" stroke-linecap="butt"/><polyline points="1163.43,359.64 1170,372 1176.57,359.64" fill="none" stroke="#{bg}" stroke-width="3" stroke-linejoin="miter"/>
+<!--el:札 前の動画 (01)-->
+<rect x="1420" y="360" width="360" height="84" rx="4" fill="#{darkScene}" opacity="0.8"/>
+<rect x="1420" y="360" width="360" height="84" rx="4" fill="none" stroke="#{bg}" stroke-width="2"/>
+<text x="1450" y="414" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{bg}" letter-spacing="1.44">前の動画 (01)</text>
+<!--el:札 ブログ-->
+<rect x="1420" y="470" width="360" height="84" rx="4" fill="#{darkScene}" opacity="0.8"/>
+<rect x="1420" y="470" width="360" height="84" rx="4" fill="none" stroke="#{bg}" stroke-width="2"/>
+<text x="1450" y="524" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{bg}" letter-spacing="1.44">ブログ</text>
+<!--el:概要欄から-->
+<text x="1420" y="334" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{bg}" letter-spacing="1.12">概要欄から</text>'''
+

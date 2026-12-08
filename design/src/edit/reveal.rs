@@ -2,9 +2,9 @@
 //! - 図 (out/svg/<部品>.svg) を、土台 (枠・軸・線画など) と要素に分ける。要素は `<!--el:名前-->` の印から次の印まで
 //!   (印が無い部品は、字 (<text>) の 1 行ずつを要素にし、ほかの行は土台にする)
 //! - 要素を出す時刻は、要素の字 (ラベル・数値) が読み上げの文に出てくる所を探して決める (2 字ずつの重なり)。見つからない要素は図が出た時に出す
-//! - 対応は `design/reveal/NN.toml` に持つ (台本は書き換えない)。無ければ下書きを書き、あれば読む (手で直せる)
+//! - 対応は `<作品>/NN/reveal.toml` に持つ (台本は書き換えない)。無ければ下書きを書き、あれば読む (手で直せる)
 //! - 出入りの形 (Enter): フェード (+ 下から 8px)・線を引く (左から見せる)・数え上げ・伸びる・めくれる・移動 (A → B)・消える。
-//!   動いている間だけコマごとに描き、動き終わったら止まった絵にする (hook::push_anim)
+//!   動いている間だけコマごとに描き、動き終わったら止まった絵にする (anim::push_anim)
 use std::path::Path;
 use std::sync::LazyLock;
 
@@ -22,7 +22,7 @@ static POINTS: LazyLock<Regex> = LazyLock::new(|| re(r#"points="([^"]+)""#));
 static OPEN_TAG: LazyLock<Regex> = LazyLock::new(|| re(r"<[a-zA-Z][^>]*>"));
 static TEXT_RUN: LazyLock<Regex> = LazyLock::new(|| re(r">([^<]*)<"));
 
-/// 要素の出入りの形 (design/motion/01.md §1.1 の名前に合わせる)
+/// 要素の出入りの形 (<作品>/01/motion.md §1.1 の名前に合わせる)
 #[derive(Clone, Debug, PartialEq)]
 pub enum Enter {
     /// フェード + 下から rise px
@@ -167,7 +167,7 @@ pub fn split(svg: &str) -> (String, Vec<Element>) {
             }
         }
     }
-    // 同じ名前が 2 つ以上あれば、2 つ目から「#2」などを付ける (reveal/NN.toml で見分ける)
+    // 同じ名前が 2 つ以上あれば、2 つ目から「#2」などを付ける (NN/reveal.toml で見分ける)
     let mut seen: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
     for e in els.iter_mut() {
         let n = seen.entry(e.name.clone()).or_insert(0);
@@ -397,7 +397,7 @@ pub fn compose(e: &Element, acts: &[(Enter, f64)], rise: f64) -> String {
     svg
 }
 
-/// reveal/NN.toml の 1 行 (場面・部品・要素 → 文の番号・語・出入りの形)
+/// NN/reveal.toml の 1 行 (場面・部品・要素 → 文の番号・語・出入りの形)
 #[derive(Clone, Debug, Default)]
 pub struct Rule {
     pub scene: String,
@@ -411,7 +411,7 @@ pub struct Rule {
     pub sound: Option<String>,
 }
 
-/// reveal/NN.toml を読む (この道具が書く形だけを読む小さな読み手: [[reveal]] と「名前 = "字" / 数」)
+/// NN/reveal.toml を読む (この道具が書く形だけを読む小さな読み手: [[reveal]] と「名前 = "字" / 数」)
 pub fn load(path: &Path) -> Vec<Rule> {
     parse_rules(&read_all(path))
 }
@@ -473,7 +473,7 @@ pub fn parse_trans_kind(s: &str) -> super::timeline::TransKind {
     }
 }
 
-/// reveal/NN.toml の [[trans]] を読む
+/// NN/reveal.toml の [[trans]] を読む
 pub fn load_trans(path: &Path) -> Vec<TransRule> {
     let text = read_all(path);
     let mut out: Vec<TransRule> = Vec::new();
@@ -500,7 +500,7 @@ pub fn load_trans(path: &Path) -> Vec<TransRule> {
     out
 }
 
-/// reveal/NN.toml の形で書く
+/// NN/reveal.toml の形で書く
 pub fn write_rules(rules: &[Rule], video: &str) -> String {
     let q = |s: &str| format!("\"{}\"", s.replace('"', "\\\""));
     let mut out = format!(
@@ -508,7 +508,7 @@ pub fn write_rules(rules: &[Rule], video: &str) -> String {
          # scene = 場面・part = 部品 (out/svg の名前)・element = 要素 (部品の字か <!--el:名前--> の名前)・\n\
          # sentence = 場面の中の文の番号 (1 から。0 なら図が出た時)・word = 文の中の語 (その語の所から。無くてよい)・\n\
          # enter = 出入りの形 (fade・draw・draw-down・count・grow・flip・move(dx, dy)・vanish・dim・shift(dx, dy)・out(dx, dy)・to(dx, dy, s)・sy(s))・sound = 効果音 (flip・thud・click。台本の音の列のものだけ)\n\
-         # 場面の中のカットは [[cut]] (scene・sentence・word・pic・in・out)。手で書く場面は reveal/NN/*.toml に分ける (そこに出る場面は、このファイルの行を使わない)\n\
+         # 場面の中のカットは [[cut]] (scene・sentence・word・pic・in・out)。手で書く場面は NN/reveal/*.toml に分ける (そこに出る場面は、このファイルの行を使わない)\n\
          # このファイルがあれば edit はこれを読む (無い要素は自動で探す)。消せば、次の edit が下書きを書き直す\n\n"
     );
     for r in rules {
@@ -553,7 +553,7 @@ mod tests {
     }
 }
 
-/// reveal/NN.toml と、reveal/NN/ の中の *.toml (名前の順) をつないで読む (場面ごとにファイルを分けてよい)
+/// NN/reveal.toml と、NN/reveal/ の中の *.toml (名前の順) をつないで読む (場面ごとにファイルを分けてよい)
 pub fn read_all(path: &Path) -> String {
     let mut text = std::fs::read_to_string(path).unwrap_or_default();
     let dir = path.with_extension("");

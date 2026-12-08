@@ -2,7 +2,7 @@
 //! 秘密 (クライアントの JSON・トークン・上げかけの URL) は YOUTUBE_SECRETS (既定 /secrets。run.sh が
 //! ~/.secrets/youtube を置く) にだけ置く。中身は画面に出さない。
 //!   upload auth        許可の URL を出し、ループバック (0.0.0.0:YOUTUBE_OAUTH_PORT、既定 8765) で code を受けて token.json に
-//!   upload 01          台本の「タイトル・概要欄」の今の文で、非公開で上げる (resumable)。結果は ../delica/build/01/youtube.json
+//!   upload 01          台本の「タイトル・概要欄」の今の文で、非公開で上げる (resumable)。結果は <作品>/build/01/youtube.json
 //!   upload check 01    公開の設定と処理の状態を見る
 //!   upload update 01   タイトル・説明・タグを台本の今の文で書き直す (公開の設定は変えない)
 //!   upload meta 01     上げる文を見る (上げない)

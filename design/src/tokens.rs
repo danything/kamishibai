@@ -126,7 +126,6 @@ pub struct Font {
     pub digit_cell_em: f64,
     pub scale: Scale,
     pub unit_ratio: f64,
-    pub thumbnail: Thumbnail,
 }
 
 #[derive(Deserialize, Clone)]
@@ -143,14 +142,6 @@ pub struct Scale {
     pub lg: TypeStyle,
     pub xl: TypeStyle,
     pub xxl: TypeStyle,
-}
-
-#[derive(Deserialize, Clone)]
-#[serde(rename_all = "camelCase")]
-pub struct Thumbnail {
-    pub canvas: [f64; 2],
-    pub size: f64,
-    pub line_height: f64,
 }
 
 #[derive(Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
@@ -180,10 +171,6 @@ impl TypeStyle {
     }
     pub fn tracking(mut self, v: f64) -> Self {
         self.tracking = v;
-        self
-    }
-    pub fn line_height(mut self, v: f64) -> Self {
-        self.line_height = v;
         self
     }
 }
@@ -529,12 +516,38 @@ static TOKENS: OnceLock<Tokens> = OnceLock::new();
 /// 読み込んで、fps を差し替える (build・edit の --fps)
 pub fn init(fps: Option<f64>) -> Result<()> {
     let text = std::fs::read_to_string(TOKENS_PATH).ctx(|| format!("{TOKENS_PATH} を読めない"))?;
-    let mut t: Tokens = serde_json::from_str(&text).ctx(|| format!("{TOKENS_PATH} の形が違う"))?;
+    let mut v: serde_json::Value = serde_json::from_str(&text).ctx(|| format!("{TOKENS_PATH} の形が違う"))?;
+    // 作品の tokens.json (あれば) を重ねる: 回ごとの BGM・話速の決まり・ルビの言葉など、作品の値
+    if let Some(w) = std::env::var_os("KAMISHIBAI_WORK").filter(|w| !w.is_empty()) {
+        let p = std::path::Path::new(&w).join("tokens.json");
+        if p.exists() {
+            let over: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&p).ctx(|| format!("{} を読めない", p.display()))?).ctx(|| format!("{} の形が違う", p.display()))?;
+            overlay(&mut v, over);
+        }
+    }
+    let mut t: Tokens = serde_json::from_value(v).ctx(|| format!("{TOKENS_PATH} と作品の tokens.json を重ねた形が違う"))?;
     if let Some(f) = fps {
         t.video.fps = f;
     }
     let _ = TOKENS.set(t);
     Ok(())
+}
+
+/// 表 (object) は項目ごとに重ね、ほか (数・字・並び) は over で替える
+fn overlay(base: &mut serde_json::Value, over: serde_json::Value) {
+    match (base, over) {
+        (serde_json::Value::Object(b), serde_json::Value::Object(o)) => {
+            for (k, v) in o {
+                match b.get_mut(&k) {
+                    Some(x) => overlay(x, v),
+                    None => {
+                        b.insert(k, v);
+                    }
+                }
+            }
+        }
+        (b, o) => *b = o,
+    }
 }
 
 pub fn tokens() -> &'static Tokens {

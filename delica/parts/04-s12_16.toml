@@ -1,0 +1,606 @@
+[[part]]
+id = "m-12-ruler"
+title = "なぜ 3 人 (問い・乗車定員のものさし・税の帯・税額。動き。01 場面 12)"
+kind = "svg"
+svg = '''
+<!--el:問い-->
+<rect x="660" y="520" width="600" height="180" rx="4" fill="none"/>
+<text x="831.8" y="580" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">なぜ</text>
+<text x="946.69" y="580" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">3</text>
+<text x="1001.08" y="580" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">人?</text>
+<!--el:問い 紺-->
+<rect x="660" y="520" width="600" height="180" rx="4" fill="none"/>
+<text x="831.8" y="580" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">なぜ</text>
+<text x="946.69" y="580" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{emphasis}" letter-spacing="1.92">3</text>
+<text x="1001.08" y="580" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">人?</text>
+<!--el:マス 1-->
+<rect x="324" y="360" width="152" height="110" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="350.96">1</tspan><tspan x="386.24"> </tspan><tspan x="404.16">人</tspan></text>
+<!--el:マス 2-->
+<rect x="484" y="360" width="152" height="110" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="507.84">2</tspan><tspan x="546.24"> </tspan><tspan x="564.16">人</tspan></text>
+<!--el:マス 3-->
+<rect x="644" y="360" width="152" height="110" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="667.84">3</tspan><tspan x="706.24"> </tspan><tspan x="724.16">人</tspan></text>
+<!--el:マス 4-->
+<rect x="804" y="360" width="152" height="110" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="827.84">4</tspan><tspan x="866.24"> </tspan><tspan x="884.16">人</tspan></text>
+<!--el:マス 5-->
+<rect x="964" y="360" width="152" height="110" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="987.84">5</tspan><tspan x="1026.24"> </tspan><tspan x="1044.16">人</tspan></text>
+<!--el:マス 6-->
+<rect x="1124" y="360" width="152" height="110" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1147.84">6</tspan><tspan x="1186.24"> </tspan><tspan x="1204.16">人</tspan></text>
+<!--el:マス 7-->
+<rect x="1284" y="360" width="152" height="110" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1307.84">7</tspan><tspan x="1346.24"> </tspan><tspan x="1364.16">人</tspan></text>
+<!--el:マス 8-->
+<rect x="1444" y="360" width="152" height="110" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1467.84">8</tspan><tspan x="1506.24"> </tspan><tspan x="1524.16">人</tspan></text>
+<!--el:青 4-->
+<rect x="804" y="360" width="152" height="110" rx="4" fill="#{people}"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="827.84">4</tspan><tspan x="866.24"> </tspan><tspan x="884.16">人</tspan></text>
+<!--el:青 5-->
+<rect x="964" y="360" width="152" height="110" rx="4" fill="#{people}"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="987.84">5</tspan><tspan x="1026.24"> </tspan><tspan x="1044.16">人</tspan></text>
+<!--el:青 6-->
+<rect x="1124" y="360" width="152" height="110" rx="4" fill="#{people}"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1147.84">6</tspan><tspan x="1186.24"> </tspan><tspan x="1204.16">人</tspan></text>
+<!--el:青 7-->
+<rect x="1284" y="360" width="152" height="110" rx="4" fill="#{people}"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1307.84">7</tspan><tspan x="1346.24"> </tspan><tspan x="1364.16">人</tspan></text>
+<!--el:青 8-->
+<rect x="1444" y="360" width="152" height="110" rx="4" fill="#{people}"/>
+<text y="433.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1467.84">8</tspan><tspan x="1506.24"> </tspan><tspan x="1524.16">人</tspan></text>
+<!--el:貨客兼用-->
+<text x="1101.12" y="330" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">貨客兼用</text>
+<line x1="800" y1="290" x2="800" y2="480" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:囲み 4-8-->
+<rect x="796" y="348" width="808" height="134" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<!--el:積載量の税-->
+<rect x="324" y="495" width="1272" height="50" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<text x="867.12" y="533.77" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">積載量の税</text>
+<!--el:排気量の税-->
+<rect x="804" y="560" width="792" height="50" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<text x="1107.12" y="598.77" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">排気量の税</text>
+<!--el:囲み 1-3-->
+<rect x="316" y="348" width="488" height="134" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<!--el:トラック-->
+<text x="473.83" y="330" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">トラック</text>
+<!--el:排気量 なし-->
+<rect x="324" y="560" width="472" height="50" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<line x1="344" y1="585" x2="776" y2="585" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<!--el:下線 1-3-->
+<line x1="405.65" y1="719" x2="714.35" y2="719" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:下線 4-8-->
+<line x1="1020.69" y1="719" x2="1379.31" y2="719" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:8,000 円-->
+<text y="705" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="405.65">8</tspan><tspan x="455.57">,</tspan><tspan x="477.98">0</tspan><tspan x="527.9">0</tspan><tspan x="577.82">0</tspan><tspan x="627.73"> </tspan><tspan x="650.35">円</tspan></text>
+<!--el:16,000 円-->
+<text y="705" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}"><tspan x="1024.85">1</tspan><tspan x="1070.61">6</tspan><tspan x="1120.53">,</tspan><tspan x="1142.94">0</tspan><tspan x="1192.86">0</tspan><tspan x="1242.78">0</tspan><tspan x="1292.69"> </tspan><tspan x="1315.31">円</tspan></text>
+<!--el:×2-->
+<line x1="738.35" y1="680.52" x2="996.69" y2="680.52" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="984.32,687.09 996.69,680.52 984.32,673.94" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<text x="838.01" y="662.52" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}" letter-spacing="1.44">×2</text>
+<!--el:囲み 3-4-->
+<rect x="636" y="342" width="328" height="146" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<!--el:光 4-->
+<rect x="804" y="360" width="152" height="110" rx="4" fill="#{bg}" opacity="0.45"/>
+<!--el:乗せる人がおらん-->
+<rect x="1150" y="170" width="337.8" height="63.54" rx="4" fill="#{surface}"/>
+<text x="1174" y="215.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">乗せる人がおらん</text>'''
+
+[[part]]
+id = "m-13-per-person"
+title = "人数で変わるのは自動車税だけ (動き。01 場面 13)"
+kind = "svg"
+svg = '''
+<!--el:重量税-->
+<rect x="382.08" y="220" width="195.84" height="72.73" rx="4" fill="#{surface}"/>
+<text x="406.08" y="274.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">重量税</text>
+<!--el:車両総重量で決まる-->
+<text x="314.4" y="360" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">車両総重量で決まる</text>
+<!--el:高速-->
+<rect x="887.04" y="220" width="145.92" height="72.73" rx="4" fill="#{surface}"/>
+<text x="911.04" y="274.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">高速</text>
+<!--el:1ナンバーかどうか-->
+<text x="804.83" y="360" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">1ナンバーかどうか</text>
+<!--el:自賠責-->
+<rect x="1342.08" y="220" width="195.84" height="72.73" rx="4" fill="#{surface}"/>
+<text x="1366.08" y="274.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">自賠責</text>
+<text x="1330.56" y="360" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">用途で決まる</text>
+<!--el:変わらない 1-->
+<text x="351.48" y="420" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">人数では変わらない</text>
+<!--el:変わらない 2-->
+<text x="831.48" y="420" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">人数では変わらない</text>
+<!--el:変わらない 3-->
+<text x="1311.48" y="420" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">人数では変わらない</text>
+<!--el:人数で変わるのは 自動車税-->
+<rect x="620.96" y="540" width="678.09" height="96" rx="4" fill="#{surface}"/>
+<text x="652.96" y="606.36" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{emphasis}" letter-spacing="1.92">人数で変わるのは 自動車税</text>'''
+
+[[part]]
+id = "m-14-tax"
+title = "税だけで比べる表 (動き。01 場面 14)"
+kind = "svg"
+svg = '''
+<!--el:枠と見出し-->
+<rect x="227.57" y="150" width="1464.87" height="508" rx="4" fill="#{surface}"/>
+<text x="275.57" y="225.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">1 年あたり</text>
+<text y="225.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}"><tspan x="649.48">乗</tspan><tspan x="686.92">用</tspan><tspan x="724.36"> </tspan><tspan x="737.81">8</tspan><tspan x="766.6"> </tspan><tspan x="780.05">人</tspan></text>
+<text y="225.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}"><tspan x="992.2">貨</tspan><tspan x="1029.64">物</tspan><tspan x="1067.08"> </tspan><tspan x="1080.53">3</tspan><tspan x="1109.33"> </tspan><tspan x="1122.78">人</tspan></text>
+<text y="225.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}"><tspan x="1608.43">差</tspan></text>
+<line x1="275.57" y1="246" x2="1644.43" y2="246" stroke="#{textMuted}" stroke-width="1" stroke-linecap="butt"/>
+<text x="1285.96" y="702" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">単位: 円 (2026 年 3 月の額)</text>
+<line x1="275.57" y1="338" x2="1644.43" y2="338" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<line x1="275.57" y1="422" x2="1644.43" y2="422" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<line x1="275.57" y1="506" x2="1644.43" y2="506" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<!--el:下線-->
+<line x1="649.49" y1="237.54" x2="816.05" y2="237.54" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<!--el:自動車税 名前-->
+<text x="275.57" y="314.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">自動車税</text>
+<!--el:45,000-->
+<text y="314.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="609.17">4</tspan><tspan x="647.57">5</tspan><tspan x="685.97">,</tspan><tspan x="702.78">0</tspan><tspan x="741.18">0</tspan><tspan x="779.58">0</tspan></text>
+<!--el:8,000-->
+<text y="314.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="990.3">8</tspan><tspan x="1028.69">,</tspan><tspan x="1045.5">0</tspan><tspan x="1083.9">0</tspan><tspan x="1122.3">0</tspan></text>
+<!--el:重量税 名前-->
+<text x="275.57" y="398.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">重量税</text>
+<!--el:16,400-->
+<text y="398.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="612.29">1</tspan><tspan x="647.57">6</tspan><tspan x="685.97">,</tspan><tspan x="702.78">4</tspan><tspan x="741.18">0</tspan><tspan x="779.58">0</tspan></text>
+<!--el:9,900-->
+<text y="398.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="990.3">9</tspan><tspan x="1028.69">,</tspan><tspan x="1045.5">9</tspan><tspan x="1083.9">0</tspan><tspan x="1122.3">0</tspan></text>
+<!--el:自賠責 名前-->
+<text x="275.57" y="482.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">自賠責</text>
+<!--el:8,825-->
+<text y="482.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="647.57">8</tspan><tspan x="685.97">,</tspan><tspan x="702.78">8</tspan><tspan x="741.18">2</tspan><tspan x="779.58">5</tspan></text>
+<!--el:16,900-->
+<text y="482.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="955.02">1</tspan><tspan x="990.3">6</tspan><tspan x="1028.69">,</tspan><tspan x="1045.5">9</tspan><tspan x="1083.9">0</tspan><tspan x="1122.3">0</tspan></text>
+<!--el:上向きの矢印-->
+<line x1="1194.78" y1="496" x2="1194.78" y2="436" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="1201.35,448.36 1194.78,436 1188.2,448.36" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<!--el:カレンダー-->
+<rect x="858.78" y="74" width="56" height="56" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="858.78" y="74" width="56" height="14.56" rx="4" fill="#{text}"/>
+<circle cx="886.8" cy="108.7" r="12.3" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<!--el:12か月-->
+<text x="930.78" y="114" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">車検が毎年 12か月</text>
+<!--el:差 3 行-->
+<text y="314.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1395.32">−</tspan><tspan x="1437.56">3</tspan><tspan x="1475.96">7</tspan><tspan x="1514.35">,</tspan><tspan x="1531.16">0</tspan><tspan x="1569.56">0</tspan><tspan x="1607.96">0</tspan></text>
+<text y="398.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1433.72">−</tspan><tspan x="1475.96">6</tspan><tspan x="1514.35">,</tspan><tspan x="1531.16">5</tspan><tspan x="1569.56">0</tspan><tspan x="1607.96">0</tspan></text>
+<text y="482.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1433.72">+</tspan><tspan x="1475.96">8</tspan><tspan x="1514.35">,</tspan><tspan x="1531.16">0</tspan><tspan x="1569.56">7</tspan><tspan x="1607.96">5</tspan></text>
+<!--el:答えの線 維持費-->
+<line x1="275.57" y1="514" x2="1644.43" y2="514" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<text x="275.57" y="594.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}" letter-spacing="1.28">維持費</text>
+<!--el:答え 70,225-->
+<text y="594.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="545.33">7</tspan><tspan x="595.25">0</tspan><tspan x="645.17">,</tspan><tspan x="667.58">2</tspan><tspan x="717.5">2</tspan><tspan x="767.42">5</tspan></text>
+<!--el:答え 34,800-->
+<text y="594.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="888.06">3</tspan><tspan x="937.98">4</tspan><tspan x="987.89">,</tspan><tspan x="1010.3">8</tspan><tspan x="1060.22">0</tspan><tspan x="1110.14">0</tspan></text>
+<!--el:蛍光ペン 差-->
+<rect x="1222.78" y="570" width="429.66" height="34.48" rx="2" fill="#{cargo}" opacity="0.45"/>
+<!--el:答え 約 −35,400-->
+<text y="594.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="1230.78">約</tspan><tspan x="1296.06"> </tspan><tspan x="1318.68">−</tspan><tspan x="1373.72">3</tspan><tspan x="1423.64">5</tspan><tspan x="1473.55">,</tspan><tspan x="1495.96">4</tspan><tspan x="1545.88">0</tspan><tspan x="1595.8">0</tspan></text>'''
+
+[[part]]
+id = "m-14b-upkeep"
+title = "維持費の表 (税 + 自賠責。動き。01 場面 14b)"
+kind = "svg"
+svg = '''
+<rect x="168.19" y="260" width="1583.62" height="424" rx="4" fill="#{surface}"/>
+<text x="216.19" y="335.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">1 年あたり</text>
+<text y="335.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}"><tspan x="708.85">乗</tspan><tspan x="746.29">用</tspan><tspan x="783.73"> </tspan><tspan x="797.18">8</tspan><tspan x="825.98"> </tspan><tspan x="839.43">人</tspan></text>
+<text y="335.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}"><tspan x="1051.58">貨</tspan><tspan x="1089.02">物</tspan><tspan x="1126.46"> </tspan><tspan x="1139.91">3</tspan><tspan x="1168.7"> </tspan><tspan x="1182.15">人</tspan></text>
+<text y="335.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}"><tspan x="1667.81">差</tspan></text>
+<line x1="216.19" y1="356" x2="1703.81" y2="356" stroke="#{textMuted}" stroke-width="1" stroke-linecap="butt"/>
+<text x="496.69" y="728" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">単位: 円 (2026 年 3 月の額)。2028 年度から自動車税は 8,800 円 (乗用なら 51,700 円)</text>
+<line x1="216.19" y1="448" x2="1703.81" y2="448" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<line x1="216.19" y1="532" x2="1703.81" y2="532" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<!--el:蛍光ペン 行の名前-->
+<rect x="208.19" y="406" width="163.84" height="28.36" rx="2" fill="#{cargo}" opacity="0.45"/>
+<rect x="208.19" y="490" width="332.51" height="28.36" rx="2" fill="#{cargo}" opacity="0.45"/>
+<!--el:税の計 行-->
+<text x="216.19" y="424.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">税の計</text>
+<text y="424.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="668.55">6</tspan><tspan x="710.07">1</tspan><tspan x="745.34">,</tspan><tspan x="762.15">4</tspan><tspan x="800.55">0</tspan><tspan x="838.95">0</tspan></text>
+<text y="424.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1014.39">1</tspan><tspan x="1049.67">7</tspan><tspan x="1088.07">,</tspan><tspan x="1104.88">9</tspan><tspan x="1143.28">0</tspan><tspan x="1181.68">0</tspan></text>
+<!--el:自賠責 (保険)-->
+<text x="216.19" y="508.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">自賠責 (保険)</text>
+<!--el:税ではない-->
+<rect x="168.19" y="180" width="521.32" height="63.54" rx="4" fill="#{surface}"/>
+<text x="192.19" y="225.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">自賠責は 税ではない (保険)</text>
+<!--el:下線-->
+<line x1="1051.59" y1="347.54" x2="1218.15" y2="347.54" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<!--el:上向きの矢印-->
+<line x1="1178.15" y1="522" x2="1178.15" y2="462" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="1184.72,474.36 1178.15,462 1171.58,474.36" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<!--el:8,825-->
+<text y="508.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="706.95">8</tspan><tspan x="745.34">,</tspan><tspan x="762.15">8</tspan><tspan x="800.55">2</tspan><tspan x="838.95">5</tspan></text>
+<!--el:カレンダー-->
+<rect x="918.15" y="184" width="56" height="56" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="918.15" y="184" width="56" height="14.56" rx="4" fill="#{text}"/>
+<circle cx="946.2" cy="218.7" r="12.3" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<!--el:12か月-->
+<text x="990.15" y="224" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">車検が毎年 12か月</text>
+<!--el:16,900-->
+<text y="508.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1014.39">1</tspan><tspan x="1049.67">6</tspan><tspan x="1088.07">,</tspan><tspan x="1104.88">9</tspan><tspan x="1143.28">0</tspan><tspan x="1181.68">0</tspan></text>
+<!--el:答えの線 維持費-->
+<line x1="216.19" y1="540" x2="1703.81" y2="540" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<text x="216.19" y="620.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}" letter-spacing="1.28">維持費</text>
+<!--el:答え 70,225-->
+<text y="620.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="604.71">7</tspan><tspan x="654.63">0</tspan><tspan x="704.54">,</tspan><tspan x="726.95">2</tspan><tspan x="776.87">2</tspan><tspan x="826.79">5</tspan></text>
+<!--el:答え 34,800-->
+<text y="620.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="947.43">3</tspan><tspan x="997.35">4</tspan><tspan x="1047.27">,</tspan><tspan x="1069.68">8</tspan><tspan x="1119.6">0</tspan><tspan x="1169.52">0</tspan></text>
+<!--el:差 2 行-->
+<text y="424.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1454.69">−</tspan><tspan x="1496.93">4</tspan><tspan x="1535.33">3</tspan><tspan x="1573.73">,</tspan><tspan x="1590.54">5</tspan><tspan x="1628.94">0</tspan><tspan x="1667.34">0</tspan></text>
+<text y="508.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1493.09">+</tspan><tspan x="1535.33">8</tspan><tspan x="1573.73">,</tspan><tspan x="1590.54">0</tspan><tspan x="1628.94">7</tspan><tspan x="1667.34">5</tspan></text>
+<!--el:蛍光ペン 差-->
+<rect x="1282.15" y="596" width="429.66" height="34.48" rx="2" fill="#{cargo}" opacity="0.45"/>
+<!--el:答え 約 −35,400-->
+<text y="620.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="1290.15">約</tspan><tspan x="1355.43"> </tspan><tspan x="1378.05">−</tspan><tspan x="1433.09">3</tspan><tspan x="1483.01">5</tspan><tspan x="1532.92">,</tspan><tspan x="1555.34">4</tspan><tspan x="1605.26">0</tspan><tspan x="1655.18">0</tspan></text>'''
+
+[[part]]
+id = "m-14b-timeline"
+title = "年の線 (11 年を超えて自動車税が上がる。動き。01 場面 14b)"
+kind = "svg"
+svg = '''
+<!--el:表-->
+<rect x="-40" y="150" width="2040" height="650" rx="4" fill="none"/>
+<rect x="227.57" y="150" width="1464.87" height="508" rx="4" fill="#{surface}"/>
+<text x="275.57" y="225.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">1 年あたり</text>
+<text y="225.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}"><tspan x="649.48">乗</tspan><tspan x="686.92">用</tspan><tspan x="724.36"> </tspan><tspan x="737.81">8</tspan><tspan x="766.6"> </tspan><tspan x="780.05">人</tspan></text>
+<text y="225.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}"><tspan x="992.2">貨</tspan><tspan x="1029.64">物</tspan><tspan x="1067.08"> </tspan><tspan x="1080.53">3</tspan><tspan x="1109.33"> </tspan><tspan x="1122.78">人</tspan></text>
+<text y="225.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}"><tspan x="1608.43">差</tspan></text>
+<line x1="275.57" y1="246" x2="1644.43" y2="246" stroke="#{textMuted}" stroke-width="1" stroke-linecap="butt"/>
+<text x="1285.96" y="702" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">単位: 円 (2026 年 3 月の額)</text>
+<line x1="275.57" y1="338" x2="1644.43" y2="338" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<line x1="275.57" y1="422" x2="1644.43" y2="422" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<line x1="275.57" y1="506" x2="1644.43" y2="506" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<line x1="649.49" y1="237.54" x2="816.05" y2="237.54" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<text x="275.57" y="314.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">自動車税</text>
+<text y="314.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="609.17">4</tspan><tspan x="647.57">5</tspan><tspan x="685.97">,</tspan><tspan x="702.78">0</tspan><tspan x="741.18">0</tspan><tspan x="779.58">0</tspan></text>
+<text y="314.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="990.3">8</tspan><tspan x="1028.69">,</tspan><tspan x="1045.5">0</tspan><tspan x="1083.9">0</tspan><tspan x="1122.3">0</tspan></text>
+<text x="275.57" y="398.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">重量税</text>
+<text y="398.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="612.29">1</tspan><tspan x="647.57">6</tspan><tspan x="685.97">,</tspan><tspan x="702.78">4</tspan><tspan x="741.18">0</tspan><tspan x="779.58">0</tspan></text>
+<text y="398.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="990.3">9</tspan><tspan x="1028.69">,</tspan><tspan x="1045.5">9</tspan><tspan x="1083.9">0</tspan><tspan x="1122.3">0</tspan></text>
+<text x="275.57" y="482.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">自賠責</text>
+<text y="482.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="647.57">8</tspan><tspan x="685.97">,</tspan><tspan x="702.78">8</tspan><tspan x="741.18">2</tspan><tspan x="779.58">5</tspan></text>
+<text y="482.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="955.02">1</tspan><tspan x="990.3">6</tspan><tspan x="1028.69">,</tspan><tspan x="1045.5">9</tspan><tspan x="1083.9">0</tspan><tspan x="1122.3">0</tspan></text>
+<line x1="1194.78" y1="496" x2="1194.78" y2="436" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="1201.35,448.36 1194.78,436 1188.2,448.36" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<rect x="858.78" y="74" width="56" height="56" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="858.78" y="74" width="56" height="14.56" rx="4" fill="#{text}"/>
+<circle cx="886.8" cy="108.7" r="12.3" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<text x="930.78" y="114" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">車検が毎年 12か月</text>
+<text y="314.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1395.32">−</tspan><tspan x="1437.56">3</tspan><tspan x="1475.96">7</tspan><tspan x="1514.35">,</tspan><tspan x="1531.16">0</tspan><tspan x="1569.56">0</tspan><tspan x="1607.96">0</tspan></text>
+<text y="398.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1433.72">−</tspan><tspan x="1475.96">6</tspan><tspan x="1514.35">,</tspan><tspan x="1531.16">5</tspan><tspan x="1569.56">0</tspan><tspan x="1607.96">0</tspan></text>
+<text y="482.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1433.72">+</tspan><tspan x="1475.96">8</tspan><tspan x="1514.35">,</tspan><tspan x="1531.16">0</tspan><tspan x="1569.56">7</tspan><tspan x="1607.96">5</tspan></text>
+<line x1="275.57" y1="514" x2="1644.43" y2="514" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<text x="275.57" y="594.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}" letter-spacing="1.28">維持費</text>
+<text y="594.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="545.33">7</tspan><tspan x="595.25">0</tspan><tspan x="645.17">,</tspan><tspan x="667.58">2</tspan><tspan x="717.5">2</tspan><tspan x="767.42">5</tspan></text>
+<text y="594.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="888.06">3</tspan><tspan x="937.98">4</tspan><tspan x="987.89">,</tspan><tspan x="1010.3">8</tspan><tspan x="1060.22">0</tspan><tspan x="1110.14">0</tspan></text>
+<rect x="1222.78" y="570" width="429.66" height="34.48" rx="2" fill="#{cargo}" opacity="0.45"/>
+<text y="594.48" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="1230.78">約</tspan><tspan x="1296.06"> </tspan><tspan x="1318.68">−</tspan><tspan x="1373.72">3</tspan><tspan x="1423.64">5</tspan><tspan x="1473.55">,</tspan><tspan x="1495.96">4</tspan><tspan x="1545.88">0</tspan><tspan x="1595.8">0</tspan></text>
+<!--el:年の線-->
+<line x1="300" y1="270" x2="1640" y2="270" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<!--el:2027年7月-->
+<line x1="1100" y1="254" x2="1100" y2="286" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<text x="991.3" y="326" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">2027年7月</text>
+<!--el:初めての登録-->
+<circle cx="300.0" cy="270.0" r="10.0" fill="#{text}" stroke="#{text}" stroke-width="0"/>
+<text x="290" y="326" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">初めての登録</text>
+<!--el:11年-->
+<line x1="300" y1="220" x2="1100" y2="220" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="300" y1="220" x2="300" y2="240" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1100" y1="220" x2="1100" y2="240" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="643.85" y="204" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">11年</text>
+<!--el:2028年度〜-->
+<rect x="1240" y="262" width="400" height="16" rx="4" fill="#{emphasis}"/>
+<text x="1240" y="240" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">2028年度〜</text>
+<!--el:貨物 8,000 円-->
+<rect x="1240" y="330" width="402.05" height="72.73" rx="4" fill="#{surface}"/>
+<text x="1264" y="384.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">貨物 8,000 円</text>
+<!--el:貨物 8,800 円-->
+<rect x="1240" y="330" width="402.05" height="72.73" rx="4" fill="#{surface}"/>
+<text x="1264" y="384.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">貨物 8,800 円</text>
+<!--el:乗用 45,000 円-->
+<rect x="1240" y="425" width="440.44" height="72.73" rx="4" fill="#{surface}"/>
+<text x="1264" y="479.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{textMuted}" letter-spacing="1.92">乗用 45,000 円</text>
+<!--el:乗用 51,700 円-->
+<rect x="1240" y="425" width="434.21" height="72.73" rx="4" fill="#{surface}"/>
+<text x="1264" y="479.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{textMuted}" letter-spacing="1.92">乗用 51,700 円</text>'''
+
+[[part]]
+id = "m-15-toll"
+title = "料金所へ向かう車 (スマッシュカットの前。01 場面 15)"
+kind = "svg"
+svg = '''
+<line x1="160" y1="640" x2="1760" y2="640" stroke="#{textMuted}" stroke-width="3" stroke-linecap="butt"/>
+<!--el:料金所-->
+<rect x="1220" y="370" width="360" height="34" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="3"/>
+<line x1="1244" y1="404" x2="1244" y2="640" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1556" y1="404" x2="1556" y2="640" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<rect x="1300" y="450" width="100" height="190" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="3"/>
+<rect x="1320" y="480" width="60" height="50" rx="4" fill="none" stroke="#{text}" stroke-width="2"/>
+<line x1="1400" y1="550" x2="1540" y2="550" stroke="#{text}" stroke-width="6" stroke-linecap="butt"/>
+<!--el:車-->
+<line x1="191.6" y1="640" x2="539.5" y2="640" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<path d="M206.3,616.9 L205.6,586.8 L210.5,521 Q213.3,509.8 221,509.1 L368,512.6 L427.5,521 L473,552.5 L509.4,570.7 Q524.8,577 526.9,586.8 L529,603.6 L523.4,616.9 L502.4,616.9 A32.97 32.97 0 1 0 436.6,616.9 L302.9,616.9 L302.9,616.9 A32.97 32.97 0 1 0 237.1,616.9 Z" fill="#{surface}" stroke="#{text}" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="217.5,551.8 218.2,516.8 280.5,514.7 280.5,551.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="291,551.1 291,514.35 364.5,514.7 364.5,551.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="373.6,551.1 373.6,515.4 421.9,521.7 459,551.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="286.1" y1="610.6" x2="286.1" y2="552.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="369.4" y1="610.6" x2="369.4" y2="552.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="508" y1="578.4" x2="522" y2="582.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="270" cy="615.5" r="24.5" fill="#{text}"/><circle cx="270" cy="615.5" r="13.3" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<circle cx="469.5" cy="615.5" r="24.5" fill="#{text}"/><circle cx="469.5" cy="615.5" r="13.3" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>'''
+
+[[part]]
+id = "m-15-fee"
+title = "高速代 約 1.2 倍と区分の札・お金の山 (動き。01 場面 15)"
+kind = "svg"
+svg = '''
+<text x="602.72" y="260" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}" letter-spacing="1.28">高速代</text>
+<text y="450" font-family="BIZ UDPGothic" font-weight="700" font-size="160" fill="#{text}"><tspan x="441.99">約</tspan><tspan x="612.4">1</tspan><tspan x="723.59">.</tspan><tspan x="776.43">2</tspan></text>
+<text x="906.01" y="450" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}" letter-spacing="1.28">倍</text>
+<!--el:普通車-->
+<rect x="534.79" y="520" width="330.41" height="72.73" rx="4" fill="#{surface}"/>
+<text x="558.79" y="574.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">高速: 普通車</text>
+<!--el:中型車-->
+<rect x="534.79" y="520" width="330.41" height="72.73" rx="4" fill="#{surface}"/>
+<text x="558.79" y="574.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">高速: 中型車</text>
+<!--el:山 1.0-->
+<rect x="1170" y="620" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1170" y="600" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1170" y="580" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1170" y="560" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1170" y="540" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1170" y="520" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1170" y="500" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1170" y="480" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1170" y="460" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1170" y="440" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text x="1155.08" y="696" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">普通車 1.0</text>
+<text x="1444.56" y="696" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">中型車</text>
+<!--el:山 1.2-->
+<rect x="1420" y="620" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1420" y="600" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1420" y="580" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1420" y="560" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1420" y="540" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1420" y="520" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1420" y="500" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1420" y="480" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1420" y="460" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1420" y="440" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1420" y="420" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1420" y="400" width="160" height="20" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="2"/>'''
+
+[[part]]
+id = "m-15-class"
+title = "5 ナンバーの大きさとデリカの比べ (2 段。動き。01 場面 15)"
+kind = "svg"
+svg = '''
+<line x1="160" y1="425" x2="1760" y2="425" stroke="#{textMuted}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<!--el:小さな車-->
+<rect x="279.6" y="324" width="19.2" height="16" rx="4" fill="#{text}"/>
+<rect x="361.2" y="324" width="19.2" height="16" rx="4" fill="#{text}"/>
+<rect x="270" y="240" width="120" height="84" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="3"/>
+<rect x="284.4" y="250" width="91.2" height="30" rx="6" fill="none" stroke="#{text}" stroke-width="3"/>
+<rect x="282" y="295" width="16.8" height="8" rx="3" fill="none" stroke="#{text}" stroke-width="2"/>
+<rect x="361.2" y="295" width="16.8" height="8" rx="3" fill="none" stroke="#{text}" stroke-width="2"/>
+<text x="206.24" y="382" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">5ナンバーの大きさ</text>
+<!--el:矢印 1a-->
+<line x1="470" y1="290" x2="600" y2="290" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="587.64,296.57 600,290 587.64,283.43" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<!--el:4ナンバー-->
+<rect x="620" y="250" width="160" height="80" rx="8" fill="#{bg}" stroke="#{text}" stroke-width="3"/>
+<text y="308.36" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}"><tspan x="643.37">4</tspan><tspan x="681.77">0</tspan><tspan x="720.17">0</tspan></text>
+<text x="615.04" y="374" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">4ナンバー</text>
+<!--el:矢印 1b-->
+<line x1="820" y1="290" x2="950" y2="290" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="937.64,296.57 950,290 937.64,283.43" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<!--el:高速: 普通車-->
+<rect x="970" y="253.64" width="330.41" height="72.73" rx="4" fill="#{surface}"/>
+<text x="994" y="308.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">高速: 普通車</text>
+<!--el:デリカ-->
+<rect x="250.2" y="611" width="30.4" height="24" rx="4" fill="#{text}"/>
+<rect x="379.4" y="611" width="30.4" height="24" rx="4" fill="#{text}"/>
+<rect x="235" y="485" width="190" height="126" rx="10" fill="#{surface}" stroke="#{text}" stroke-width="3"/>
+<rect x="257.8" y="500" width="144.4" height="45" rx="6" fill="none" stroke="#{text}" stroke-width="3"/>
+<rect x="254" y="567.5" width="26.6" height="12" rx="3" fill="none" stroke="#{text}" stroke-width="2"/>
+<rect x="379.4" y="567.5" width="26.6" height="12" rx="3" fill="none" stroke="#{text}" stroke-width="2"/>
+<text x="278.7" y="468" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">デリカ</text>
+<!--el:幅 1.7m 超え-->
+<line x1="235" y1="660" x2="425" y2="660" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="235" y1="650" x2="235" y2="670" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="425" y1="650" x2="425" y2="670" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="238.2" y="704" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">幅 1.7m 超え</text>
+<!--el:矢印 2a-->
+<line x1="470" y1="560" x2="600" y2="560" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="587.64,566.57 600,560 587.64,553.43" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<!--el:1ナンバー-->
+<rect x="620" y="520" width="160" height="80" rx="8" fill="#{bg}" stroke="#{text}" stroke-width="3"/>
+<text y="578.36" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}"><tspan x="646.48">1</tspan><tspan x="681.77">0</tspan><tspan x="720.17">0</tspan></text>
+<text x="617.38" y="644" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">1ナンバー</text>
+<!--el:矢印 2b-->
+<line x1="820" y1="560" x2="950" y2="560" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="937.64,566.57 950,560 937.64,553.43" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<!--el:高速: 中型車-->
+<rect x="970" y="523.64" width="330.41" height="72.73" rx="4" fill="#{surface}"/>
+<text x="994" y="578.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">高速: 中型車</text>'''
+
+[[part]]
+id = "m-15-chart"
+title = "高速の境目のグラフ (動き。01 場面 15)"
+kind = "svg"
+svg = '''
+<line x1="340" y1="640" x2="1560" y2="640" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<text y="650.71" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="298.72">0</tspan></text>
+<line x1="340" y1="500" x2="1560" y2="500" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<text y="510.71" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="199.32">2</tspan><tspan x="221.72">0</tspan><tspan x="244.12">,</tspan><tspan x="253.92">0</tspan><tspan x="276.32">0</tspan><tspan x="298.72">0</tspan></text>
+<line x1="340" y1="360" x2="1560" y2="360" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<text y="370.71" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="199.32">4</tspan><tspan x="221.72">0</tspan><tspan x="244.12">,</tspan><tspan x="253.92">0</tspan><tspan x="276.32">0</tspan><tspan x="298.72">0</tspan></text>
+<line x1="340" y1="220" x2="1560" y2="220" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<text y="230.71" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="199.32">6</tspan><tspan x="221.72">0</tspan><tspan x="244.12">,</tspan><tspan x="253.92">0</tspan><tspan x="276.32">0</tspan><tspan x="298.72">0</tspan></text>
+<text y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="329.36">0</tspan></text>
+<text y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="595.86">2</tspan><tspan x="618.26">,</tspan><tspan x="628.06">0</tspan><tspan x="650.46">0</tspan><tspan x="672.86">0</tspan></text>
+<text y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="900.86">4</tspan><tspan x="923.26">,</tspan><tspan x="933.06">0</tspan><tspan x="955.46">0</tspan><tspan x="977.86">0</tspan></text>
+<text y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="1205.86">6</tspan><tspan x="1228.26">,</tspan><tspan x="1238.06">0</tspan><tspan x="1260.46">0</tspan><tspan x="1282.86">0</tspan></text>
+<text y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="1510.86">8</tspan><tspan x="1533.26">,</tspan><tspan x="1543.06">0</tspan><tspan x="1565.46">0</tspan><tspan x="1587.86">0</tspan></text>
+<line x1="340" y1="640" x2="1560" y2="640" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="1241.72" y="730" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">1 年の高速の距離 (km)</text>
+<text x="280" y="180" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">高速で高くなる額 (円)</text>
+<!--el:元が取れない側-->
+<rect x="812.75" y="220" width="747.25" height="420" rx="0" fill="#{surface}" opacity="0.85"/>
+<text x="902.75" y="540" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">休日なら 元が取れない</text>
+<!--el:破線 35,400-->
+<line x1="340" y1="392.03" x2="1560" y2="392.03" stroke="#{emphasis}" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="10 8"/>
+<!--el:値 35,400-->
+<text y="406.03" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{emphasis}"><tspan x="113.23">約</tspan><tspan x="150.67"> </tspan><tspan x="164.12">3</tspan><tspan x="192.92">5</tspan><tspan x="221.72">,</tspan><tspan x="235.04">4</tspan><tspan x="263.84">0</tspan><tspan x="292.64">0</tspan></text>
+<text x="175.52" y="442.03" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{emphasis}" letter-spacing="1.12">維持費の差</text>
+<!--el:÷ 高速の料金の差-->
+<rect x="356" y="236" width="285.81" height="57.42" rx="4" fill="#{surface}"/>
+<text x="380" y="275.42" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">÷ 高速の料金の差</text>
+<!--el:平日の線-->
+<line x1="340" y1="640" x2="1560" y2="298.4" stroke="#{emphasis}" stroke-width="3" stroke-linecap="round"/>
+<text x="1576" y="310.4" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">平日</text>
+<!--el:平日の点-->
+<circle cx="1225.6" cy="392.0" r="9.0" fill="#{emphasis}" stroke="#{emphasis}" stroke-width="0"/>
+<!--el:平日の区間-->
+<line x1="1224.5" y1="612" x2="1544.75" y2="612" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1224.5" y1="602" x2="1224.5" y2="622" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1544.75" y1="602" x2="1544.75" y2="622" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="590" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1228.34">5</tspan><tspan x="1250.74">,</tspan><tspan x="1260.54">8</tspan><tspan x="1282.94">0</tspan><tspan x="1305.34">0</tspan><tspan x="1327.74">〜</tspan><tspan x="1356.86">7</tspan><tspan x="1379.26">,</tspan><tspan x="1389.06">9</tspan><tspan x="1411.46">0</tspan><tspan x="1433.86">0</tspan><tspan x="1456.26">k</tspan><tspan x="1475.02">m</tspan><tspan x="1502.46"> </tspan><tspan x="1512.91">弱</tspan></text>
+<!--el:休日割引-->
+<rect x="1180" y="222" width="196.32" height="63.54" rx="4" fill="#{surface}"/>
+<text x="1204" y="267.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">休日割引</text>
+<!--el:対象外-->
+<line x1="1196" y1="253.77" x2="1360.32" y2="253.77" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<text x="1180" y="322" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">中型車は対象外</text>
+<!--el:休日の線-->
+<line x1="340" y1="640" x2="941.97" y2="220" stroke="#{text}" stroke-width="3" stroke-linecap="round"/>
+<text x="957.97" y="250" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">休日</text>
+<!--el:休日の点-->
+<circle cx="695.4" cy="392.0" r="9.0" fill="#{text}" stroke="#{text}" stroke-width="0"/>
+<!--el:休日の区間-->
+<line x1="690.75" y1="612" x2="812.75" y2="612" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="690.75" y1="602" x2="690.75" y2="622" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="812.75" y1="602" x2="812.75" y2="622" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="590" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="615.25">2</tspan><tspan x="637.65">,</tspan><tspan x="647.46">3</tspan><tspan x="669.86">0</tspan><tspan x="692.26">0</tspan><tspan x="714.65">〜</tspan><tspan x="743.78">3</tspan><tspan x="766.17">,</tspan><tspan x="777.8">1</tspan><tspan x="798.38">0</tspan><tspan x="820.78">0</tspan><tspan x="843.17">k</tspan><tspan x="861.93">m</tspan></text>'''
+
+[[part]]
+id = "m-16-ahead"
+title = "高速の境目のグラフ + 毎年の車検・少し手前 (01 場面 16 の最後の文。2026-11-29)"
+kind = "svg"
+svg = '''
+<line x1="340" y1="640" x2="1560" y2="640" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<text y="650.71" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="298.72">0</tspan></text>
+<line x1="340" y1="500" x2="1560" y2="500" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<text y="510.71" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="199.32">2</tspan><tspan x="221.72">0</tspan><tspan x="244.12">,</tspan><tspan x="253.92">0</tspan><tspan x="276.32">0</tspan><tspan x="298.72">0</tspan></text>
+<line x1="340" y1="360" x2="1560" y2="360" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<text y="370.71" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="199.32">4</tspan><tspan x="221.72">0</tspan><tspan x="244.12">,</tspan><tspan x="253.92">0</tspan><tspan x="276.32">0</tspan><tspan x="298.72">0</tspan></text>
+<line x1="340" y1="220" x2="1560" y2="220" stroke="#{text}" stroke-width="1" stroke-linecap="butt" opacity="0.4"/>
+<text y="230.71" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="199.32">6</tspan><tspan x="221.72">0</tspan><tspan x="244.12">,</tspan><tspan x="253.92">0</tspan><tspan x="276.32">0</tspan><tspan x="298.72">0</tspan></text>
+<text y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="329.36">0</tspan></text>
+<text y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="595.86">2</tspan><tspan x="618.26">,</tspan><tspan x="628.06">0</tspan><tspan x="650.46">0</tspan><tspan x="672.86">0</tspan></text>
+<text y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="900.86">4</tspan><tspan x="923.26">,</tspan><tspan x="933.06">0</tspan><tspan x="955.46">0</tspan><tspan x="977.86">0</tspan></text>
+<text y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="1205.86">6</tspan><tspan x="1228.26">,</tspan><tspan x="1238.06">0</tspan><tspan x="1260.46">0</tspan><tspan x="1282.86">0</tspan></text>
+<text y="684" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="1510.86">8</tspan><tspan x="1533.26">,</tspan><tspan x="1543.06">0</tspan><tspan x="1565.46">0</tspan><tspan x="1587.86">0</tspan></text>
+<line x1="340" y1="640" x2="1560" y2="640" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="1241.72" y="730" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">1 年の高速の距離 (km)</text>
+<text x="280" y="180" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">高速で高くなる額 (円)</text>
+<!--el:元が取れない側-->
+<rect x="812.75" y="220" width="747.25" height="420" rx="0" fill="#{surface}" opacity="0.85"/>
+<text x="902.75" y="540" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">休日なら 元が取れない</text>
+<!--el:破線 35,400-->
+<line x1="340" y1="392.03" x2="1560" y2="392.03" stroke="#{emphasis}" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="10 8"/>
+<!--el:値 35,400-->
+<text y="406.03" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{emphasis}"><tspan x="113.23">約</tspan><tspan x="150.67"> </tspan><tspan x="164.12">3</tspan><tspan x="192.92">5</tspan><tspan x="221.72">,</tspan><tspan x="235.04">4</tspan><tspan x="263.84">0</tspan><tspan x="292.64">0</tspan></text>
+<text x="175.52" y="442.03" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{emphasis}" letter-spacing="1.12">維持費の差</text>
+<!--el:÷ 高速の料金の差-->
+<rect x="356" y="236" width="285.81" height="57.42" rx="4" fill="#{surface}"/>
+<text x="380" y="275.42" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">÷ 高速の料金の差</text>
+<!--el:平日の線-->
+<line x1="340" y1="640" x2="1560" y2="298.4" stroke="#{emphasis}" stroke-width="3" stroke-linecap="round"/>
+<text x="1576" y="310.4" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">平日</text>
+<!--el:平日の点-->
+<circle cx="1225.6" cy="392.0" r="9.0" fill="#{emphasis}" stroke="#{emphasis}" stroke-width="0"/>
+<!--el:平日の区間-->
+<line x1="1224.5" y1="612" x2="1544.75" y2="612" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1224.5" y1="602" x2="1224.5" y2="622" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1544.75" y1="602" x2="1544.75" y2="622" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="590" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1228.34">5</tspan><tspan x="1250.74">,</tspan><tspan x="1260.54">8</tspan><tspan x="1282.94">0</tspan><tspan x="1305.34">0</tspan><tspan x="1327.74">〜</tspan><tspan x="1356.86">7</tspan><tspan x="1379.26">,</tspan><tspan x="1389.06">9</tspan><tspan x="1411.46">0</tspan><tspan x="1433.86">0</tspan><tspan x="1456.26">k</tspan><tspan x="1475.02">m</tspan><tspan x="1502.46"> </tspan><tspan x="1512.91">弱</tspan></text>
+<!--el:休日割引-->
+<rect x="1180" y="222" width="196.32" height="63.54" rx="4" fill="#{surface}"/>
+<text x="1204" y="267.54" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">休日割引</text>
+<!--el:対象外-->
+<line x1="1196" y1="253.77" x2="1360.32" y2="253.77" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<text x="1180" y="322" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">中型車は対象外</text>
+<!--el:休日の線-->
+<line x1="340" y1="640" x2="941.97" y2="220" stroke="#{text}" stroke-width="3" stroke-linecap="round"/>
+<text x="957.97" y="250" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">休日</text>
+<!--el:休日の点-->
+<circle cx="695.4" cy="392.0" r="9.0" fill="#{text}" stroke="#{text}" stroke-width="0"/>
+<!--el:休日の区間-->
+<line x1="690.75" y1="612" x2="812.75" y2="612" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="690.75" y1="602" x2="690.75" y2="622" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="812.75" y1="602" x2="812.75" y2="622" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="590" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="615.25">2</tspan><tspan x="637.65">,</tspan><tspan x="647.46">3</tspan><tspan x="669.86">0</tspan><tspan x="692.26">0</tspan><tspan x="714.65">〜</tspan><tspan x="743.78">3</tspan><tspan x="766.17">,</tspan><tspan x="777.8">1</tspan><tspan x="798.38">0</tspan><tspan x="820.78">0</tspan><tspan x="843.17">k</tspan><tspan x="861.93">m</tspan></text>
+<!--el:カレンダー-->
+<rect x="1640" y="150" width="70" height="70" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="1640" y="150" width="70" height="18.2" rx="4" fill="#{text}"/>
+<circle cx="1675.0" cy="193.4" r="15.4" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<text x="1602.76" y="262" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">毎年の車検</text>
+<!--el:少し手前-->
+<line x1="1209.63" y1="364.03" x2="1119.63" y2="364.03" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="1131.99,357.45 1119.63,364.03 1131.99,370.6" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<text x="1004.46" y="348.03" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">少し手前</text>
+<line x1="679.42" y1="364.03" x2="589.42" y2="364.03" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/><polyline points="601.78,357.45 589.42,364.03 601.78,370.6" fill="none" stroke="#{text}" stroke-width="3" stroke-linejoin="miter"/>
+<text x="474.25" y="348.03" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">少し手前</text>'''
+
+[[part]]
+id = "m-16-calendar"
+title = "車検が毎年 (カレンダー・2,600 円の札・棒 2 本。動き。01 場面 16)"
+kind = "svg"
+svg = '''
+<!--el:2026-->
+<rect x="240" y="170" width="260" height="240" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="240" y="170" width="260" height="56" rx="4" fill="#{text}"/>
+<text y="209" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{bg}"><tspan x="313.12">2</tspan><tspan x="341.92">0</tspan><tspan x="370.72">2</tspan><tspan x="399.52">6</tspan></text>
+<circle cx="370.0" cy="318.0" r="54.0" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<text x="333.28" y="331" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">車検</text>
+<!--el:2027-->
+<rect x="540" y="170" width="260" height="240" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="540" y="170" width="260" height="56" rx="4" fill="#{text}"/>
+<text y="209" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{bg}"><tspan x="613.12">2</tspan><tspan x="641.92">0</tspan><tspan x="670.72">2</tspan><tspan x="699.52">7</tspan></text>
+<circle cx="670.0" cy="318.0" r="54.0" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<text x="633.28" y="331" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">車検</text>
+<!--el:2028-->
+<rect x="840" y="170" width="260" height="240" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="840" y="170" width="260" height="56" rx="4" fill="#{text}"/>
+<text y="209" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{bg}"><tspan x="913.12">2</tspan><tspan x="941.92">0</tspan><tspan x="970.72">2</tspan><tspan x="999.52">8</tspan></text>
+<circle cx="970.0" cy="318.0" r="54.0" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<text x="933.28" y="331" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">車検</text>
+<!--el:2029-->
+<rect x="1140" y="170" width="260" height="240" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="1140" y="170" width="260" height="56" rx="4" fill="#{text}"/>
+<text y="209" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{bg}"><tspan x="1213.12">2</tspan><tspan x="1241.92">0</tspan><tspan x="1270.72">2</tspan><tspan x="1299.52">9</tspan></text>
+<circle cx="1270.0" cy="318.0" r="54.0" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<text x="1233.28" y="331" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">車検</text>
+<!--el:持込の手数料-->
+<text x="240" y="550" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">持込の手数料 (1 回)</text>
+<!--el:2,600 円-->
+<rect x="1430" y="281.64" width="285.29" height="72.73" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text y="336.36" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}"><tspan x="1454.01">2</tspan><tspan x="1492.4">,</tspan><tspan x="1510.17">6</tspan><tspan x="1548.57">0</tspan><tspan x="1586.97">0</tspan><tspan x="1625.36"> </tspan><tspan x="1643.29">円</tspan></text>
+<!--el:お金 1-->
+<circle cx="370.0" cy="452.0" r="20.0" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text x="356" y="462" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">円</text>
+<!--el:お金 2-->
+<circle cx="670.0" cy="452.0" r="20.0" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text x="656" y="462" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">円</text>
+<!--el:お金 3-->
+<circle cx="970.0" cy="452.0" r="20.0" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text x="956" y="462" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">円</text>
+<!--el:お金 4-->
+<circle cx="1270.0" cy="452.0" r="20.0" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text x="1256" y="462" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">円</text>
+<!--el:棒 35,400-->
+<rect x="720" y="600" width="1000" height="40" rx="4" fill="#{text}"/>
+<text y="633" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{bg}"><tspan x="1548.84">3</tspan><tspan x="1577.64">5</tspan><tspan x="1606.44">,</tspan><tspan x="1619.04">4</tspan><tspan x="1647.84">0</tspan><tspan x="1676.64">0</tspan></text>
+<!--el:棒 2,600-->
+<rect x="720" y="670" width="73.45" height="40" rx="4" fill="#{textMuted}"/>
+<text y="703" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="809.45">2</tspan><tspan x="838.25">,</tspan><tspan x="850.85">6</tspan><tspan x="879.65">0</tspan><tspan x="908.45">0</tspan></text>
+<!--el:ラベル 1-->
+<text x="240" y="633" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">維持費の差 (年)</text>
+<!--el:ラベル 2-->
+<text x="240" y="703" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">車検の手数料 (1 回)</text>'''
+

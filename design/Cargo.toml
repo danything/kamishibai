@@ -19,6 +19,8 @@ serde = { version = "1.0.229", features = ["derive"] }
 # preserve_order: tokens.json を書き換えるとき (derive-colors) と、書き出す JSON の項目の順を保つ
 serde_json = { version = "1.0.157", features = ["preserve_order"] }
 regex = "1.13.2"
+# 作品の設定 (work.toml) と部品の一覧 (parts/*.toml) を読む。書き出しはしないので display を外す
+toml = { version = "1.2.3", default-features = false, features = ["std", "serde", "parse"] }
 # 字幕と文を見比べるときの NFKC
 unicode-normalization = "0.1.26"
 # VOICEVOX ENGINE (http) と、字体を取る (https。rustls)
