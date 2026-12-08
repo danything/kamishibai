@@ -1,4 +1,4 @@
-//! 台本 (delica/NN-*-script.md) の Markdown を読み、場面ごとの読み上げ・字幕・間・章にする。
+//! 台本 (<作品>/NN/script.md) の Markdown を読み、場面ごとの読み上げ・字幕・間・章にする。
 //! 表は見出しの名前で列を探す (列の順が変わっても読める)。読めない行は止めて、行の番号と中身を知らせる。
 use regex::Regex;
 use serde::Serialize;

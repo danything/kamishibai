@@ -1,0 +1,36 @@
+# 01 の図に、読み上げに合わせて要素を足す対応 (design/src/edit/reveal.rs)。台本は書き換えない。
+# scene = 場面・part = 部品 (out/svg の名前)・element = 要素 (部品の字か <!--el:名前--> の名前)・
+# sentence = 場面の中の文の番号 (1 から。0 なら図が出た時)・word = 文の中の語 (その語の所から。無くてよい)・
+# enter = 出入りの形 (fade・draw・draw-down・count・grow・flip・move(dx, dy)・vanish・dim・shift(dx, dy)・out(dx, dy)・to(dx, dy, s)・sy(s))・sound = 効果音 (flip・thud・click。台本の音の列のものだけ)
+# 場面の中のカットは [[cut]] (scene・sentence・word・pic・in・out)。手で書く場面は NN/reveal/*.toml に分ける (そこに出る場面は、このファイルの行を使わない)
+# このファイルがあれば edit はこれを読む (無い要素は自動で探す)。消せば、次の edit が下書きを書き直す
+
+[[reveal]]
+scene = "1"
+part = "hello-gag"
+element = "一枚"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "hello-items"
+element = "台本"
+sentence = 0
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "hello-items"
+element = "矢印"
+sentence = 1
+word = "矢印"
+enter = "fade"
+
+[[reveal]]
+scene = "2"
+part = "hello-items"
+element = "絵"
+sentence = 0
+enter = "fade"
+

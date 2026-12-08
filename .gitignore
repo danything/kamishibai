@@ -1,9 +1,9 @@
-# 書き出したもの (作り直せる)
-design/out/
-delica/build/
+# 書き出したもの (作り直せる)。作品のフォルダの out/ (build) と build/ (edit・render)
+out/
+build/
 *.mp4
 # 字体は ./run.sh fonts で取る (OFL の文は残す)
 design/fonts/*.ttf
-# 写真と書類 (個人の情報。手元だけに置く)
-delica/storyboard-photos/
-delica/doc-pile/
+# 作品の写真と書類 (個人の情報。手元だけに置く)
+photos/
+private/

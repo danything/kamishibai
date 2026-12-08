@@ -125,7 +125,7 @@ pub struct Audio {
 pub struct Timeline {
     /// 動画の番号 (01)
     pub video: String,
-    /// 書き出し先 (delica/build/01)
+    /// 書き出し先 (<作品>/build/01)
     pub dir: PathBuf,
     pub name: String,
     pub event: String,

@@ -9,10 +9,7 @@ design/
   tokens.json          値はここだけ (色・字体・格子・線・動き・字幕・間・音・声)
   design-guide.md      人が読むガイド (意味・使い方・良い例と悪い例・サムネ・ずんだもん・出典)
   voice-style.md       読み上げの台本の文体
-  motion/NN.md         回ごとの動きの計画 (絵コンテ)
-  reveal/NN.toml       図に読み上げに合わせて要素を足す決まり
-  kansai/              関西のアクセントの型 (TSV) と下書きの道具 (kansai/README.md)
-  channel/             チャンネルのアイコン・バナー・透かし (render.sh で PNG に)
+  kansai/              関西のアクセントの決まりと、型 (TSV) の下書きの道具 (kansai/README.md)。回ごとの型は作品の NN/kansai.tsv
   run.sh               wslc のコンテナで動かす入口
   Dockerfile           道具のイメージ (rust で組み、distroless/cc に design と静的な ffmpeg を入れる)
   Cargo.toml Cargo.lock rust-toolchain.toml
@@ -20,8 +17,9 @@ design/
     main.rs            サブコマンド (build・edit・render・stills・flicker・voice・fonts・derive-colors・upload)
     build.rs           書き出し (下の out/ を作る)
     svg.rs             SVG の部品
-    scenes.rs          書き出す部品の一覧と中身 (台本の値)
-    mparts/            動きの計画 (motion/NN.md) の部品。場面のまとまりごと
+    work.rs            作品のフォルダの並びと work.toml
+    parts.rs           部品の一覧 (作品の parts/*.toml) を読んで描く
+    kit.rs             部品を組む汎用の道具 (parts の kind = "items")
     fusion.rs          Fusion のテンプレート
     derive_colors.rs   色の候補を出典 (マンセル値・写真) から作り、tokens.json に書く
     voice.rs           VOICEVOX で声の聞き比べ・字体を取る
@@ -29,7 +27,7 @@ design/
       mod.rs           流れ (台本 → 声 → 声の大きさ → 間 → 字幕 → 絵 → 字幕を焼く → FCPXML・JSON・readings.md)
       script.rs        台本を読む・subs.rs 字幕 (読み上げの全文)・voicevox.rs 声と WAV・kansai.rs 関西のアクセント・loudness.rs 声の大きさ・readings_extra.rs 読みの直し
       pictures.rs      絵 (部品・写真・仮の PNG)・legibility.rs 字幕が読めるか・overlap.rs 字幕の板と図の重なり
-      hook.rs reveal.rs  01 の場面 1 の絵・図に要素を足していく動き
+      anim.rs reveal.rs  動きのある絵 (表の行・棒・要素)・図に要素を足していく動き
       music.rs sfx.rs  BGM (コードで作る)・効果音
       timeline.rs      タイムラインのデータ (FCPXML も MP4 もここから)・fcpxml.rs
     render.rs          タイムライン → MP4 (Resolve を通さない)
@@ -39,7 +37,7 @@ design/
     text.rs font.rs    文字の幅 (font.rs は字体の表を skrifa で読む)
     color.rs tokens.rs zip.rs js.rs err.rs   道具 (js.rs は数の書き方を前の TypeScript にそろえる)
   fonts/               BIZ UDPGothic と Klee One (赤ペン) (OFL。./run.sh fonts で Google Fonts から取る)
-  out/                 書き出したもの (消して作り直してよい)
+<作品>/out/           build の書き出し (消して作り直してよい)
     svg/ png/          部品 (1920×1080 の透明な一枚。サムネだけ 1280×720)
     specimen.svg・png  部品の見本 (1 枚)
     palette-*.png      色の候補ごとの見本 (paper・plywood・concrete)
@@ -52,9 +50,10 @@ design/
 ホストには何も入れない。Rust と ffmpeg は wslc のコンテナで動かす。`run.sh` が、ソースの中身から名前を決めたイメージ (`kamishibai:rust1.100.1-ffmpeg9.1-<hash>`) を、無ければ作る (ソースを直したら次の実行で作り直す。初回は数分、2 回目からは cargo の cache で 1 分ほど)。Git Bash で:
 
 ```sh
-cd /d/danything/kamishibai/design
+cd design
+export KAMISHIBAI_WORK=../examples/hello   # 作品のフォルダ (下の「作品の作り方」)
 ./run.sh fonts        # BIZ UDPGothic と Klee One を fonts/ に取る (初回だけ)
-./run.sh build        # out/ に書き出す (tokens.json の color.activePalette の色で)
+./run.sh build        # <作品>/out/ に書き出す (tokens.json の color.activePalette の色で)
 ./run.sh build --palette paper  # 色の候補で書き出す (paper・plywood・concrete・provisional)
 ./run.sh build --fps 30         # タイムラインが 60fps 以外のとき (既定は 60)
 ./run.sh edit 01      # 台本から声・字幕・FCPXML (下)
@@ -66,13 +65,13 @@ cd /d/danything/kamishibai/design
 
 - 色を選んだら `tokens.json` の `color.activePalette` をその名前に変えて `./run.sh build`
 - 色の出典や直し方を変えるときは `src/derive_colors.rs` を直し、`./run.sh derive-colors`
-- 部品の中身 (文字・数字) を足すときは `src/scenes.rs` に 1 つ足す
+- 部品は作品の `parts/*.toml` に 1 つ足して `./run.sh build` (下の「作品の作り方」)
 - 実行のイメージは distroless (`gcr.io/distroless/cc-debian13`。シェルは無い)。cargo の取った crate と target は名前付きボリューム (`kamishibai-cargo`・`kamishibai-target`) に置き、ソースの木には置かない
 - 版を上げるときは `run.sh` の `RUST_VERSION`・`Dockerfile` の `ARG RUST`・`rust-toolchain.toml` の 3 か所をそろえる
 - 声の聞き比べ (VOICEVOX ENGINE は自動で起こす):
   ```sh
   ./run.sh voice                           # 既定と preset の聞き比べ 2 つ
-  ./run.sh voice --speeds 1.0,1.1,1.2,1.3  # 01 の場面 1 の最初の 3 文を、話速だけ変えて (out/voice/speed-1.0.wav …)
+  ./run.sh voice --speeds 1.0,1.1,1.2,1.3  # 最初の回の場面 1 の最初の 3 文を、話速だけ変えて (<作品>/out/voice/speed-1.0.wav …)
   ./run.sh voice lines.txt                 # 1 行 = 1 つの wav
   ./run.sh voicevox-down                   # 終わったら止める
   ```
@@ -94,6 +93,7 @@ cd /d/danything/kamishibai/design
 | ffmpeg | 静的に組んだ **mwader/static-ffmpeg 9.1** をイメージに入れる | loudnorm (2 パス) と、render の H.264・AAC |
 | zip (.drfx) | **自分で書く** (`src/zip.rs`、無圧縮) | 前と同じ。zip 9.8.1 は圧縮の道具を多く連れてくる。rawzip 0.5.3 は小さいが、無圧縮で書くだけなら 60 行で足りる |
 | Markdown の表 | **自分で書く** (`src/edit/script.rs`) | 見出しの名前で列を探し、行の番号を出して止まる形が要る。pulldown-cmark などは行の番号を持たない |
+| TOML (作品の work.toml・parts/*.toml。2026-12-08) | **toml 1.2.3** (MIT OR Apache-2.0。parse と serde だけ。書かないので display は外す) | 下の比べ。部品の SVG を ''' の文字列で持つ・表の中の表 (`[episode."01".figures]`)・serde の型で読んで知らない項目で止める、が要る。reveal.toml の小さな読み手 (`src/edit/reveal.rs`) を広げるのは、表と文字列の書き方が多くて割に合わない |
 | 正規表現 | **regex 1.13.2** | 台本の読み取り。Unicode の性質 (`\p{M}` など) が使える。先読み・後読みが無いので、その 3 か所は手で書いた。fancy-regex 0.20.2 は先読みを持つが、後戻りの多い作りで要らない |
 | NFKC (字幕と文を見比べる) | **unicode-normalization 0.1.26** | 字幕と文の当て方が前と同じになるのに要る。icu_normalizer は大きい |
 | base64 (写真を SVG に埋める) | **自分で書く** (`src/raster.rs`、15 行) | 書く向きだけで小さい。base64 0.23.1 は usvg と ureq の中に残る (木の数は同じ) |
@@ -109,6 +109,16 @@ SVG → PNG の比べ (2026-11-22):
 | 呼び方 | 処理の中で同期で | 同じ | 1 枚ごとにプロセス | 1 枚ごとにプロセス |
 | 日本語の字体 | ファイルを直接渡せる・システムの字体を読まない | 同じ | fontconfig 経由 (システムに入れる要がある) | fontconfig 経由 |
 | 前との差 | 部品・見本・字幕の PNG は画素まで同じ。写真 (JPEG) だけ少し違う (JPEG を開く部品が zune-jpeg に替わった。差は 0〜29/255、平均 0.07 以下) | — | 字の出方が違う | 字の出方が違う |
+
+TOML の読み手の比べ (2026-12-08。スターは GitHub、ダウンロードは crates.io の直近 90 日):
+
+| | toml 1.2.3 (使う) | basic-toml 0.1.10 | toml-span 0.7.2 | taplo 0.14.0 | 自分で書く |
+|---|---|---|---|---|---|
+| 中身 | toml-rs (TOML 1.1 の本流。cargo も使う) | dtolnay の小さい版 | Embark。位置を持つ | 書式を整える道具の中身 | reveal.rs の読み手を広げる |
+| スター・ダウンロード | 1,098・3.7 億 | 83・2,300 万 | 9・760 万 | 2,446・72 万 | — |
+| 最後のリリース | 2026-11-25 | 2025-03-03 (**アーカイブ**) | 2026-10-02 | 2025-05-22 | — |
+| ライセンス | MIT OR Apache-2.0 | MIT OR Apache-2.0 | MIT OR Apache-2.0 | MIT | — |
+| 大きさ | 木に足すのは toml と serde_spanned・toml_datetime・toml_parser・toml_writer・winnow の 6 つ | 少ない | serde は別に書く | 大きい (rowan・LSP 向け) | 小さいが ''' の文字列・入れ子の表・誤りの位置を全部書く |
 
 #### VOICEVOX CORE を直に呼ばない理由 (2026-11-22 に調べた)
 持ち主の「通信するんじゃなくて、直に音声合成を動かせないか」の検討。VOICEVOX CORE 0.17.1 (2026-10-22、MIT) の Rust の API を git の依存で呼ぶ形を調べ、**今は ENGINE (HTTP) のままにした**。
@@ -149,33 +159,59 @@ SVG → PNG の比べ (2026-11-22):
 - `out/png/*.png` をメディアプールに入れ、映像の上のトラックに置く。全部 1920×1080 なので位置はそのまま
 - `guides.png` は目安。一番上のトラックに置いて確かめ、書き出す前に外す
 
-## 作品の置き方
-1 つのシリーズ (作品) を、リポジトリの根の下の 1 つのフォルダに置く。既定は `delica/`。別の作品なら `KAMISHIBAI_WORK=<フォルダ名> ./run.sh edit 01`。
+## 作品の作り方
+道具 (`design/`) と作品 (1 つのシリーズ) は分けて置く。作品のフォルダはどこに置いてもよい (リポジトリの外でも)。`KAMISHIBAI_WORK` で渡す (根の下の名前・`../examples/hello` のような相対・`D:\videos\my-series` や `/c/videos/my-series` の絶対)。渡さないと止まる。`run.sh` は作品のフォルダをコンテナの `/work` に置き、FCPXML の絶対パスはホストのパス (`HOST_WORK`) で書く。
 
 ```
 <作品>/
-  NN-<名前>-script.md   回 NN の台本 (NN は 2 桁。edit NN はこの名前で探す)
-  storyboard-photos/    写真 (個人の情報。git に入れない)。別の場所なら PHOTOS=C:/… で渡す
-  build/NN/             書き出し (edit・render・stills・flicker。git に入れない)
+  work.toml          作品の設定 (無くてよい): 絵の当て方・色の候補の見本の枠
+  tokens.json        design/tokens.json に重ねる値 (無くてよい): ルビの言葉・回ごとの BGM や話速・関西のアクセント
+  parts/*.toml       部品の一覧 (名前の順に読む。build が out/ に書き出す)
+  NN/                回 NN (2 桁)
+    script.md        台本 (場面の表は「# | 場面 | 長さ | 間 | 絵 | 音 | 読み上げ | 字幕」)
+    reveal.toml      図に要素を足す決まり (無ければ edit が下書きを書く)。手で書く場面は reveal/*.toml に分けてよい
+    kansai.tsv       関西のアクセントの型 (voice.accent が kansai のとき。無ければ標準語)
+    motion.md など   動きの計画・コンテ (道具は読まない)
+  photos/            写真 (git に入れない。別の場所なら PHOTOS=C:/… で渡す)
+  out/               build の書き出し (部品の SVG・PNG・見本・Fusion。git に入れない)
+  build/NN/          edit・render の書き出し (git に入れない)
 ```
 
-- 回ごとの決まりのうち、`design/` の中にあるもの: `reveal/NN.toml`・`motion/NN.md`・`kansai/NN.tsv`・回専用の絵 (`src/mparts/`・`src/edit/hook.rs`)。今は delica 専用
-- 作品のフォルダはリポジトリの根の下に置く (FCPXML に書くホストのパスを、根からの相対で作るため)
+新しい作品を始める:
+
+1. 見本を写す: `cp -r examples/hello /c/videos/my-series` (場所と名前は自由)
+2. `01/script.md` を書き替える (見本の台本の形のまま)。回を足すときは `02/script.md`
+3. 図は `parts/*.toml` に `[[part]]` を足す (id・title・kind)。kind は道具の部品 (`table`・`chart`・`bars`・`flow`・`checklist`・`gag`・`chapter_full` など。値は `src/parts.rs` の頭)、`items` (kit の札・矢印・寸法線・字・四角などを並べる。`src/kit.rs` の `Item`)、`svg` (SVG をそのまま。色は `#{text}` のように palette の役の名前で書く)。`<!--el:名前-->` (items では `{ kit = "el", name = "…" }`) で要素を分けると、読み上げに合わせて 1 つずつ出る
+4. 台本の「絵 N」や場面に部品を当てるのは `work.toml` の `[episode."01".figures]`・`[episode."01".scenes]`
+5. `cd design` で `KAMISHIBAI_WORK=/c/videos/my-series ./run.sh build`、次に同じ `KAMISHIBAI_WORK` で `./run.sh edit 01` (MP4 も要るなら `render 01`)
+
+work.toml の項目 (どれも無くてよい):
+
+| 項目 | 中身 |
+|---|---|
+| `[episode."NN".figures]` | 台本の「絵 N」→ 部品の名前の並び |
+| `[episode."NN".scenes]` | 場面 → 部品 (当たったら、その場面の絵はこれだけ) |
+| `[episode."NN".stand_in]` | 部品がまだ無い「絵 N」の代わりの写真 (名前の一部) |
+| `episode."NN".no_corner` | 台本の「右下に「…」」の隅の注を出さない場面 |
+| `part_words`・`photo_words`・`variant_words`・`fallback_photo_words` | 絵の列の言葉 (正規表現) → 部品・写真・写真の版 (`[["言葉", "名前"], …]`) |
+| `[[palette_sheet]]` | build の色の候補の見本の枠 (title・dark・parts。parts は部品の名前か `{ kind = "subtitle", text = "…" }`) |
+
+見本の作品は `examples/hello/` (1 回・写真なし・部品 5 つ)。
 
 ## 台本から Resolve のタイムラインを作る (`./run.sh edit`)
 MCP は使わない。台本を読んで、声 (WAV)・字幕 (映像に焼き付ける透明な PNG。控えの SRT も)・タイムライン (FCPXML) を作り、持ち主が Resolve に読み込む。
 
 ```sh
-./run.sh edit 01      # <作品>/01-*-script.md → <作品>/build/01/ (<作品> の既定は ../delica)
+./run.sh edit 01      # <作品>/01/script.md → <作品>/build/01/
 ./run.sh edit 02
-./run.sh edit --script ../delica/02-bed-script.md --out ../delica/build/02 --fps 24   # fps を変えるとき (既定は tokens.json の video.fps)
+./run.sh edit 02 --fps 24   # fps を変えるとき (既定は tokens.json の video.fps)
 ./run.sh voicevox-down   # 終わったら VOICEVOX のコンテナを止める
 ```
 
 - VOICEVOX ENGINE (`voicevox/voicevox_engine:cpu-0.26.2`) は `edit` が `kamishibai-voicevox` という名前で自動で起こし、IP で叩く (`--network host` は使えないため)。手で起こすなら `./run.sh voicevox-up`
-- 声の設定は `tokens.json` の `voice.preset`。**話速は仮に 1.15** (2026-11-22、持ち主の「もうちょい早いほうが聞き取りやすいかも」。聞き比べは `out/voice/speed-*.wav`。選んだら `speedScale` を直して `edit` し直す。声は作り直される)
+- 声の設定は `tokens.json` の `voice.preset`。**話速は仮に 1.15** (2026-11-22、持ち主の「もうちょい早いほうが聞き取りやすいかも」。聞き比べは `<作品>/out/voice/speed-*.wav`。選んだら `speedScale` を直して `edit` し直す。声は作り直される)
 - 台本は**実行したときのファイル**を読む。台本を直したら、もう一度 `edit` を流すだけ。声は文と設定が同じなら作り直さない (`voice/raw/manifest.json`)
-- 写真は `<作品>/storyboard-photos/` (メタデータを消したコピー。delica のものは 2026-11-27 に、Desktop のフォルダが無くなったので、build に残っていた加工済みの 1920×1080 の PNG から JPEG に戻して作った。01-hoan・01-todoke・163248-door-zoom など、使っていなかった写真は入っていない) を読み取り専用で置き、1920×1080 の PNG にして build に写す。別の場所なら `PHOTOS=C:/… ./run.sh edit 01`
+- 写真は `<作品>/photos/` (メタデータを消したコピーを置く) を読み取り専用で置き、1920×1080 の PNG にして build に写す。別の場所なら `PHOTOS=C:/… ./run.sh edit 01`
 - 台本の読み方 (`src/edit/script.rs`):
   - 場面の表は、見出しの名前 (`#`・`場面`・`長さ`・`間`・`絵`・`音`・`ナレーション`・`字幕`) で列を探す。列の数が合わない行・番号や長さや間が読めない行は、**行の番号を出して止まる**
   - 間の列: `章 2.0 + 数 0.6×2 + 1.0 (計 4.2)` の形。章 = 場面の頭 (章のカードを出す)・数 = 数字を言った文の後 (大きい間は後ろの文に)・絵 = 「N段目」の区切りの前と最後 (無ければ均等)。文と文の間は `tokens.json` の `pause.betweenSentences` (最初の 30 秒は `hookSentence`)
@@ -192,17 +228,17 @@ MCP は使わない。台本を読んで、声 (WAV)・字幕 (映像に焼き�
   - **読みの点検** (2026-11-23): 01・02 の全文の VOICEVOX の読みを台本と突き合わせ、読み違い (年に → トシニ・車検証 → クルマケンショオ・出し入れ口 → ダシイレコオ・描き起こした → エガキ・辺 → アタリ・1箱 → ヒトパコ・前半分 → ゼンハンブン。書き直したあとの台本で 年8000・年5800 → トシ) を `readings_extra.rs` に足した。分からないもの (型式・床板) は readings.md の「読みの置き換え」に**要確認**で出る
   - 台本の「字幕」の列 (要点) は字幕に使わない。`script.json` の場面ごとの `points` に残す (絵の見出し・強調の文字の材料)
   - `edit` は「しゃべっている間に字幕の無い所」と「字幕と声の文の食い違い」を数えて、画面と readings.md の「字幕」に出す (どちらも 0 のはず)
-- 絵の当て方 (仮) は `src/edit/pictures.rs` の表: 「絵 N」→ `out/png` の部品、写真の番号 (163248 など) と言葉 (車検証・作る途中の写真) → storyboard-photos。部品がまだ無い絵は、`stand_in` の表に代わりの写真があれば写真を置く (01 の絵 1 → デリカの外観 163248-rear)。それも無い絵は、場面の番号・題・絵の列・絵の説明を書いた**仮の PNG** (文字だけ) にする。部品ができたら表に 1 行足して `edit` し直す
+- 絵の当て方は作品の `work.toml` (上の「作品の作り方」): 「絵 N」→ `<作品>/out/png` の部品、写真の番号と言葉 → photos。部品がまだ無い絵は、`stand_in` に代わりの写真があれば写真を置く。それも無い絵は、場面の番号・題・絵の列・絵の説明を書いた**仮の PNG** (文字だけ) にする。部品ができたら work.toml に 1 行足して `edit` し直す
 - 冒頭のクレジット: 台本の「冒頭 0〜3 秒、下の隅にクレジット「声: …」」を読み、0〜3 秒に左下に小さく (xs) 出す (V4)。下の絵が暗い (写真を暗くした) ときは地の色の 70%、ほかは薄い字 (`textMuted`)。結果は readings.md の「字幕」の節に出る
 
 ### 関西のアクセント (`src/edit/kansai.rs`、2026-11-23 から既定)
 - 持ち主「関西弁にしてや」。**言葉は台本のまま、アクセントだけ関西 (京阪式・京都寄りの文末)** にする。VOICEVOX は東京式の型しか持たないので、`audio_query` と `synthesis` の間で、句ごとの型に合わせてモーラの `pitch` と `vowel_length` を書き換える。当て方は `kansai/tools/pattern.ps1` の `Set-Kansai` を写したもの (`kansai/README.md` の「当て方」)
 - 設定は `tokens.json` の `voice.accent` (`kansai` / `standard`) と `voice.kansai` (強さと文末)。文末の「です」「ます」の「す」は `sentenceEnd` (`b`・`b2-0`〜`b2-3`)。**`b2-2`** (有声の「す」・0.16 秒・+0.08)。**持ち主が確定** (2026-11-23、見本 `out/voice/kansai/scene01-03.wav` を聞いて「これでよさそう」。聞き比べは `out/voice/kansai/kansai-b2-*.wav`)
-- 型は `kansai/01.tsv`・`02.tsv` の「型」の列 (句ごと。`H0`・`L3` など)。**道具は読むだけで書かない** (持ち主が耳で直す)
+- 型は作品の `NN/kansai.tsv` の「型」の列 (句ごと。`H0`・`L3` など)。**道具は読むだけで書かない** (持ち主が耳で直す)
 - 型を当てたあとに足す工夫は **`all`** (**持ち主が all に決めた**、2026-11-23。聞き比べの `out/voice/kansai/scene01-03-all.wav` に「2 ええやん」)。`tokens.json` の `voice.kansai.extras` で工夫ごとに外せる: 句の頭の伸ばし 1.2 倍 (内容語の句)・無声の母音を有声に・1 拍の名詞 1.9 倍・句の高さの下がりを半分戻す・読点の前の「〜て・〜から」などと文末の「〜か」の言い方・間 (pauseLengthScale) 1.0・数で始まる句の前の溜め 0.1 秒。元は `kansai/tools/extras.ps1` (`src/edit/kansai.rs` の `apply_extras` に写した)。溜めを入れる数は台本の表記から探す (PowerShell の版は仮名から探していて「ヤクニ」のような外れがあった)。溜めを入れた句は readings.md の「アクセント」に出る
 - **C (持ち主が C を選んだ、2026-11-23)**: 低起式の低い拍を、平らに深く (高 − 0.52) 置くのをやめ、句のいちばん高い値 − 0.15 (約 2.6 st) から、だんだん上げる (頭で少し急、中は緩やか、核の手前で残りを一気に。低い拍が 3 つ以上なら 0 → 30% → … → 50%、核で 100%)。文末の「す」の上げは、低起式で「す」が型の「高」に当たる句だけにし、高起式では前の拍と同じ高さにする (有声・0.16 秒はそのまま)。`voice.kansai.extras` の `lowRise` (0.15。null で前の形)・`suRiseLowOnly` (false で前の形)。PowerShell の正本 (`kansai/tools/pattern.ps1`・`variants.ps1` の `all-rise-su`) も同じ。調べた結果は `kansai/ideas-2026-11-23.md`。`01.tsv` の 01-12「コタエマス」は L0 (資料どおり) に戻した
 - TSV の句 (`かな` の列) と、今の VOICEVOX の句の分け方が合わない文・TSV に無い文は、**その文だけ標準語のまま作り**、`readings.md` の「アクセント」に一覧を出す (止めない)
-- 声の使い直し (`voice/raw/manifest.json`) の鍵に、当て方の値とその文の型が入る。**型を直したら、`kansai/NN.tsv` を保存して `./run.sh edit NN` (MP4 も要るなら `./run.sh render NN`)**。型の変わった文だけ作り直す。`draft.ps1` は TSV を全部上書きするので、型を直したあとは流さない
+- 声の使い直し (`voice/raw/manifest.json`) の鍵に、当て方の値とその文の型が入る。**型を直したら、`<作品>/NN/kansai.tsv` を保存して `./run.sh edit NN` (MP4 も要るなら `./run.sh render NN`)**。型の変わった文だけ作り直す。`draft.ps1` は TSV を全部上書きするので、型を直したあとは流さない
 - 声の長さが変わる (文末を伸ばす) ので、タイムライン・字幕の時刻も edit で決まり直る。声の大きさをそろえる段はそのまま通す
 
 ### テンポ・ダイジェスト・スマッシュカット・BGM (2026-11-23)
@@ -211,7 +247,7 @@ MCP は使わない。台本を読んで、声 (WAV)・字幕 (映像に焼き�
 - **J カット**: 場面の切り替えで、絵を次の声より `pause.jCut` (0.25) 秒先に替える。章のカードのある場面は場面の頭から。スマッシュカットの所だけは、切った瞬間に替える
 - **Ken Burns (写真だけ。持ち主、2026-11-23)**: 写真が 2.5 秒以上なら、寄る (1.00→1.04)・引く・左へ・右へ (拡大 1.03・±18px) を順に 1 つ付ける。6 秒を超える写真は、5 秒前後のカットに分けて寄り・引き (全体・左寄り・右寄り・中央寄り) を替える (`timeline::KenBurns`。render は transform だけで描く。FCPXML には拡大だけを書く)。**図・表・字のある絵 (ベクターの部品) には付けず、カットも分けない** (持ち主「説明中の内容をズームしたりして切り替えるのはなんで？」。止めたまま見せ、動かすなら行や部分を 1 つずつ出す形だけ。`motion.kenBurns`)。棒グラフの値が右で切れていたのはズームではみ出したため。build は部品ごとに描いた所の箱と文字の安全域を比べて `out/safe-area.md` に出す
 - **字幕の折り目 (持ち主「改行の位置がおかしい」、2026-11-23)**: 枚と行の切れ目は、VOICEVOX の句 (AudioQuery の accent_phrases。kana の / と 、 の区切り) の境目を、字幕の字に当てて使う (`subs::phrase_bounds`。仮名は仮名どうし、漢字・数字・英字は 1 拍以上、記号は 0 拍)。当てられない文と 13 字に収まらない所は前の規則 (読点・助詞の後)。行頭に句読点・小さい仮名・長音・閉じ括弧を置かない。語の途中で折れている所の数 (前の分け方と今) は readings.md の「字幕の折り目」
-- **図の中身の動き (持ち主、2026-11-23)**: 01 の場面 1 は `hook.rs` が段ごとに (税金の 4 の数え上げ・物差しを引く・3.5 と 1.2 の数え上げ)、ほかの場面は edit が部品ごとに (表 = `scenes::table_of` の行を区間の中の文の頭に合わせて 1 つずつ出し、答えの行の数を数え上げる・棒で比べる = 棒が 0 から伸び、値は伸びきる直前に出る) 動きを付ける。動いている間だけコマごとに SVG を描き (`Still::motion`)、動き終わったら止まった PNG に替える (`hook::push_anim`)。長さは `tokens.json` の `motion.anim`。readings.md の「図の中身の動き」に一覧
+- **図の中身の動き (持ち主、2026-11-23)**: edit が部品ごとに (表 = `parts::table_of` の行を区間の中の文の頭に合わせて 1 つずつ出し、答えの行の数を数え上げる・棒で比べる = 棒が 0 から伸び、値は伸びきる直前に出る) 動きを付ける。動いている間だけコマごとに SVG を描き (`Still::motion`)、動き終わったら止まった PNG に替える (`anim::push_anim`)。長さは `tokens.json` の `motion.anim`。readings.md の「図の中身の動き」に一覧
 - **小数の読み (持ち主、2026-11-23)**: 小数点の前の 1 桁と、小数点のあとを 1 つずつ読む桁の 2・5 は伸ばす (2.6 → にーてんろく、0.25 → れいてんにーごー。`readings_extra::decimal_reading`。台本の読みの表より先に当てる。字幕は表記のまま)。当たった数は readings.md の「小数の読み」
 - **小数と単位が 1 句になったとき (2026-11-28、持ち主「約2.3L のアクセントがおかしい」)**: 小数を仮名に書き換えると、VOICEVOX が「約・数・単位」を 1 句 (ヤクニイテンサンリットル) にまとめることがある。TSV にその句の頭と残り (ヤク / ニイテンサンリットル) を別の行で書けば、道具が AudioQuery の句を TSV の境目で 2 つに分けてから型を当てる (`kansai::split_at`。句の間に間は入れない)。`kansai/tools/rules/check.ps1` も同じく分けて比べる。数 + 単位の句の型は、福盛の いちキロ L3・いちダース L3 にならい、低く始めて単位の頭で高く、そのあと下がる形 (2.3 リットル = L7)
 - **ダイジェストの見出しと札 (2026-11-28、持ち主「ダイジェストの文字が小さいし、わからん」)**: 場面 0 の絵の列の ① より前に `見出し「この動画で分かること」「下の 1 行」(1.8 秒)` と書くと、地の色の 1 枚の見出しを頭に出す (`pictures::digest_heading`)。カットに `札「税金はいくら」` と書くと、そのカットの間、左上に小さな「ダイジェスト」と札 (lg の Bold) を 2 行で、字幕と同じ板に載せて出す (`pictures::digest_label`。札があるときは、前の左上の小さな「ダイジェスト」は出さない)。声のあるカットの長さは「ひと言 + 0.7 秒・字幕の字数 ÷ 1 秒 6 字 + 0.4 秒・最短 2 秒 (`motion.anim.minVisibleSec`)」のいちばん長いものを、速い BGM の拍に切り上げる
@@ -227,14 +263,14 @@ MCP は使わない。台本を読んで、声 (WAV)・字幕 (映像に焼き�
   - render のとき、`check/smash-<場面>-<番号>.wav` (前後 2 秒の声と BGM) と `-before.png`・`-after.png` (0.1 秒前と後) を書く
 - **BGM** (`src/edit/music.rs`): 外から落とさず、コードで作る (サイン波のパッド・低いキック (1・3 拍目)・ベース・ごく小さなハイハット)。3 曲を章の切れ目で替える (章の番号を 3 つに分ける。替わり目は 2 秒で重ねる)。大きさは作ったあと ffmpeg で測り、声の無い所が声の基準 −8dB (−24 LUFS)、声のある所は −16dB (1.5 秒より短い隙間はつなぐ)、場面 0 は −4dB。上げ下げは 0.3 秒の移動平均。終わりの 2 秒で消す。速さは `audio.music.bpm` (台本に「BPM 96」と書けば台本が先)。A2 に `music/bgm.wav` として置く
 
-### 図に足していく動き・場面のつなぎ・効果音 (`src/edit/reveal.rs`・`src/edit/sfx.rs`・`src/mparts/`、2026-11-23)
-- 計画 (絵コンテ) は `motion/NN.md`。それを `reveal/NN/*.toml` に写す (場面のまとまりごとのファイル)。`reveal/NN.toml` は edit が書く自動の下書き (要素の字を読み上げから探した対応)。手のファイルに出てくる場面は、下書きの行を使わない
+### 図に足していく動き・場面のつなぎ・効果音 (`src/edit/reveal.rs`・`src/edit/sfx.rs`、2026-11-23)
+- 計画 (絵コンテ) は作品の `NN/motion.md` など。それを `NN/reveal/*.toml` に写す (場面のまとまりごとのファイル)。`NN/reveal.toml` は edit が書く自動の下書き (要素の字を読み上げから探した対応)。手のファイルに出てくる場面は、下書きの行を使わない
 - `[[cut]]`: 場面の中の絵の切り替え (文・語の所で、部品か `photo:写真` に替える。in・out で slide・shrink・wipe)。`@smash1` はスマッシュカットの瞬間
 - **語の秒のずれ (2026-11-28)**: reveal の `word` は `@end+0.2` (その文の終わりから 0.2 秒あと)、カットの `word` は `@smash1+2.5` (1 つ目のスマッシュカットで切ってから 2.5 秒あと) と書ける。注釈を前振りの文が終わってから出す・型 2 の落ちの画を 2.5 秒見せてから戻る、のに使う。区間の外の文の `@end+秒` でも、その時刻が区間の中ならそこで出す。カットは時刻の順に並べ直す
 - **笑いどころの間 (2026-11-28)**: 型 1 の言いかけの字幕は、声に合わせて読点まで → 言いかけまで と伸ばし、「——」は切ったコマで足して無音の間は残す。型 2 の写真は、上に重ねた線ごと 2.5 秒で 4% 寄る (同じ寄りを両方に当てる)。前の場面が間で終わったら、次の場面は J カットせず無音が明けてから絵を替え、次が章のカードならその無音は前の場面に入れる。`pace.rules` の `pauseScale` で文の中の読点の間 (VOICEVOX の pauseLengthScale) を文ごとに替えられる
 - `[[reveal]]`: 要素 (部品の SVG の `<!--el:名前-->` から次の印まで) を、文・語の時刻に出す・動かす・消す。形は design-guide §4。`sound` (flip・thud・click) で効果音 (台本の「音」の列のものだけ)
 - 章のカードへのつなぎ (地の色の板が横切る wipe) と、章の名前 (左上にずっと) は道具が自動で付ける
-- 動きの部品は `src/mparts/` (s00_03.rs など 01 の場面のまとまりごと・v02.rs・共通の道具 kit.rs)。PARTS に足すと build が `out/svg`・`out/png` に書き出す
+- 動きの部品は作品の `parts/*.toml` (kind = "svg" か "items")。足すと build が `<作品>/out/svg`・`out/png` に書き出す
 - 一覧は readings.md の「図に足していく要素」「図の中身の動き」(効果音の時刻も)
 
 ### 声の大きさ (`src/edit/loudness.rs`)
@@ -254,7 +290,7 @@ MCP は使わない。台本を読んで、声 (WAV)・字幕 (映像に焼き�
 - どちらの色でも字の 10% 以上が 3:1 に届かない字幕は、`readings.md` の「字幕」に**読みにくい字幕**として出る (2026-11-22 に写真を暗くしてから、01・02 とも 0 件)
 - 出と消えは `motion.duration.instant` (0.1 秒) のフェード。FCPXML の不透明度 (`adjust-blend` の `amount`) のキーフレームで書いた (Resolve が静止画で読むかは確かめていない。読まなければフェードなしで出る)
 
-### 書き出すもの (`delica/build/NN/`)
+### 書き出すもの (`<作品>/build/NN/`)
 | ファイル | 中身 |
 |---|---|
 | `timeline.fcpxml` | タイムライン (FCPXML 1.11)。V1 背景・V2 絵・V3 章のカード・V4 右下のクレジット・**V5 字幕 (焼き付け)**・A1 ずんだもん・A2 BGM (`music/bgm.wav`。コードで作り、声の下で下げてある) |
@@ -270,8 +306,8 @@ MCP は使わない。台本を読んで、声 (WAV)・字幕 (映像に焼き�
 
 ### Resolve での読み込み (持ち主が行う)
 1. Resolve で新しいプロジェクトを作り、**File → Project Settings → Master Settings** で Timeline resolution を 1920×1080、Timeline frame rate を **60** (`readings.md` の頭に書いた fps) にする。fps はクリップを入れた後は変えられないので、**読み込む前に**選ぶ。Playback frame rate も 60 にそろえる
-2. **File → Import → Timeline…** (Ctrl+Shift+I) で `D:\danything\kamishibai\delica\build\01\timeline.fcpxml` を選ぶ
-3. 出てくる窓で「Automatically import source clips into media pool」に印を付けたまま OK。素材は FCPXML の中に `file:///D:/danything/kamishibai/delica/build/01/...` の絶対パスで書いてある
+2. **File → Import → Timeline…** (Ctrl+Shift+I) で `<作品>\build\01\timeline.fcpxml` を選ぶ
+3. 出てくる窓で「Automatically import source clips into media pool」に印を付けたまま OK。素材は FCPXML の中に `file:///D:/…/<作品>/build/01/...` の絶対パス (run.sh が渡す HOST_WORK)で書いてある
    - 素材が赤 (オフライン) になったら: メディアプールで全部選んで右クリック → **Relink Selected Clips** → `build\01\` を選ぶ
    - build を別の場所に移したら `edit` を流し直す (パスはそのときの場所で書く)
 4. 字幕は V5 に PNG で入っている (焼き付け)。**`subtitles.srt` は読み込まない** (読み込むと 2 重になる)。字幕は読み上げの全文なので、直すときは台本のナレーションの列を直して `edit` を流し直す
@@ -279,7 +315,7 @@ MCP は使わない。台本を読んで、声 (WAV)・字幕 (映像に焼き�
 6. YouTube に上げる書き出し (Deliver): 1920×1080・60fps・H.264 High・12 Mbps 以上・AAC-LC 48kHz ステレオ 384 kbps・Rec.709 (`design-guide.md` §7.1)。Video の設定の下の **Subtitle Settings の「Export Subtitle」(字幕を書き出し) には印を付けない** (字幕は映像に焼き付けてある)。V5 のトラックが有効 (目のしるしが付いている) ことを確かめる
 
 ## MP4 を直接書く (`./run.sh render`)
-Resolve を通さずに、`edit` と同じタイムライン (`src/edit/timeline.rs`。FCPXML と同じデータ) から `delica/build/NN/NN.mp4` を書く。
+Resolve を通さずに、`edit` と同じタイムライン (`src/edit/timeline.rs`。FCPXML と同じデータ) から `<作品>/build/NN/NN.mp4` を書く。
 
 ```sh
 ./run.sh render 01                    # edit 01 を流してから、01.mp4 を書く

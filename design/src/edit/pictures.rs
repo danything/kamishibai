@@ -13,67 +13,22 @@ use crate::svg::{self, Ctx, Part};
 use crate::text::{Anchor, TextOpts, measure, metrics, svg_text};
 use crate::tokens::{TypeStyle, Weight, dark_variant, palette, tokens, type_style};
 
-/// 動画ごとの「絵 N」→ out/png の部品 (無いものは仮の PNG)
-fn parts_for(video: &str, no: &str) -> &'static [&'static str] {
-    match (video, no) {
-        ("01", "3") => &["bubble-struck"],
-        ("01", "4") => &["checklist"],
-        ("01", "5") => &["floor-plan", "bar-compare"],
-        ("01", "8a") => &["table-tax"],
-        ("01", "9") => &["chart"],
-        ("01", "10") => &["flow"],
-        ("01", "13") => &["table-cost"],
-        ("01", "15") => &["hook-compare"],
-        // 2026-11-23 に描いた絵 (仮の絵を差し替えた)
-        ("01", "1") => &["plate-3", "plate-1"],
-        ("01", "2") => &["seats-8", "seats-5", "seats-3"],
-        ("01", "7") => &["ruler-seats", "ruler-tax"],
-        ("01", "8b") => &["table-upkeep"],
-        ("01", "6") => &["weight-blocks"],
-        ("01", "12") => &["partition-top", "partition-side"],
-        ("02", "4") => &["bed-exploded"],
-        // 02 は場面 1〜11 が reveal/02 の [[cut]] で絵を決めるので、絵 6・8 はダイジェスト (場面 0) だけが使う。② は上からの図、④ はペール缶が入る所 (motion/02.md §6 の 10)
-        ("02", "6") => &["m2-8-load"],
-        ("01", "11") => &["todoroku-screen"],
-        ("02", "2") => &["cargo-dims"],
-        ("02", "3") => &["material-dobuchi", "material-panel", "material-mat", "material-all"],
-        ("02", "5") => &["panel-cut"],
-        ("02", "7") => &["bed-top"],
-        ("02", "8") => &["cargo-dims"],
-        ("02", "9") => &["table-bed-cost"],
-        _ => &[],
-    }
+/// 回ごとの「絵 N」→ out/png の部品 (work.toml の [episode.NN.figures]。無いものは仮の PNG)
+fn parts_for(video: &str, no: &str) -> &'static [String] {
+    crate::work::episode_config(video).figures.get(no).map(Vec::as_slice).unwrap_or(&[])
 }
 
-/// 絵の番号の無い場面 (または同じ番号を別の場面と分ける場面) の部品。当たったら場面の絵はこれだけにする
-fn scene_parts(video: &str, scene: &str) -> &'static [&'static str] {
-    match (video, scene) {
-        ("01", "5") => &["notice-doc"],
-        // 動きの計画 (design/motion/01.md) の部品
-        ("01", "4") => &["m-seats"],
-        ("01", "6") => &["m-checklist"],
-        ("01", "9b") => &["m-weight"],
-        ("01", "10") => &["weight-2t"],
-        ("01", "13") => &["per-person"],
-        ("01", "16") => &["calendar-yearly"],
-        ("01", "11a") => &["rear-opening"],
-        ("01", "11c") => &["inspection-talk"],
-        _ => &[],
-    }
+/// 絵の番号の無い場面 (または同じ番号を別の場面と分ける場面) の部品 (work.toml の [episode.NN.scenes])。当たったら場面の絵はこれだけにする
+fn scene_parts(video: &str, scene: &str) -> &'static [String] {
+    crate::work::episode_config(video).scenes.get(scene).map(Vec::as_slice).unwrap_or(&[])
 }
 
-/// 部品がまだ無い絵の、代わりの写真 (storyboard-photos の名前の一部)。線画ができたら parts_for に足し、ここから外す
+/// 部品がまだ無い絵の、代わりの写真 (work.toml の [episode.NN.stand_in]。photos の名前の一部)
 fn stand_in(video: &str, no: &str, photo_dir: Option<&Path>) -> Option<PathBuf> {
-    let want = match (video, no) {
-        // 絵 1 (デリカの横と上からの線画): 本物のデリカの外観 (後ろ斜め。1 ナンバーと最大積載量の字が見える)
-        // 02 の絵 1 は 01 と同じ絵を使い回す
-        ("02", "1") => "163248-rear",
-        _ => return None,
-    };
-    find_photo(want, photo_dir)
+    find_photo(crate::work::episode_config(video).stand_in.get(no)?, photo_dir)
 }
 
-/// storyboard-photos から、名前に want を含む写真 (名前の順で最初)
+/// photos から、名前に want を含む写真 (名前の順で最初)
 fn find_photo(want: &str, photo_dir: Option<&Path>) -> Option<PathBuf> {
     let d = photo_dir?;
     let mut names: Vec<String> = std::fs::read_dir(d).ok()?.filter_map(|e| e.ok()).map(|e| e.file_name().to_string_lossy().into_owned()).filter(|f| f.contains(want)).collect();
@@ -81,13 +36,17 @@ fn find_photo(want: &str, photo_dir: Option<&Path>) -> Option<PathBuf> {
     names.first().map(|f| d.join(f))
 }
 
-/// 絵の列の言葉 → 部品 (絵の番号が無いもの)
-static PART_WORDS: LazyLock<Vec<(Regex, &str)>> = LazyLock::new(|| vec![(re("次の動画"), "end-screen"), (re("料金の札"), "fee-tag"), (re("通達の表紙"), "notice-doc")]);
+/// 言葉の組 (正規表現, 値) の表を、正規表現にして 1 回だけ作る (work.toml の part_words など)
+fn word_table(v: &'static [(String, String)]) -> Vec<(Regex, &'static str)> {
+    v.iter().map(|(w, x)| (Regex::new(w).unwrap_or_else(|e| panic!("work.toml の正規表現が違う: {w}: {e}")), x.as_str())).collect()
+}
 
-/// 絵の列の言葉 → 写真 (storyboard-photos の名前の一部)。番号で当たった写真の、どの版を使うかにも使う
-static PHOTO_WORDS: LazyLock<Vec<(Regex, Regex)>> =
-    LazyLock::new(|| vec![(re("車検証"), re("cert")), (re("保安基準|適合性の書面"), re("hoan")), (re("届出書|届け出の書"), re("todoke")), (re("作る途中の写真"), re("^20260105_"))]);
-static VARIANT_WORDS: LazyLock<Vec<(Regex, &str)>> = LazyLock::new(|| vec![(re("ドア|積載量"), "door"), (re("外観"), "rear"), (re("ネット|仕切り"), "net")]);
+/// 絵の列の言葉 → 部品 (絵の番号が無いもの)
+static PART_WORDS: LazyLock<Vec<(Regex, &str)>> = LazyLock::new(|| word_table(&crate::work::config().part_words));
+
+/// 絵の列の言葉 → 写真 (photos の名前の正規表現)。番号で当たった写真の、どの版を使うかにも使う
+static PHOTO_WORDS: LazyLock<Vec<(Regex, Regex)>> = LazyLock::new(|| word_table(&crate::work::config().photo_words).into_iter().map(|(r, n)| (r, re(n))).collect());
+static VARIANT_WORDS: LazyLock<Vec<(Regex, &str)>> = LazyLock::new(|| word_table(&crate::work::config().variant_words));
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Kind {
@@ -533,7 +492,7 @@ pub fn pictures_for(video: &str, scene: &Scene, script: &Script, photo_dir: Opti
         let at = idx16(text, whole.start()) as isize;
         let cands: Vec<&String> = photos.iter().filter(|f| f.contains(num6) && date.is_none_or(|d| f.starts_with(d))).collect();
         if cands.is_empty() {
-            hits.push((at as f64, None, Some(Unmatched { no: format!("写真 {}", whole.as_str()), desc: Some("storyboard-photos に無い".into()) })));
+            hits.push((at as f64, None, Some(Unmatched { no: format!("写真 {}", whole.as_str()), desc: Some("photos に無い".into()) })));
             continue;
         }
         // 版 (door・rear・net) が分かれていたら、近くの言葉で選ぶ
@@ -553,13 +512,15 @@ pub fn pictures_for(video: &str, scene: &Scene, script: &Script, photo_dir: Opti
             add_photo(&mut hits, at, f);
         }
     }
-    // 「完成形の写真に戻る」のように番号の無い完成形の写真は、02 の完成形 (20260316_163334) を置く
-    if let Some(m) = text.find("完成形の写真")
-        && !hits.iter().any(|h| h.1.as_ref().is_some_and(|p| p.kind == Kind::Photo))
-        && let Some(f) = find_photo("20260316_163334", photo_dir)
-    {
-        let label = base_name(&f);
-        hits.push((idx16(text, m) as f64, Some(Picture { kind: Kind::Photo, file: f, label }), None));
+    // 番号の無い写真の言葉 (work.toml の fallback_photo_words。「完成形の写真」など) は、ほかに写真が当たらなかったときだけ置く
+    for (word, want) in &crate::work::config().fallback_photo_words {
+        if let Some(m) = text.find(word.as_str())
+            && !hits.iter().any(|h| h.1.as_ref().is_some_and(|p| p.kind == Kind::Photo))
+            && let Some(f) = find_photo(want, photo_dir)
+        {
+            let label = base_name(&f);
+            hits.push((idx16(text, m) as f64, Some(Picture { kind: Kind::Photo, file: f, label }), None));
+        }
     }
     hits.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal));
     // 同じ写真 (代わりの写真と、番号で当たった写真) は最初の 1 つだけ
@@ -592,7 +553,7 @@ pub fn pictures_for(video: &str, scene: &Scene, script: &Script, photo_dir: Opti
     Found { order, unmatched }
 }
 
-/// reveal の [[cut]] の pic から絵を探す。「photo:名前の一部」は storyboard-photos の写真、ほかは部品 (out/png)
+/// reveal の [[cut]] の pic から絵を探す。「photo:名前の一部」は photos の写真、ほかは部品 (out/png)
 pub fn slot_for(pic: &str, photo_dir: Option<&Path>, parts_dir: &Path) -> Option<Slot> {
     if let Some(want) = pic.strip_prefix("photo:") {
         let f = find_photo(want, photo_dir)?;

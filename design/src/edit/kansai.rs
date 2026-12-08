@@ -1,4 +1,4 @@
-//! 関西 (京阪式) のアクセント。言葉は台本のまま、kansai/NN.tsv の句ごとの型で、AudioQuery のモーラの
+//! 関西 (京阪式) のアクセント。言葉は台本のまま、<作品>/NN/kansai.tsv の句ごとの型で、AudioQuery のモーラの
 //! pitch と vowel_length を書き換えてから合成する (VOICEVOX は東京式の型しか持たないため)。
 //! 当て方は kansai/tools/pattern.ps1 の Set-Kansai を写したもの (値は tokens.json の voice.kansai)。
 //! TSV は持ち主が耳で直すので、道具は読むだけで書かない。
@@ -24,14 +24,6 @@ pub type Table = HashMap<String, Vec<Phrase>>;
 /// 声のファイルの名前 (s01-03.wav・s14b-02.wav) → TSV の鍵 (01-03・14b-02)
 pub fn key(name: &str) -> String {
     name.trim_start_matches('s').trim_end_matches(".wav").to_string()
-}
-
-/// 動画の TSV (kansai/01.tsv) を読む (読むだけ)。返すのは表と読んだファイルの名前。
-/// 台本が変わったときは 01.tsv の行を直す (2026-11-23 に 01.tsv・02.tsv を新しい台本で作り直した。
-/// それより前の差し替えの下書き 01-changed-2026-11-23.tsv は古いので読まない)
-pub fn load_all(dir: &Path, video: &str) -> Result<(Table, Vec<String>)> {
-    let name = format!("{video}.tsv");
-    Ok((load(&dir.join(&name))?, vec![name]))
 }
 
 /// TSV を読む。列は見出しの名前で探す (場面・文・句・かな・型)

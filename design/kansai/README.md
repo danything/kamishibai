@@ -5,7 +5,7 @@
 2026-11-23 に道具 (Rust、`src/edit/kansai.rs`) に組み込んだ。`./run.sh edit NN` が、この TSV の型で声を作る (`tokens.json` の `voice.accent` が `kansai` のとき。既定)。TSV は道具が読むだけで、上書きしない。**型を直したら TSV を保存して `./run.sh edit NN`** (型の変わった文だけ作り直す)。`tools/` の PowerShell は、下書きを作る (`draft.ps1`) のと、見本を作る・見比べるときに使う。
 
 ## ファイル
-- `01.tsv`・`02.tsv`: 句ごとの型の下書き。**持ち主が耳で直すのは `型` の列だけ**
+- 回ごとの型は作品の `NN/kansai.tsv` (下の `01.tsv`・`02.tsv` はそのこと): 句ごとの型の下書き。**持ち主が耳で直すのは `型` の列だけ**
 - `tools/`
   - `kana.ps1`: かなをそろえる (ひらがな → カタカナ、長音 → 母音)
   - `pattern.ps1`: 型 → 高低、AudioQuery への当て方
@@ -65,11 +65,11 @@ VOICEVOX は wslc のコンテナで動かす。`run.sh` が起こす `kamishiba
 ```powershell
 wslc run -d --name kansai-voicevox -p 18521:50021 voicevox/voicevox_engine:cpu-0.26.2
 $T = "D:\danything\kamishibai\design\kansai\tools"
-$Y = "D:\danything\kamishibai"
+$W = "<作品のフォルダ>"
 # 下書き (TSV を上書きするので、直したあとは流さない)
-& "$T\draft.ps1" -Manifest "$Y\delica\build\01\voice\raw\manifest.json" -Out "$Y\design\kansai\01.tsv" -Dict "$T\fukumori.tsv" -Manual "$T\manual.tsv"
+& "$T\draft.ps1" -Manifest "$W\build\01\voice\raw\manifest.json" -Out "$W\01\kansai.tsv" -Dict "$T\fukumori.tsv" -Manual "$T\manual.tsv"
 # 合成 (場面 1〜3 を 1 つの WAV に)
-& "$T\synth.ps1" -Tsv "$Y\design\kansai\01.tsv" -Manifest "$Y\delica\build\01\voice\raw\manifest.json" -Keys '^s0[1-3]-' -Variant b2-2 -Out "$Y\design\out\voice\kansai\scene01-03.wav"
+& "$T\synth.ps1" -Tsv "$W\01\kansai.tsv" -Manifest "$W\build\01\voice\raw\manifest.json" -Keys '^s0[1-3]-' -Variant b2-2 -Out "$W\out\voice\kansai\scene01-03.wav"
 wslc rm -f kansai-voicevox
 ```
 
@@ -144,7 +144,7 @@ b2-2 (持ち主が確定した形) に、工夫を 1 つずつ足して聞き比
    ```
 4. `work/out/01-rules.tsv`・`02-rules.tsv` が下書き。`work/out/report.txt` で、変わる行を見る
 5. 今の TSV を写してから、下書きで `01.tsv`・`02.tsv` を上書きする
-6. `tools/rules/check.ps1 -Tsv <tsv> -Manifest delica/build/NN/voice/raw/manifest.json` で、「合わない」が 0 かを確かめる
+6. `tools/rules/check.ps1 -Tsv <tsv> -Manifest <作品>/build/NN/voice/raw/manifest.json` で、「合わない」が 0 かを確かめる
    - manifest には、場面の名前が変わる前の古い文も残るので、「TSV に無い」は 0 にならないことがある
 
 ### 文が大きく入れ替わったとき (2026-11-30、01 を掛け合いの台本にしたとき)

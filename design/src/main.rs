@@ -18,15 +18,16 @@ mod flicker;
 mod font;
 mod fusion;
 mod js;
-mod mparts;
+mod kit;
+mod parts;
 mod raster;
 mod render;
-mod scenes;
 mod svg;
 mod text;
 mod tokens;
 mod upload;
 mod voice;
+mod work;
 mod zip;
 
 use err::{Result, bail};

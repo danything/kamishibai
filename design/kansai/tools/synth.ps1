@@ -1,5 +1,5 @@
 # TSV の型で、台本の文を関西のアクセントにして合成し、1 つの WAV につなぐ
-#   ./synth.ps1 -Tsv design\kansai\01.tsv -Manifest delica\build\01\voice\raw\manifest.json -Keys '^s0[1-3]-' -Variant b2-2 -Out ...\scene01-03.wav
+#   ./synth.ps1 -Tsv <作品>\01\kansai.tsv -Manifest <作品>\build\01\voice\raw\manifest.json -Keys '^s0[1-3]-' -Variant b2-2 -Out ...\scene01-03.wav
 param(
   [string]$Tsv, [string]$Manifest, [string]$Keys, [string]$Variant = 'b2-2', [string]$Out,
   [string]$JsonDir = '',                       # 書き換えた AudioQuery を置く所 (空なら置かない)

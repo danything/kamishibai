@@ -1,0 +1,42 @@
+# 見本の部品。kind ごとの値は design/src/parts.rs の頭、items の kit は design/src/kit.rs の Item
+
+[[part]]
+id = "background"
+title = "背景 (地 + ざらつき)"
+kind = "background"
+
+[[part]]
+id = "hello-gag"
+title = "大きい一枚"
+kind = "gag"
+lines = ["紙芝居の", "見本です"]
+
+[[part]]
+id = "hello-items"
+title = "札と矢印 (kit の items)"
+kind = "items"
+items = [
+  { kit = "el", name = "台本" },
+  { kit = "tag", x = 360, y = 420, text = "台本", size = "md" },
+  { kit = "el", name = "矢印" },
+  { kit = "arrow", x1 = 620, y1 = 460, x2 = 900, y2 = 460, sw = 3 },
+  { kit = "el", name = "絵" },
+  { kit = "tag", x = 960, y = 420, text = "声・字幕・絵", size = "md", fill = "emphasis" },
+  { kit = "highlighter", x = 984, y = 466, w = 250, h = 22 },
+]
+
+[[part]]
+id = "hello-table"
+title = "表 (合計を数え上げる)"
+kind = "table"
+head = ["もの", "円"]
+rows = [["紙", 100], ["絵の具", 200], ["箱", 300]]
+answer = ["合計", 600]
+unit = "見本の数"
+y = 150
+
+[[part]]
+id = "end-screen"
+title = "終わりの画面"
+kind = "end_screen"
+text = "見本はここまで"

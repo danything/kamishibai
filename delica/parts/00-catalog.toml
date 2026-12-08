@@ -1,0 +1,1306 @@
+[[part]]
+id = "background"
+title = "背景 (地 + ざらつき)"
+kind = "background"
+
+[[part]]
+id = "grain"
+title = "紙のざらつき (重ねる)"
+kind = "grain"
+
+[[part]]
+id = "chapter-corner"
+title = "章の題 (左上)"
+kind = "chapter_corner"
+no = "02"
+text = "条件は 5 つ"
+
+[[part]]
+id = "chapter-full"
+title = "章の題 (全面)"
+kind = "chapter_full"
+no = "04"
+text = "なぜ 3 人までか"
+sub = "自動車税は人数で区分が変わる"
+
+[[part]]
+id = "lower-third"
+title = "ロワーサード"
+kind = "lower_third"
+label = "出典"
+text = "国土交通省 自動車の用途等の区分"
+
+[[part]]
+id = "subtitle"
+title = "字幕 (2 行)"
+kind = "subtitle"
+text = "荷物の床が\n人の床より広い"
+
+[[part]]
+id = "subtitle-ruby-1"
+title = "字幕のルビ (1 行)"
+kind = "subtitle_ruby"
+text = "これはNALTECの規程です"
+
+[[part]]
+id = "subtitle-ruby-2"
+title = "字幕のルビ (2 行・両方の行に)"
+kind = "subtitle_ruby"
+text = "最大積載量と自賠責は\n貨客兼用車でも変わらない"
+
+[[part]]
+id = "subtitle-ruby-dark"
+title = "字幕のルビ (暗い場面・下の行だけ)"
+kind = "subtitle_ruby"
+text = "このデリカ D:5 の\n胴縁は乗車定員に入らない"
+dark = true
+
+[[part]]
+id = "source-note"
+title = "出典 (左下)"
+kind = "source_note"
+text = "出典: 国土交通省「自動車の用途等の区分について」"
+
+[[part]]
+id = "highlighter"
+title = "蛍光ペンの強調"
+kind = "highlighter"
+before = "乗車定員の"
+mark = "上限は書いていない"
+after = ""
+
+[[part]]
+id = "bubble"
+title = "吹き出し"
+kind = "bubble"
+text = "2人乗りやないとあかん？"
+
+[[part]]
+id = "bubble-struck"
+title = "吹き出し (取り消し)"
+kind = "bubble"
+text = "2人乗りやないとあかん？"
+struck = true
+
+[[part]]
+id = "callout"
+title = "注記の枠"
+kind = "callout"
+box = [560, 420, 520, 96]
+label = "最大積載量 350kg"
+to_right = true
+
+[[part]]
+id = "legend"
+title = "凡例"
+kind = "legend"
+items = [["人の床", "people"], ["荷物の床", "cargo"], ["数えない席", "disabled"]]
+
+[[part]]
+id = "checklist"
+title = "チェックリスト (条件 5 つ)"
+kind = "checklist"
+items = ["荷物の床が 1m² 以上", "荷物の床が人の床より広い", "荷物の重さが人の重さより重い", "出し入れ口が足りる", "人と荷物の間に仕切り"]
+checked = 3
+
+[[part]]
+id = "table-tax"
+title = "表 (税の比べ)"
+kind = "table"
+head = ["1 年あたり", "乗用 8 人", "貨物 3 人", "差"]
+rows = [
+  ["自動車税", 45000, 8000, "−37,000"],
+  ["重量税", 16400, 9900, "−6,500"],
+  # 2026-11-28 持ち主「税ではなく保険って説明いる？最初から一つで計算出せばよくない？」で、自賠責を最初から 3 行目に
+  ["自賠責", 8825, 16900, "+8,075"],
+]
+answer = ["維持費", 70225, 34800, "約 −35,400"]
+unit = "単位: 円 (2026 年 3 月の額)"
+y = 150
+
+[[part]]
+id = "table-cost"
+title = "表 (かかったお金)"
+kind = "table"
+head = ["項目", "円"]
+# {1}〜{6} は台本 01 の場面 17b の読み上げの円の額 (検査・登録・ナンバー・重量税・自賠責・合計の順)。読めなければ fallback
+rows = [
+  ["検査手数料", "{1}"],
+  ["登録手数料", "{2}"],
+  ["ナンバー", "{3}"],
+  ["重量税 (1 年)", "{4}"],
+  ["自賠責 (貨物・12か月なら)", "{5}"],
+]
+answer = ["合計", "約 {6}"]
+unit = "2026 年 3 月の額 (見込み)。仕切りの材料は不明で、合計に入れていない"
+y = 150
+from_script = { episode = "01", scene = "17b", fallback = [2600, 350, 1980, 9900, 16900, 31700] }
+
+[[part]]
+id = "table-upkeep"
+title = "表 (維持費: 税 + 自賠責。01 の絵 8b)"
+kind = "table"
+head = ["1 年あたり", "乗用 8 人", "貨物 3 人", "差"]
+rows = [["税の計", 61400, 17900, "−43,500"], ["自賠責 (保険)", 8825, 16900, "+8,075"]]
+answer = ["維持費", 70225, 34800, "約 −35,400"]
+unit = "単位: 円 (2026 年 3 月の額)。2028 年度から自動車税は 8,800 円 (乗用なら 51,700 円)"
+y = 150
+
+[[part]]
+id = "table-bed-cost"
+title = "表 (ベッドの材料費の目安。02 の絵 9)"
+kind = "table"
+head = ["材料", "数", "円"]
+rows = [
+  ["胴縁 30×40", "8 本ほど", "約 2,600"],
+  ["コンパネ 3×6", "1 枚", 1980],
+  ["ビス", "1 箱", "約 260"],
+  ["5 つ折りのマット", "1 枚", 3499],
+]
+answer = ["合計", "", "約 8,400"]
+unit = "2026 年 11 月の値段の目安 (実際に払った額ではない)"
+y = 150
+
+[[part]]
+id = "plate-3"
+title = "横の線画とナンバー枠 (3 ナンバー。01 の絵 1)"
+kind = "svg"
+svg = '''
+<line x1="129.6" y1="720" x2="974.5" y2="720" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<path d="M165.3,663.9 L163.6,590.8 L175.5,431 Q182.3,403.8 201,402.1 L558,410.6 L702.5,431 L813,507.5 L901.4,551.7 Q938.8,567 943.9,590.8 L949,631.6 L935.4,663.9 L884.4,663.9 A80.07 80.07 0 1 0 724.6,663.9 L399.9,663.9 L399.9,663.9 A80.07 80.07 0 1 0 240.1,663.9 Z" fill="#{surface}" stroke="#{text}" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="192.5,505.8 194.2,420.8 345.5,415.7 345.5,504.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="371,504.1 371,414.85 549.5,415.7 549.5,504.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="571.6,504.1 571.6,417.4 688.9,432.7 779,504.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="359.1" y1="648.6" x2="359.1" y2="507.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="561.4" y1="648.6" x2="561.4" y2="507.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="898" y1="570.4" x2="932" y2="580.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="320" cy="660.5" r="59.5" fill="#{text}"/><circle cx="320" cy="660.5" r="32.3" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<circle cx="804.5" cy="660.5" r="59.5" fill="#{text}"/><circle cx="804.5" cy="660.5" r="32.3" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<rect x="1040" y="170" width="478.5" height="239.25" rx="14.5" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text x="1116.9" y="241.77" font-family="BIZ UDPGothic" font-weight="400" font-size="45.4575" fill="#{text}" letter-spacing="1.82">袖ヶ浦</text>
+<text x="1083.07" y="366.19" font-family="BIZ UDPGothic" font-weight="400" font-size="47.85" fill="#{text}" letter-spacing="1.91">せ</text>
+<text y="380.54" font-family="BIZ UDPGothic" font-weight="700" font-size="119.625" fill="#{text}"><tspan x="1168.99">1</tspan><tspan x="1252.13"> </tspan><tspan x="1292.03">7</tspan><tspan x="1382.95">0</tspan></text>
+<text y="241.77" font-family="BIZ UDPGothic" font-weight="700" font-size="45.4575" fill="#{emphasis}"><tspan x="1279.26">3</tspan><tspan x="1315.62">0</tspan><tspan x="1351.99">0</tspan></text>'''
+
+[[part]]
+id = "plate-1"
+title = "横の線画とナンバー枠 (1 ナンバー。01 の絵 1)"
+kind = "svg"
+svg = '''
+<line x1="129.6" y1="720" x2="974.5" y2="720" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<path d="M165.3,663.9 L163.6,590.8 L175.5,431 Q182.3,403.8 201,402.1 L558,410.6 L702.5,431 L813,507.5 L901.4,551.7 Q938.8,567 943.9,590.8 L949,631.6 L935.4,663.9 L884.4,663.9 A80.07 80.07 0 1 0 724.6,663.9 L399.9,663.9 L399.9,663.9 A80.07 80.07 0 1 0 240.1,663.9 Z" fill="#{surface}" stroke="#{text}" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="192.5,505.8 194.2,420.8 345.5,415.7 345.5,504.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="371,504.1 371,414.85 549.5,415.7 549.5,504.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="571.6,504.1 571.6,417.4 688.9,432.7 779,504.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="359.1" y1="648.6" x2="359.1" y2="507.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="561.4" y1="648.6" x2="561.4" y2="507.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="898" y1="570.4" x2="932" y2="580.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="320" cy="660.5" r="59.5" fill="#{text}"/><circle cx="320" cy="660.5" r="32.3" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<circle cx="804.5" cy="660.5" r="59.5" fill="#{text}"/><circle cx="804.5" cy="660.5" r="32.3" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<rect x="1040" y="170" width="478.5" height="239.25" rx="14.5" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text x="1116.9" y="241.77" font-family="BIZ UDPGothic" font-weight="400" font-size="45.4575" fill="#{text}" letter-spacing="1.82">袖ヶ浦</text>
+<text x="1083.07" y="366.19" font-family="BIZ UDPGothic" font-weight="400" font-size="47.85" fill="#{text}" letter-spacing="1.91">せ</text>
+<text y="380.54" font-family="BIZ UDPGothic" font-weight="700" font-size="119.625" fill="#{text}"><tspan x="1168.99">1</tspan><tspan x="1252.13"> </tspan><tspan x="1292.03">7</tspan><tspan x="1382.95">0</tspan></text>
+<text y="241.77" font-family="BIZ UDPGothic" font-weight="700" font-size="45.4575" fill="#{emphasis}"><tspan x="1282.21">1</tspan><tspan x="1315.62">0</tspan><tspan x="1351.99">0</tspan></text>'''
+
+[[part]]
+id = "seats-8"
+title = "座席を外す 1 (8 人乗り)"
+kind = "svg"
+svg = '''
+<rect x="400" y="330" width="946" height="359" rx="48" fill="none" stroke="#{text}" stroke-width="3"/>
+<rect x="1025" y="362" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1025" y="555" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="882.5" y="358" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="675" y="358" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="882.5" y="462" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="675" y="462" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="882.5" y="566" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="675" y="566" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<line x1="868" y1="457.4" x2="988" y2="457.4" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1376" y1="509.5" x2="1446" y2="509.5" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1433.64,516.07 1446,509.5 1433.64,502.93" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1397" y="485.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>
+<text x="400" y="270" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">8 人乗り (2-3-3)</text>'''
+
+[[part]]
+id = "seats-5"
+title = "座席を外す 2 (3 列目を外す)"
+kind = "svg"
+svg = '''
+<rect x="400" y="330" width="946" height="359" rx="48" fill="none" stroke="#{text}" stroke-width="3"/>
+<rect x="1025" y="362" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1025" y="555" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="882.5" y="358" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="675" y="358" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="882.5" y="462" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="675" y="462" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="882.5" y="566" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="675" y="566" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<line x1="868" y1="457.4" x2="988" y2="457.4" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1376" y1="509.5" x2="1446" y2="509.5" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1433.64,516.07 1446,509.5 1433.64,502.93" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1397" y="485.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>
+<text x="400" y="270" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">3 列目を外す</text>'''
+
+[[part]]
+id = "seats-3"
+title = "座席を外す 3 (3 人)"
+kind = "svg"
+svg = '''
+<rect x="400" y="330" width="946" height="359" rx="48" fill="none" stroke="#{text}" stroke-width="3"/>
+<rect x="1025" y="362" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1025" y="555" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="882.5" y="358" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="675" y="358" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="882.5" y="462" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="462" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="882.5" y="566" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="566" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<line x1="868" y1="457.4" x2="988" y2="457.4" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1376" y1="509.5" x2="1446" y2="509.5" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1433.64,516.07 1446,509.5 1433.64,502.93" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1397" y="485.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>
+<text x="400" y="270" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{emphasis}" letter-spacing="1.92">2 列目の「6」の側を外す → 3 人</text>'''
+
+[[part]]
+id = "notice-doc"
+title = "通達の表紙を模した枠 (01 場面 5)"
+kind = "svg"
+svg = '''
+<rect x="420" y="150" width="640" height="620" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<text x="478.99" y="230" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}" letter-spacing="1.44">自動車の用途等の区分について</text>
+<text x="667.47" y="274" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">(依命通達)</text>
+<line x1="480" y1="340" x2="1000" y2="340" stroke="#{textMuted}" stroke-width="6" stroke-linecap="butt" opacity="0.4"/>
+<line x1="480" y1="380" x2="1000" y2="380" stroke="#{textMuted}" stroke-width="6" stroke-linecap="butt" opacity="0.4"/>
+<line x1="480" y1="420" x2="1000" y2="420" stroke="#{textMuted}" stroke-width="6" stroke-linecap="butt" opacity="0.4"/>
+<line x1="480" y1="460" x2="800" y2="460" stroke="#{textMuted}" stroke-width="6" stroke-linecap="butt" opacity="0.4"/>
+<line x1="480" y1="500" x2="1000" y2="500" stroke="#{textMuted}" stroke-width="6" stroke-linecap="butt" opacity="0.4"/>
+<line x1="480" y1="540" x2="1000" y2="540" stroke="#{textMuted}" stroke-width="6" stroke-linecap="butt" opacity="0.4"/>
+<line x1="480" y1="580" x2="1000" y2="580" stroke="#{textMuted}" stroke-width="6" stroke-linecap="butt" opacity="0.4"/>
+<line x1="480" y1="620" x2="800" y2="620" stroke="#{textMuted}" stroke-width="6" stroke-linecap="butt" opacity="0.4"/>
+<line x1="480" y1="660" x2="1000" y2="660" stroke="#{textMuted}" stroke-width="6" stroke-linecap="butt" opacity="0.4"/>
+<line x1="480" y1="700" x2="1000" y2="700" stroke="#{textMuted}" stroke-width="6" stroke-linecap="butt" opacity="0.4"/>
+<rect x="470" y="480" width="540" height="44" rx="0" fill="#{cargo}" opacity="0.45"/>
+<text x="484" y="512" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">荷物の床と人の床の比べ方</text>
+<circle cx="1230" cy="380" r="70" fill="none" stroke="#{text}" stroke-width="3"/>
+<line x1="1280" y1="430" x2="1340" y2="490" stroke="#{text}" stroke-width="6" stroke-linecap="round"/>
+<text x="1370" y="360" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">乗車定員の上限</text>
+<text x="1370" y="440" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}" letter-spacing="1.28">書いてへん</text>'''
+
+[[part]]
+id = "fee-tag"
+title = "高速の料金の札 (01 場面 15 のスマッシュカット)"
+kind = "svg"
+svg = '''
+<text x="862.72" y="300" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}" letter-spacing="1.28">高速代</text>
+<text y="520" font-family="BIZ UDPGothic" font-weight="700" font-size="160" fill="#{text}"><tspan x="691.99">約</tspan><tspan x="862.4">1</tspan><tspan x="973.59">.</tspan><tspan x="1026.43">2</tspan></text>
+<text x="1178.01" y="520" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}" letter-spacing="1.28">倍</text>
+<text x="768.31" y="660" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{textMuted}" letter-spacing="1.92">普通車 → 中型車</text>'''
+
+[[part]]
+id = "weight-blocks"
+title = "重さのブロック (01 の絵 6)"
+kind = "svg"
+svg = '''
+<text x="440" y="820" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">1,500kg より下は省略</text>
+<!--el:事前の計算-->
+<!--el:車両重量 1,890-->
+<rect x="520" y="478.2" width="240" height="241.8" rx="0" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text y="609.1" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="776">車</tspan><tspan x="805.12">両</tspan><tspan x="834.24">重</tspan><tspan x="863.36">量</tspan><tspan x="892.48"> </tspan><tspan x="904.76">1</tspan><tspan x="925.34">,</tspan><tspan x="935.14">8</tspan><tspan x="957.54">9</tspan><tspan x="979.94">0</tspan></text>
+<!--el:人 165-->
+<rect x="520" y="375.9" width="240" height="102.3" rx="0" fill="#{people}" stroke="#{text}" stroke-width="2"/>
+<text y="437.05" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="776">人</tspan><tspan x="805.12"> </tspan><tspan x="817.4">1</tspan><tspan x="837.98">6</tspan><tspan x="860.38">5</tspan></text>
+<!--el:荷物 250-->
+<rect x="520" y="220.9" width="240" height="155" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<text y="308.4" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="776">荷</tspan><tspan x="805.12">物</tspan><tspan x="834.24"> </tspan><tspan x="844.7">2</tspan><tspan x="867.1">5</tspan><tspan x="889.5">0</tspan></text>
+<text x="547.12" y="770" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}" letter-spacing="1.44">事前の計算</text>
+<!--el:2,305kg-->
+<text y="200.9" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="551.99">2</tspan><tspan x="580.78">,</tspan><tspan x="593.39">3</tspan><tspan x="622.19">0</tspan><tspan x="650.99">5</tspan><tspan x="679.78">k</tspan><tspan x="703.9">g</tspan></text>
+<!--el:量ったあと-->
+<!--el:車両重量 1,810-->
+<rect x="1040" y="527.8" width="240" height="192.2" rx="0" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text y="633.9" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1296">車</tspan><tspan x="1325.12">両</tspan><tspan x="1354.24">重</tspan><tspan x="1383.36">量</tspan><tspan x="1412.48"> </tspan><tspan x="1424.76">1</tspan><tspan x="1445.34">,</tspan><tspan x="1455.14">8</tspan><tspan x="1479.36">1</tspan><tspan x="1499.94">0</tspan></text>
+<!--el:人 165-->
+<rect x="1040" y="425.5" width="240" height="102.3" rx="0" fill="#{people}" stroke="#{text}" stroke-width="2"/>
+<text y="486.65" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1296">人</tspan><tspan x="1325.12"> </tspan><tspan x="1337.4">1</tspan><tspan x="1357.98">6</tspan><tspan x="1380.38">5</tspan></text>
+<!--el:荷物 350-->
+<rect x="1040" y="208.5" width="240" height="217" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<text y="327" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1296">荷</tspan><tspan x="1325.12">物</tspan><tspan x="1354.24"> </tspan><tspan x="1364.7">3</tspan><tspan x="1387.1">5</tspan><tspan x="1409.5">0</tspan></text>
+<text x="1069.64" y="770" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}" letter-spacing="1.44">量ったあと</text>
+<!--el:2,325kg-->
+<text y="188.5" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="1071.99">2</tspan><tspan x="1100.78">,</tspan><tspan x="1113.39">3</tspan><tspan x="1142.19">2</tspan><tspan x="1170.99">5</tspan><tspan x="1199.78">k</tspan><tspan x="1223.9">g</tspan></text>
+<!--el:上限 2,340kg-->
+<line x1="440" y1="199.2" x2="1560" y2="199.2" stroke="#{emphasis}" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="10 8"/>
+<text y="183.2" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}"><tspan x="1295.64">上</tspan><tspan x="1333.08">限</tspan><tspan x="1370.52"> </tspan><tspan x="1383.97">2</tspan><tspan x="1412.76">,</tspan><tspan x="1425.37">3</tspan><tspan x="1454.17">4</tspan><tspan x="1482.97">0</tspan><tspan x="1511.77">k</tspan><tspan x="1535.88">g</tspan></text>'''
+
+[[part]]
+id = "m-seats"
+title = "座席を外す (動き。01 場面 4)"
+kind = "svg"
+svg = '''
+<rect x="400" y="330" width="946" height="359" rx="48" fill="none" stroke="#{text}" stroke-width="3"/>
+<line x1="1376" y1="509.5" x2="1446" y2="509.5" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1433.64,516.07 1446,509.5 1433.64,502.93" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1397" y="485.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>
+<rect x="882.5" y="358" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="358" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="882.5" y="462" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="462" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="882.5" y="566" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="566" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<!--el:前の席-->
+<rect x="1025" y="362" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1025" y="555" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<!--el:2列目 左-->
+<rect x="882.5" y="358" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<!--el:2列目 中-->
+<rect x="882.5" y="462" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<!--el:2列目 右-->
+<rect x="882.5" y="566" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<!--el:3列目 左-->
+<rect x="675" y="358" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<!--el:3列目 中-->
+<rect x="675" y="462" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<!--el:3列目 右-->
+<rect x="675" y="566" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<!--el:見出し-->
+<text x="400" y="270" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">8 人乗り (2-3-3)</text>
+<!--el:囲み 3列目-->
+<rect x="661" y="344" width="119" height="331" rx="4" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<!--el:分かれ目-->
+<line x1="868" y1="457.4" x2="988" y2="457.4" stroke="#{emphasis}" stroke-width="2" stroke-linecap="butt"/>
+<text x="832.82" y="417.5" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{emphasis}" letter-spacing="1.44">4</text>
+<text x="832.82" y="575.5" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{emphasis}" letter-spacing="1.44">6</text>
+<!--el:囲み 6の側-->
+<rect x="868.5" y="448" width="119" height="227" rx="4" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<!--el:残す席-->
+<rect x="882.5" y="358" width="91" height="95" rx="4" fill="#{people}" stroke="#{text}" stroke-width="2"/>
+<!--el:番号 1 2-->
+<text x="1055.38" y="427" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">1</text>
+<text x="1052.27" y="620" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">2</text>
+<!--el:番号 3-->
+<text x="909.77" y="419.4" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">3</text>
+<!--el:前2 + 左1 = 3人-->
+<text x="400" y="744" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{emphasis}" letter-spacing="1.92">前 2 + 左 1 = 3 人</text>'''
+
+[[part]]
+id = "m-checklist"
+title = "条件 5 つと小さな絵 (動き。01 場面 6)"
+kind = "svg"
+svg = '''
+<rect x="242" y="220" width="40" height="40" rx="4" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="242" y="340" width="40" height="40" rx="4" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="242" y="460" width="40" height="40" rx="4" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="242" y="580" width="40" height="40" rx="4" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="242" y="700" width="40" height="40" rx="4" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<!--el:1.-->
+<text x="310" y="258.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">1.</text>
+<!--el:条件 1-->
+<text x="381.2" y="258.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">荷物の床が 1m² 以上</text>
+<!--el:絵1 四角-->
+<rect x="1380" y="200" width="80" height="80" rx="4" fill="#{cargo}" stroke="#{text}" stroke-width="1.5"/>
+<text x="1480" y="250" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">1m²</text>
+<!--el:2.-->
+<text x="310" y="378.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">2.</text>
+<!--el:条件 2-->
+<text x="381.2" y="378.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">荷物の床が人の床より広い</text>
+<!--el:絵2 床の大小-->
+<rect x="1380" y="326" width="120" height="68" rx="4" fill="#{cargo}"/>
+<text x="1509.84" y="372" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">&gt;</text>
+<rect x="1560" y="342" width="48" height="36" rx="4" fill="#{people}"/>
+<!--el:3.-->
+<text x="310" y="498.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">3.</text>
+<!--el:条件 3-->
+<text x="381.2" y="498.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">荷物の重さが人の重さより重い</text>
+<!--el:絵3 天秤-->
+<line x1="1500" y1="460" x2="1500" y2="524" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1460" y1="524" x2="1540" y2="524" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1390" y1="474" x2="1610" y2="446" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<!--el:絵3 ブロック-->
+<rect x="1360" y="420" width="72" height="52" rx="4" fill="#{cargo}" stroke="#{text}" stroke-width="1.5"/>
+<rect x="1574" y="414" width="44" height="34" rx="4" fill="#{people}" stroke="#{text}" stroke-width="1.5"/>
+<!--el:55kg-->
+<text y="440" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1641.82">1</tspan><tspan x="1662.4"> </tspan><tspan x="1672.86">人</tspan><tspan x="1701.98"> </tspan><tspan x="1712.44">5</tspan><tspan x="1734.84">5</tspan><tspan x="1757.24">k</tspan><tspan x="1775.99">g</tspan></text>
+<!--el:4.-->
+<text x="310" y="618.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">4.</text>
+<!--el:条件 4-->
+<text x="381.2" y="618.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">出し入れ口が縦横 800mm 以上</text>
+<!--el:絵4 口-->
+<rect x="1380" y="556" width="100" height="88" rx="8" fill="none" stroke="#{text}" stroke-width="2"/>
+<!--el:絵4 800-->
+<line x1="1380" y1="658" x2="1480" y2="658" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1494" y1="556" x2="1494" y2="644" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="610" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1510">8</tspan><tspan x="1532.4">0</tspan><tspan x="1554.8">0</tspan><tspan x="1577.2"> </tspan><tspan x="1587.66">以</tspan><tspan x="1616.78">上</tspan></text>
+<!--el:5.-->
+<text x="310" y="738.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">5.</text>
+<!--el:条件 5-->
+<text x="381.2" y="738.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">人と荷物の間に仕切り</text>
+<!--el:絵5 席と箱-->
+<rect x="1380" y="690" width="48" height="60" rx="4" fill="#{people}"/>
+<rect x="1490" y="690" width="80" height="60" rx="4" fill="#{cargo}"/>
+<!--el:絵5 仕切り-->
+<line x1="1459" y1="670" x2="1459" y2="770" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>'''
+
+[[part]]
+id = "m-weight"
+title = "最大積載量の決め方 (動き。01 場面 9b)"
+kind = "svg"
+svg = '''
+<line x1="440" y1="610" x2="1600" y2="610" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<text x="1286.33" y="660" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">1,500kg より下は省略</text>
+<!--el:上限の線-->
+<line x1="440" y1="139.6" x2="1560" y2="139.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="10 8"/>
+<!--el:上限 2,340kg-->
+<text y="123.6" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="1295.64">上</tspan><tspan x="1333.08">限</tspan><tspan x="1370.52"> </tspan><tspan x="1383.97">2</tspan><tspan x="1412.76">,</tspan><tspan x="1425.37">3</tspan><tspan x="1454.17">4</tspan><tspan x="1482.97">0</tspan><tspan x="1511.77">k</tspan><tspan x="1535.88">g</tspan></text>
+<!--el:この下に収める-->
+<line x1="780" y1="147.6" x2="780" y2="183.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="773.43,171.24 780,183.6 786.57,171.24" fill="none" stroke="#{text}" stroke-width="1.5" stroke-linejoin="miter"/>
+<line x1="800" y1="147.6" x2="800" y2="183.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="793.43,171.24 800,183.6 806.57,171.24" fill="none" stroke="#{text}" stroke-width="1.5" stroke-linejoin="miter"/>
+<line x1="820" y1="147.6" x2="820" y2="183.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="813.43,171.24 820,183.6 826.57,171.24" fill="none" stroke="#{text}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="846" y="175.6" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">この下に</text>
+<text x="846" y="207.6" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">収める</text>
+<!--el:事前の計算-->
+<text x="547.12" y="660" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}" letter-spacing="1.44">事前の計算</text>
+<!--el:左 車両重量-->
+<rect x="520" y="391.6" width="240" height="218.4" rx="0" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<!--el:車両重量 1,890-->
+<text y="510.8" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="776">車</tspan><tspan x="805.12">両</tspan><tspan x="834.24">重</tspan><tspan x="863.36">量</tspan><tspan x="892.48"> </tspan><tspan x="904.76">1</tspan><tspan x="925.34">,</tspan><tspan x="935.14">8</tspan><tspan x="957.54">9</tspan><tspan x="979.94">0</tspan></text>
+<!--el:左 人と荷物-->
+<rect x="520" y="299.2" width="240" height="92.4" rx="0" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text y="355.4" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="776">人</tspan><tspan x="805.12"> </tspan><tspan x="817.4">1</tspan><tspan x="837.98">6</tspan><tspan x="860.38">5</tspan></text>
+<rect x="520" y="159.2" width="240" height="140" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<text y="239.2" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="776">荷</tspan><tspan x="805.12">物</tspan><tspan x="834.24"> </tspan><tspan x="844.7">2</tspan><tspan x="867.1">5</tspan><tspan x="889.5">0</tspan></text>
+<!--el:量ったあと-->
+<text x="1069.64" y="660" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}" letter-spacing="1.44">量ったあと</text>
+<!--el:右 車両重量-->
+<rect x="1040" y="436.4" width="240" height="173.6" rx="0" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<!--el:車両重量 1,810-->
+<text y="533.2" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1296">車</tspan><tspan x="1325.12">両</tspan><tspan x="1354.24">重</tspan><tspan x="1383.36">量</tspan><tspan x="1412.48"> </tspan><tspan x="1424.76">1</tspan><tspan x="1445.34">,</tspan><tspan x="1455.14">8</tspan><tspan x="1479.36">1</tspan><tspan x="1499.94">0</tspan></text>
+<!--el:−80-->
+<text y="424" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="947.68">−</tspan><tspan x="972.32">8</tspan><tspan x="994.72">0</tspan></text>
+<!--el:右 人 165-->
+<rect x="1040" y="344" width="240" height="92.4" rx="0" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text y="400.2" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1296">人</tspan><tspan x="1325.12"> </tspan><tspan x="1337.4">1</tspan><tspan x="1357.98">6</tspan><tspan x="1380.38">5</tspan></text>
+<!--el:空の箱-->
+<rect x="1040" y="163.6" width="240" height="180.4" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<text x="1053.58" y="263.8" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">最大積載量 = ?</text>
+<!--el:車両総重量の札-->
+<text x="440" y="123.6" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">車両総重量 = 車 + 人 + 荷物</text>
+<!--el:出典 53条-->
+<text x="934.46" y="695" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">保安基準 第53条第1項・審査事務規程 7-124 (1)</text>
+<!--el:蛍光ペン 上限-->
+<rect x="1289.67" y="99.6" width="276.33" height="28" rx="2" fill="#{cargo}" opacity="0.45"/>
+<!--el:囲み 1810-->
+<rect x="1032" y="428.4" width="256" height="189.6" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<!--el:365-->
+<line x1="1510" y1="344" x2="1510" y2="139.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1500" y1="344" x2="1520" y2="344" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1500" y1="139.6" x2="1520" y2="139.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="251.8" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1530">3</tspan><tspan x="1552.4">6</tspan><tspan x="1574.8">5</tspan></text>
+<!--el:50kg 刻み-->
+<line x1="1494" y1="344" x2="1510" y2="344" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1494" y1="316" x2="1510" y2="316" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1494" y1="288" x2="1510" y2="288" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1494" y1="260" x2="1510" y2="260" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1494" y1="232" x2="1510" y2="232" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1494" y1="204" x2="1510" y2="204" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1494" y1="176" x2="1510" y2="176" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1494" y1="148" x2="1510" y2="148" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<text x="1530" y="384" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">50kg 刻み</text>
+<!--el:囲み 365-->
+<rect x="1486" y="129.6" width="110" height="224.4" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<!--el:400-->
+<rect x="1040" y="120" width="240" height="224" rx="0" fill="#{alert}" stroke="#{text}" stroke-width="2"/>
+<text y="242" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{bg}"><tspan x="1109.42">4</tspan><tspan x="1131.82">0</tspan><tspan x="1154.22">0</tspan><tspan x="1176.61"> </tspan><tspan x="1187.07">×</tspan></text>
+<!--el:350-->
+<rect x="1040" y="148" width="240" height="196" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<text y="256" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1296">荷</tspan><tspan x="1325.12">物</tspan><tspan x="1354.24"> </tspan><tspan x="1364.7">3</tspan><tspan x="1387.1">5</tspan><tspan x="1409.5">0</tspan></text>
+<!--el:365 → 350kg-->
+<text x="440" y="730" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">365 → 350kg (50kg 刻み)・審査事務規程 5-3-9 (16) ②</text>
+<!--el:括弧-->
+<line x1="1026" y1="610" x2="1026" y2="148" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1026" y1="610" x2="1034" y2="610" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1026" y1="148" x2="1034" y2="148" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<!--el:囲み −80-->
+<rect x="948" y="392" width="72" height="40" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<!--el:+100kg-->
+<text y="296" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}"><tspan x="1296">+</tspan><tspan x="1322.46">1</tspan><tspan x="1343.04">0</tspan><tspan x="1365.44">0</tspan><tspan x="1387.84">k</tspan><tspan x="1406.59">g</tspan></text>
+<!--el:2,325kg-->
+<text y="182" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}"><tspan x="1296">2</tspan><tspan x="1324.8">,</tspan><tspan x="1338.13">3</tspan><tspan x="1366.93">2</tspan><tspan x="1395.73">5</tspan><tspan x="1424.52">k</tspan><tspan x="1449.73">g</tspan></text>
+<!--el:リスト-->
+<rect x="1740" y="140" width="40" height="40" rx="4" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<text x="1708.36" y="170" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">1</text>
+<rect x="1740" y="196" width="40" height="40" rx="4" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<text x="1704.73" y="226" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">2</text>
+<rect x="1740" y="252" width="40" height="40" rx="4" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<text x="1704.73" y="282" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">3</text>
+<rect x="1740" y="308" width="40" height="40" rx="4" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<text x="1704.73" y="338" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">4</text>
+<rect x="1740" y="364" width="40" height="40" rx="4" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<text x="1704.73" y="394" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">5</text>
+<!--el:チェック 1-->
+<polyline points="1748,161 1757,171 1774,149" fill="none" stroke="#{text}" stroke-width="4" stroke-linecap="square"/>
+<!--el:チェック 2-->
+<polyline points="1748,217 1757,227 1774,205" fill="none" stroke="#{text}" stroke-width="4" stroke-linecap="square"/>
+<!--el:チェック 3-->
+<polyline points="1748,273 1757,283 1774,261" fill="none" stroke="#{text}" stroke-width="4" stroke-linecap="square"/>'''
+
+[[part]]
+id = "rear-opening"
+title = "後ろの出し入れ口 (01 場面 11a)"
+kind = "svg"
+svg = '''
+<line x1="430.75" y1="740" x2="1089.25" y2="740" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<rect x="490.75" y="179" width="538.5" height="525" rx="40" fill="#{surface}" stroke="#{text}" stroke-width="3"/>
+<rect x="535.75" y="530" width="66" height="210" rx="20" fill="#{text}"/>
+<rect x="918.25" y="530" width="66" height="210" rx="20" fill="#{text}"/>
+<rect x="565" y="230" width="390" height="330" rx="16" fill="#{bg}" stroke="#{text}" stroke-width="2"/>
+<line x1="565" y1="190" x2="955" y2="190" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="565" y1="180" x2="565" y2="200" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="955" y1="180" x2="955" y2="200" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="174" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="682.54">約</tspan><tspan x="719.98"> </tspan><tspan x="735.77">1</tspan><tspan x="762.22">.</tspan><tspan x="774.83">3</tspan><tspan x="803.63">m</tspan></text>
+<line x1="1015" y1="230" x2="1015" y2="560" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1005" y1="230" x2="1025" y2="230" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="1005" y1="560" x2="1025" y2="560" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="408.77" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="1035">約</tspan><tspan x="1072.44"> </tspan><tspan x="1088.23">1</tspan><tspan x="1114.69">.</tspan><tspan x="1127.29">0</tspan><tspan x="1156.09">〜</tspan><tspan x="1195.87">1</tspan><tspan x="1222.33">.</tspan><tspan x="1234.93">2</tspan><tspan x="1263.73">m</tspan></text>
+<text x="1250" y="300" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{emphasis}" letter-spacing="1.92">800mm を大きく超える</text>
+<text x="1250" y="360" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">測るのは「開いた口」の高さ</text>
+<text x="1250" y="410" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">(荷室の高さではない)</text>
+<text x="490.75" y="790" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">写真からの目安</text>'''
+
+[[part]]
+id = "partition-top"
+title = "仕切り (上から。01 の絵 12)"
+kind = "svg"
+svg = '''
+<rect x="400" y="330" width="946" height="359" rx="48" fill="none" stroke="#{text}" stroke-width="3"/>
+<rect x="1025" y="362" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1025" y="555" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="882.5" y="358" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="675" y="358" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="882.5" y="462" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="462" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="882.5" y="566" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="566" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<line x1="868" y1="457.4" x2="988" y2="457.4" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1376" y1="509.5" x2="1446" y2="509.5" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1433.64,516.07 1446,509.5 1433.64,502.93" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1397" y="485.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>
+<line x1="853.5" y1="461" x2="993.5" y2="461" stroke="#{emphasis}" stroke-width="3" stroke-linecap="butt" stroke-dasharray="8 6"/>
+<text x="581.15" y="749" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">仕切り (ワイヤーネット 約 60×120cm)</text>
+<text x="400" y="290" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">仕切りは席の横の 1 枚だけ</text>'''
+
+[[part]]
+id = "partition-side"
+title = "仕切り (横から。01 の絵 12)"
+kind = "svg"
+svg = '''
+<line x1="460" y1="700" x2="1460" y2="700" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<rect x="560" y="500" width="260" height="60" rx="12" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="780" y="230" width="60" height="330" rx="12" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<line x1="660" y1="560" x2="660" y2="700" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="740" y1="230" x2="1460" y2="230" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="12 8"/>
+<text x="1132.39" y="210" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">積載はこの高さまで</text>
+<rect x="900" y="500" width="160" height="200" rx="6" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<rect x="1080" y="420" width="160" height="280" rx="6" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<rect x="1260" y="540" width="160" height="160" rx="6" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<text x="460" y="160" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">席の後ろは背もたれが仕切りの代わり</text>
+<text x="460" y="210" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">(最大積載量 500kg 以下のとき)</text>'''
+
+[[part]]
+id = "inspection-talk"
+title = "検査官とのやりとり (01 場面 11c)"
+kind = "svg"
+svg = '''
+<rect x="360" y="220" width="560.01" height="106.49" rx="4" fill="#{surface}"/><path d="M416,325.49 L416,354.49 L452,325.49 Z" fill="#{surface}"/>
+<text x="400" y="288.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" opacity="1" letter-spacing="1.92">ボルトで留めていない</text>
+
+<text x="360" y="190" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">検査官</text>
+<rect x="860" y="450" width="557.15" height="106.49" rx="4" fill="#{surface}"/><path d="M916,555.49 L916,584.49 L952,555.49 Z" fill="#{surface}"/>
+<text x="900" y="518.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" opacity="1" letter-spacing="1.92">ボルトも回せば外れる</text>
+
+<text x="860" y="420" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">そう返したら、そのまま通った (レガシィのとき)</text>'''
+
+[[part]]
+id = "bed-exploded"
+title = "ベッドの分解図 (02 の絵 4)"
+kind = "svg"
+svg = '''
+<!--el:枠と脚-->
+<line x1="515.2" y1="562" x2="515.2" y2="664" stroke="#{text}" stroke-width="5" stroke-linecap="butt"/>
+<line x1="880" y1="562" x2="880" y2="664" stroke="#{text}" stroke-width="5" stroke-linecap="butt"/>
+<line x1="1244.8" y1="562" x2="1244.8" y2="664" stroke="#{text}" stroke-width="5" stroke-linecap="butt"/>
+<line x1="500" y1="560" x2="875.44" y2="560" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="509.12" y1="560" x2="429.12" y2="650" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="687.72" y1="560" x2="607.72" y2="650" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="866.32" y1="560" x2="786.32" y2="650" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<rect x="420" y="650" width="375.44" height="14" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="1.5"/>
+<line x1="884.56" y1="560" x2="1260" y2="560" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="893.68" y1="560" x2="813.68" y2="650" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1072.28" y1="560" x2="992.28" y2="650" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1250.88" y1="560" x2="1170.88" y2="650" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<rect x="804.56" y="650" width="375.44" height="14" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="1.5"/>
+<line x1="435.2" y1="664" x2="435.2" y2="754" stroke="#{text}" stroke-width="5" stroke-linecap="butt"/>
+<line x1="800" y1="664" x2="800" y2="754" stroke="#{text}" stroke-width="5" stroke-linecap="butt"/>
+<line x1="1164.8" y1="664" x2="1164.8" y2="754" stroke="#{text}" stroke-width="5" stroke-linecap="butt"/>
+<!--el:コンパネ-->
+<polygon points="500,360 876.2,360 796.2,450 420,450" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="420,450 796.2,450 796.2,462 420,462" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="796.2,450 876.2,360 876.2,372 796.2,462" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="882.2,360 1260,360 1180,450 802.2,450" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="802.2,450 1180,450 1180,462 802.2,462" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1180,450 1260,360 1260,372 1180,462" fill="#{cargo}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<!--el:マット-->
+<polygon points="500,170 1260,170 1180,260 420,260" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="420,260 1180,260 1180,290 420,290" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<polygon points="1180,260 1260,170 1260,200 1180,290" fill="#{textMuted}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<line x1="652" y1="170" x2="572" y2="260" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="572" y1="260" x2="572" y2="290" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="804" y1="170" x2="724" y2="260" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="724" y1="260" x2="724" y2="290" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="956" y1="170" x2="876" y2="260" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="876" y1="260" x2="876" y2="290" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="1108" y1="170" x2="1028" y2="260" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="1028" y1="260" x2="1028" y2="290" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<!--el:段の矢印-->
+<line x1="840" y1="302" x2="840" y2="348" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="833.43,335.64 840,348 846.57,335.64" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<line x1="840" y1="474" x2="840" y2="548" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="833.43,535.64 840,548 846.57,535.64" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>'''
+
+[[part]]
+id = "bed-loading"
+title = "台を載せる (02 の絵 6)"
+kind = "svg"
+svg = '''
+<line x1="679.6" y1="700" x2="1524.5" y2="700" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<path d="M715.3,643.9 L713.6,570.8 L725.5,411 Q732.3,383.8 751,382.1 L1108,390.6 L1252.5,411 L1363,487.5 L1451.4,531.7 Q1488.8,547 1493.9,570.8 L1499,611.6 L1485.4,643.9 L1434.4,643.9 A80.07 80.07 0 1 0 1274.6,643.9 L949.9,643.9 L949.9,643.9 A80.07 80.07 0 1 0 790.1,643.9 Z" fill="#{surface}" stroke="#{text}" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="742.5,485.8 744.2,400.8 895.5,395.7 895.5,484.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="921,484.1 921,394.85 1099.5,395.7 1099.5,484.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1121.6,484.1 1121.6,397.4 1238.9,412.7 1329,484.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="909.1" y1="628.6" x2="909.1" y2="487.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1111.4" y1="628.6" x2="1111.4" y2="487.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1448" y1="550.4" x2="1482" y2="560.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="870" cy="640.5" r="59.5" fill="#{text}"/><circle cx="870" cy="640.5" r="32.3" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<circle cx="1354.5" cy="640.5" r="59.5" fill="#{text}"/><circle cx="1354.5" cy="640.5" r="32.3" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<rect x="250" y="520" width="340" height="40" rx="4" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<line x1="600" y1="540" x2="780" y2="540" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="767.64,546.57 780,540 767.64,533.43" fill="none" stroke="#{text}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="250" y="330" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">1 つずつ後ろのドアから入れ、右側に沿って奥へ</text>'''
+
+[[part]]
+id = "weight-2t"
+title = "2 トンは切れない (01 場面 10)"
+kind = "svg"
+svg = '''
+<rect x="560" y="472" width="260" height="248" rx="0" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text y="608" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="844">車</tspan><tspan x="881.44">両</tspan><tspan x="918.88">重</tspan><tspan x="956.32">量</tspan><tspan x="993.76"> </tspan><tspan x="1009.55">1</tspan><tspan x="1036.01">,</tspan><tspan x="1048.61">8</tspan><tspan x="1079.75">1</tspan><tspan x="1106.21">0</tspan></text>
+<rect x="560" y="340" width="260" height="132" rx="0" fill="#{people}" stroke="#{text}" stroke-width="2"/>
+<text y="418" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="844">人</tspan><tspan x="881.44"> </tspan><tspan x="897.23">1</tspan><tspan x="923.69">6</tspan><tspan x="952.49">5</tspan></text>
+<rect x="560" y="260" width="260" height="80" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<text y="312" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="844">荷</tspan><tspan x="881.44">物</tspan><tspan x="918.88"> </tspan><tspan x="934.67">1</tspan><tspan x="961.13">0</tspan><tspan x="989.93">0</tspan></text>
+<path d="M560,700 l40,-14 l40,14 l40,-14 l40,14 l40,-14 l40,14 l20,-7" fill="none" stroke="#{bg}" stroke-width="4"/>
+<text x="560" y="770" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">1,500kg より下は省略</text>
+<line x1="480" y1="320" x2="1340" y2="320" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="10 8"/>
+<text y="332" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="287.97">2</tspan><tspan x="316.76">,</tspan><tspan x="329.37">0</tspan><tspan x="358.17">0</tspan><tspan x="386.97">0</tspan><tspan x="415.77">k</tspan><tspan x="439.88">g</tspan></text>
+<text y="236" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}"><tspan x="535.76">2</tspan><tspan x="585.67">,</tspan><tspan x="608.09">0</tspan><tspan x="658.01">7</tspan><tspan x="707.93">5</tspan><tspan x="757.84">k</tspan><tspan x="801.37">g</tspan></text>
+<text x="1260" y="300" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">2 トン以下は無理</text>
+<text x="1260" y="360" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">→ 積める重さを大きく取る</text>'''
+
+[[part]]
+id = "ruler-seats"
+title = "乗車定員のものさし (01 の絵 7)"
+kind = "svg"
+svg = '''
+<rect x="304" y="420" width="152" height="120" rx="4" fill="#{surface}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="330.96">1</tspan><tspan x="366.24"> </tspan><tspan x="384.16">人</tspan></text>
+<rect x="464" y="420" width="152" height="120" rx="4" fill="#{surface}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="487.84">2</tspan><tspan x="526.24"> </tspan><tspan x="544.16">人</tspan></text>
+<rect x="624" y="420" width="152" height="120" rx="4" fill="#{surface}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="647.84">3</tspan><tspan x="686.24"> </tspan><tspan x="704.16">人</tspan></text>
+<rect x="784" y="420" width="152" height="120" rx="4" fill="#{people}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="807.84">4</tspan><tspan x="846.24"> </tspan><tspan x="864.16">人</tspan></text>
+<rect x="944" y="420" width="152" height="120" rx="4" fill="#{people}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="967.84">5</tspan><tspan x="1006.24"> </tspan><tspan x="1024.16">人</tspan></text>
+<rect x="1104" y="420" width="152" height="120" rx="4" fill="#{people}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1127.84">6</tspan><tspan x="1166.24"> </tspan><tspan x="1184.16">人</tspan></text>
+<rect x="1264" y="420" width="152" height="120" rx="4" fill="#{people}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1287.84">7</tspan><tspan x="1326.24"> </tspan><tspan x="1344.16">人</tspan></text>
+<rect x="1424" y="420" width="152" height="120" rx="4" fill="#{people}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1447.84">8</tspan><tspan x="1486.24"> </tspan><tspan x="1504.16">人</tspan></text>
+<text x="453.83" y="380" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">トラック</text>
+<text x="1081.12" y="380" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">貨客兼用</text>
+<line x1="780" y1="330" x2="780" y2="570" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>'''
+
+[[part]]
+id = "ruler-tax"
+title = "乗車定員のものさしと税額 (01 の絵 7)"
+kind = "svg"
+svg = '''
+<rect x="304" y="420" width="152" height="120" rx="4" fill="#{surface}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="330.96">1</tspan><tspan x="366.24"> </tspan><tspan x="384.16">人</tspan></text>
+<rect x="464" y="420" width="152" height="120" rx="4" fill="#{surface}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="487.84">2</tspan><tspan x="526.24"> </tspan><tspan x="544.16">人</tspan></text>
+<rect x="624" y="420" width="152" height="120" rx="4" fill="#{surface}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="647.84">3</tspan><tspan x="686.24"> </tspan><tspan x="704.16">人</tspan></text>
+<rect x="784" y="420" width="152" height="120" rx="4" fill="#{people}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="807.84">4</tspan><tspan x="846.24"> </tspan><tspan x="864.16">人</tspan></text>
+<rect x="944" y="420" width="152" height="120" rx="4" fill="#{people}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="967.84">5</tspan><tspan x="1006.24"> </tspan><tspan x="1024.16">人</tspan></text>
+<rect x="1104" y="420" width="152" height="120" rx="4" fill="#{people}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1127.84">6</tspan><tspan x="1166.24"> </tspan><tspan x="1184.16">人</tspan></text>
+<rect x="1264" y="420" width="152" height="120" rx="4" fill="#{people}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1287.84">7</tspan><tspan x="1326.24"> </tspan><tspan x="1344.16">人</tspan></text>
+<rect x="1424" y="420" width="152" height="120" rx="4" fill="#{people}"/>
+<text y="500" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}"><tspan x="1447.84">8</tspan><tspan x="1486.24"> </tspan><tspan x="1504.16">人</tspan></text>
+<text x="453.83" y="380" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">トラック</text>
+<text x="1081.12" y="380" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">貨客兼用</text>
+<line x1="780" y1="330" x2="780" y2="570" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<text y="650" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="385.65">8</tspan><tspan x="435.57">,</tspan><tspan x="457.98">0</tspan><tspan x="507.9">0</tspan><tspan x="557.82">0</tspan><tspan x="607.73"> </tspan><tspan x="630.35">円</tspan></text>
+<text y="650" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}"><tspan x="1004.85">1</tspan><tspan x="1050.61">6</tspan><tspan x="1100.53">,</tspan><tspan x="1122.94">0</tspan><tspan x="1172.86">0</tspan><tspan x="1222.78">0</tspan><tspan x="1272.69"> </tspan><tspan x="1295.31">円</tspan></text>
+<text x="673.08" y="720" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">自動車税 (1 年)</text>'''
+
+[[part]]
+id = "per-person"
+title = "人数で変わるのは自動車税だけ (01 場面 13)"
+kind = "svg"
+svg = '''
+<rect x="374.08" y="220" width="211.84" height="96" rx="4" fill="#{surface}"/>
+<text x="406.08" y="286.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">重量税</text>
+<text x="314.4" y="360" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">車両総重量で決まる</text>
+<text x="351.48" y="420" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">人数では変わらない</text>
+<rect x="854.08" y="220" width="211.84" height="96" rx="4" fill="#{surface}"/>
+<text x="886.08" y="286.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">自賠責</text>
+<text x="850.56" y="360" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">用途で決まる</text>
+<text x="831.48" y="420" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">人数では変わらない</text>
+<rect x="1359.04" y="220" width="161.92" height="96" rx="4" fill="#{surface}"/>
+<text x="1391.04" y="286.36" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" letter-spacing="1.92">高速</text>
+<text x="1278.1" y="360" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">1 ナンバーかどうか</text>
+<text x="1311.48" y="420" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">人数では変わらない</text>
+<rect x="620.96" y="540" width="678.09" height="96" rx="4" fill="#{surface}"/>
+<text x="652.96" y="606.36" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{emphasis}" letter-spacing="1.92">人数で変わるのは 自動車税</text>'''
+
+[[part]]
+id = "calendar-yearly"
+title = "車検が毎年 (01 場面 16)"
+kind = "svg"
+svg = '''
+<rect x="300" y="220" width="280" height="300" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="300" y="220" width="280" height="60" rx="4" fill="#{text}"/>
+<text y="262" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{bg}"><tspan x="383.12">2</tspan><tspan x="411.92">0</tspan><tspan x="440.72">2</tspan><tspan x="469.52">6</tspan></text>
+<circle cx="440" cy="400" r="60" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<text x="403.28" y="414" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">車検</text>
+<rect x="640" y="220" width="280" height="300" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="640" y="220" width="280" height="60" rx="4" fill="#{text}"/>
+<text y="262" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{bg}"><tspan x="723.12">2</tspan><tspan x="751.92">0</tspan><tspan x="780.72">2</tspan><tspan x="809.52">7</tspan></text>
+<circle cx="780" cy="400" r="60" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<text x="743.28" y="414" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">車検</text>
+<rect x="980" y="220" width="280" height="300" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="980" y="220" width="280" height="60" rx="4" fill="#{text}"/>
+<text y="262" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{bg}"><tspan x="1063.12">2</tspan><tspan x="1091.92">0</tspan><tspan x="1120.72">2</tspan><tspan x="1149.52">8</tspan></text>
+<circle cx="1120" cy="400" r="60" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<text x="1083.28" y="414" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">車検</text>
+<rect x="1320" y="220" width="280" height="300" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="1320" y="220" width="280" height="60" rx="4" fill="#{text}"/>
+<text y="262" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{bg}"><tspan x="1403.12">2</tspan><tspan x="1431.92">0</tspan><tspan x="1460.72">2</tspan><tspan x="1489.52">9</tspan></text>
+<circle cx="1460" cy="400" r="60" fill="none" stroke="#{emphasis}" stroke-width="3"/>
+<text x="1423.28" y="414" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{emphasis}" letter-spacing="1.44">車検</text>
+<text y="640" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}"><tspan x="300">持</tspan><tspan x="349.92">込</tspan><tspan x="399.84">の</tspan><tspan x="449.76">手</tspan><tspan x="499.68">数</tspan><tspan x="549.6">料</tspan><tspan x="599.52"> </tspan><tspan x="620.57">1</tspan><tspan x="655.85"> </tspan><tspan x="673.78">回</tspan><tspan x="723.7"> </tspan><tspan x="741.63">2</tspan><tspan x="780.02">,</tspan><tspan x="797.79">6</tspan><tspan x="836.19">0</tspan><tspan x="874.59">0</tspan><tspan x="912.99"> </tspan><tspan x="930.91">円</tspan></text>
+<text y="700" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}"><tspan x="300">(</tspan><tspan x="314.85">2</tspan><tspan x="337.25">0</tspan><tspan x="359.65">2</tspan><tspan x="382.05">6</tspan><tspan x="404.45"> </tspan><tspan x="414.9">年</tspan><tspan x="444.02"> </tspan><tspan x="454.49">4</tspan><tspan x="476.88"> </tspan><tspan x="487.34">月</tspan><tspan x="516.46">か</tspan><tspan x="545.31">ら</tspan><tspan x="572.18">。</tspan><tspan x="590.11">前</tspan><tspan x="619.23">は</tspan><tspan x="648.07"> </tspan><tspan x="658.54">2</tspan><tspan x="680.93">,</tspan><tspan x="690.74">3</tspan><tspan x="713.14">0</tspan><tspan x="735.54">0</tspan><tspan x="757.93"> </tspan><tspan x="768.39">円</tspan><tspan x="797.51">)</tspan></text>'''
+
+[[part]]
+id = "todoroku-screen"
+title = "トドロクの重量分布計算書 (01 の絵 11)"
+kind = "svg"
+svg = '''
+<rect x="360" y="150" width="1200" height="580" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<rect x="360" y="150" width="1200" height="64" rx="4" fill="#{bg}" stroke="#{text}" stroke-width="1.5"/>
+<text x="392" y="194" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">tk.doany.io/tools/weight</text>
+<text x="420" y="290" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">重量分布計算書</text>
+<text x="420" y="390" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">前軸の重さ</text>
+<rect x="660" y="350" width="260" height="56" rx="4" fill="#{bg}" stroke="#{textMuted}" stroke-width="2"/>
+<text y="390" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="712.86">1</tspan><tspan x="739.32">,</tspan><tspan x="754.26">1</tspan><tspan x="780.73">4</tspan><tspan x="809.53">0</tspan><tspan x="838.32"> </tspan><tspan x="851.77">k</tspan><tspan x="875.88">g</tspan></text>
+<text x="420" y="464" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">後軸の重さ</text>
+<rect x="660" y="424" width="260" height="56" rx="4" fill="#{bg}" stroke="#{textMuted}" stroke-width="2"/>
+<text y="464" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="712.86">1</tspan><tspan x="739.32">,</tspan><tspan x="754.26">1</tspan><tspan x="780.73">8</tspan><tspan x="809.53">5</tspan><tspan x="838.32"> </tspan><tspan x="851.77">k</tspan><tspan x="875.88">g</tspan></text>
+<text x="420" y="538" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">座席の位置</text>
+<rect x="660" y="498" width="260" height="56" rx="4" fill="#{bg}" stroke="#{textMuted}" stroke-width="2"/>
+<text y="538" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="733.43">2</tspan><tspan x="762.23"> </tspan><tspan x="775.67">列</tspan><tspan x="813.11">目</tspan><tspan x="850.55"> </tspan><tspan x="864">左</tspan></text>
+<text x="420" y="612" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">最大の総重量</text>
+<rect x="660" y="572" width="260" height="56" rx="4" fill="#{bg}" stroke="#{textMuted}" stroke-width="2"/>
+<text y="612" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="710.52">2</tspan><tspan x="739.32">,</tspan><tspan x="751.93">3</tspan><tspan x="780.73">4</tspan><tspan x="809.53">0</tspan><tspan x="838.32"> </tspan><tspan x="851.77">k</tspan><tspan x="875.88">g</tspan></text>
+<line x1="980" y1="480" x2="1060" y2="480" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1047.64,486.57 1060,480 1047.64,473.43" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1100" y="410" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">判定 (前輪荷重割合など)</text>
+<text x="1100" y="470" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{text}" letter-spacing="1.28">OK</text>
+<text x="1100" y="550" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">積める重さの上限</text>
+<text y="610" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}"><tspan x="1100.01">3</tspan><tspan x="1149.93">5</tspan><tspan x="1199.85">0</tspan><tspan x="1249.76"> </tspan><tspan x="1272.38">k</tspan><tspan x="1315.91">g</tspan></text>
+<text x="420" y="690" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">判定までは無料 (ログインして使う)</text>'''
+
+[[part]]
+id = "bed-top"
+title = "上から見たベッド (02 の絵 7)"
+kind = "svg"
+svg = '''
+<rect x="400" y="300" width="946" height="359" rx="48.00000000000001" fill="none" stroke="#{text}" stroke-width="3"/>
+<line x1="1376" y1="479.5" x2="1446" y2="479.5" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1433.64,486.07 1446,479.5 1433.64,472.93" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1397" y="455.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>
+<polygon points="1206,320 882.5,320 882.5,428 973.5,428 973.5,639 1206,639" fill="#{people}" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.8"/>
+<polygon points="882.5,320 456,320 456,639 973.5,639 973.5,428 882.5,428" fill="#{cargo}" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.8"/>
+<rect x="1025" y="332" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1025" y="525" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="882.5" y="328" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="882.5" y="432" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="882.5" y="536" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="328" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="432" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="536" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="526" y="596" width="140" height="43" rx="4" fill="#{surface}" stroke="#{textMuted}" stroke-width="1.5"/>
+<circle cx="530.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="539.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="548.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="557.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="566.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="575.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="584.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="593.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="602.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="611.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="620.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="629.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="638.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="647.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="656.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="665.5" cy="600.5" r="2" fill="#{textMuted}"/>
+<circle cx="530.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="539.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="548.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="557.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="566.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="575.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="584.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="593.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="602.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="611.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="620.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="629.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="638.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="647.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="656.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="665.5" cy="609.5" r="2" fill="#{textMuted}"/>
+<circle cx="530.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="539.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="548.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="557.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="566.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="575.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="584.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="593.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="602.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="611.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="620.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="629.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="638.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="647.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="656.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="665.5" cy="618.5" r="2" fill="#{textMuted}"/>
+<circle cx="530.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="539.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="548.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="557.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="566.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="575.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="584.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="593.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="602.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="611.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="620.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="629.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="638.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="647.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="656.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="665.5" cy="627.5" r="2" fill="#{textMuted}"/>
+<circle cx="530.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="539.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="548.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="557.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="566.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="575.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="584.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="593.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="602.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="611.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="620.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="629.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="638.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="647.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="656.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<circle cx="665.5" cy="636.5" r="2" fill="#{textMuted}"/>
+<line x1="594" y1="486" x2="601" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="594" y1="500" x2="615" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="594" y1="514" x2="629" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="594" y1="528" x2="643" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="594" y1="542" x2="657" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="594" y1="556" x2="671" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="594" y1="570" x2="685" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="594" y1="584" x2="699" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="594" y1="598" x2="713" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="594" y1="612" x2="727" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="594" y1="626" x2="741" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="595" y1="639" x2="755" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="609" y1="639" x2="769" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="623" y1="639" x2="783" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="637" y1="639" x2="797" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="651" y1="639" x2="811" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="665" y1="639" x2="825" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="679" y1="639" x2="839" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="693" y1="639" x2="853" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="707" y1="639" x2="867" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="721" y1="639" x2="881" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="735" y1="639" x2="895" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="749" y1="639" x2="909" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="763" y1="639" x2="923" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="777" y1="639" x2="937" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="791" y1="639" x2="951" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="805" y1="639" x2="965" y2="479" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="819" y1="639" x2="974" y2="484" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="833" y1="639" x2="974" y2="498" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="847" y1="639" x2="974" y2="512" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="861" y1="639" x2="974" y2="526" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="875" y1="639" x2="974" y2="540" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="889" y1="639" x2="974" y2="554" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="903" y1="639" x2="974" y2="568" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="917" y1="639" x2="974" y2="582" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="931" y1="639" x2="974" y2="596" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="945" y1="639" x2="974" y2="610" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="959" y1="639" x2="974" y2="624" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<line x1="973" y1="639" x2="974" y2="638" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" opacity="0.6"/>
+<rect x="594" y="479" width="380" height="160" rx="4" fill="none" stroke="#{text}" stroke-width="3"/>
+<line x1="784" y1="479" x2="784" y2="639" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="689.72" y="608" font-family="BIZ UDPGothic" font-weight="700" font-size="36" fill="#{text}" letter-spacing="1.44">ベッド (台)</text>
+<rect x="456" y="328" width="418.5" height="95" rx="4" fill="none" stroke="#{text}" stroke-width="2" stroke-dasharray="12 8"/>
+<text x="624.51" y="385.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">台なし</text>
+<line x1="853.5" y1="431" x2="993.5" y2="431" stroke="#{text}" stroke-width="3" stroke-linecap="butt" stroke-dasharray="8 6"/>
+<text x="576.74" y="715" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">固定しない (載せるだけ)</text>'''
+
+[[part]]
+id = "material-dobuchi"
+title = "材料: 胴縁の断面 (02 の絵 3)"
+kind = "svg"
+svg = '''
+<rect x="760" y="300" width="150" height="200" rx="18" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<line x1="760" y1="270" x2="910" y2="270" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="760" y1="260" x2="760" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="910" y1="260" x2="910" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="254" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="806.92">3</tspan><tspan x="835.72">0</tspan></text>
+<line x1="950" y1="300" x2="950" y2="500" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="940" y1="300" x2="960" y2="300" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="940" y1="500" x2="960" y2="500" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="413.77" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="970">4</tspan><tspan x="998.8">0</tspan></text>
+<text x="681.21" y="600" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">胴縁 (角を落とす)</text>'''
+
+[[part]]
+id = "material-panel"
+title = "材料: コンパネ 3×6 (02 の絵 3)"
+kind = "svg"
+svg = '''
+<rect x="560" y="300" width="546" height="273" rx="2" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<line x1="560" y1="270" x2="1106" y2="270" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="560" y1="260" x2="560" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="1106" y1="260" x2="1106" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="254" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="735.2">約</tspan><tspan x="772.64"> </tspan><tspan x="788.42">1</tspan><tspan x="814.89">8</tspan><tspan x="843.69">0</tspan><tspan x="872.48">c</tspan><tspan x="896.97">m</tspan></text>
+<line x1="530" y1="300" x2="530" y2="573" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="520" y1="300" x2="540" y2="300" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="520" y1="573" x2="540" y2="573" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="450.27" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="343.19">約</tspan><tspan x="380.63"> </tspan><tspan x="394.08">9</tspan><tspan x="422.88">0</tspan><tspan x="451.68">c</tspan><tspan x="476.16">m</tspan></text>
+<text x="598.34" y="643" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">JAS コンパネ 3×6 を 1 枚</text>'''
+
+[[part]]
+id = "material-mat"
+title = "材料: 5 つ折りのマット (02 の絵 3)"
+kind = "svg"
+svg = '''
+<rect x="660" y="340" width="120" height="160" rx="0" fill="#{textMuted}" opacity="0.5"/>
+<rect x="660" y="340" width="120" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="1"/>
+<rect x="780" y="340" width="120" height="160" rx="0" fill="#{textMuted}" opacity="0.5"/>
+<rect x="780" y="340" width="120" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="1"/>
+<rect x="900" y="340" width="120" height="160" rx="0" fill="#{textMuted}" opacity="0.5"/>
+<rect x="900" y="340" width="120" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="1"/>
+<rect x="1020" y="340" width="120" height="160" rx="0" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1020" y="340" width="120" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="1"/>
+<rect x="1140" y="340" width="120" height="160" rx="0" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1140" y="340" width="120" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="1"/>
+<text x="819.55" y="580" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">5 つ折りのマット</text>'''
+
+[[part]]
+id = "material-all"
+title = "材料を並べる (02 の絵 3)"
+kind = "svg"
+svg = '''
+<rect x="260" y="300" width="150" height="200" rx="18" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<line x1="260" y1="270" x2="410" y2="270" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="260" y1="260" x2="260" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="410" y1="260" x2="410" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="254" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="306.92">3</tspan><tspan x="335.72">0</tspan></text>
+<line x1="450" y1="300" x2="450" y2="500" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="440" y1="300" x2="460" y2="300" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="440" y1="500" x2="460" y2="500" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="413.77" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="470">4</tspan><tspan x="498.8">0</tspan></text>
+<text x="181.21" y="600" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">胴縁 (角を落とす)</text>
+<rect x="780" y="300" width="546" height="273" rx="2" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<line x1="780" y1="270" x2="1326" y2="270" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="780" y1="260" x2="780" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="1326" y1="260" x2="1326" y2="280" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="254" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="955.2">約</tspan><tspan x="992.64"> </tspan><tspan x="1008.42">1</tspan><tspan x="1034.89">8</tspan><tspan x="1063.69">0</tspan><tspan x="1092.48">c</tspan><tspan x="1116.97">m</tspan></text>
+<line x1="750" y1="300" x2="750" y2="573" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="740" y1="300" x2="760" y2="300" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="740" y1="573" x2="760" y2="573" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="450.27" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="563.19">約</tspan><tspan x="600.63"> </tspan><tspan x="614.08">9</tspan><tspan x="642.88">0</tspan><tspan x="671.68">c</tspan><tspan x="696.16">m</tspan></text>
+<text x="818.34" y="643" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">JAS コンパネ 3×6 を 1 枚</text>
+<rect x="1400" y="340" width="64" height="160" rx="0" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1400" y="340" width="64" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="1"/>
+<rect x="1464" y="340" width="64" height="160" rx="0" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1464" y="340" width="64" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="1"/>
+<rect x="1528" y="340" width="64" height="160" rx="0" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1528" y="340" width="64" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="1"/>
+<rect x="1592" y="340" width="64" height="160" rx="0" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1592" y="340" width="64" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="1"/>
+<rect x="1656" y="340" width="64" height="160" rx="0" fill="#{textMuted}" opacity="0.5"/>
+<rect x="1656" y="340" width="64" height="160" rx="0" fill="none" stroke="#{text}" stroke-width="1"/>
+<text x="1419.55" y="580" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">5 つ折りのマット</text>'''
+
+[[part]]
+id = "cargo-dims"
+title = "荷室の右側の寸法 (02 の絵 2)"
+kind = "svg"
+svg = '''
+<line x1="380" y1="640" x2="1338" y2="640" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<rect x="420" y="454" width="798" height="18" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="1.5"/>
+<path d="M1092,640 A147 147 0 0 1 1386,640" fill="none" stroke="#{textMuted}" stroke-width="2"/>
+<rect x="436.8" y="472" width="12" height="168" rx="0" fill="#{text}"/>
+<rect x="798" y="472" width="12" height="168" rx="0" fill="#{text}"/>
+<rect x="1134" y="472" width="12" height="168" rx="0" fill="#{text}"/>
+<rect x="546" y="493" width="126" height="147" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<text x="578.21" y="572.8" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{text}" letter-spacing="1.12">20L</text>
+<line x1="609" y1="474" x2="609" y2="491" stroke="#{text}" stroke-width="2" stroke-linecap="butt" stroke-dasharray="4 4"/>
+<line x1="380" y1="472" x2="380" y2="640" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="370" y1="472" x2="390" y2="472" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="370" y1="640" x2="390" y2="640" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="569.77" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="193.19">約</tspan><tspan x="230.63"> </tspan><tspan x="244.08">4</tspan><tspan x="272.88">0</tspan><tspan x="301.68">c</tspan><tspan x="326.16">m</tspan></text>
+<text x="1160.46" y="690" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">タイヤハウス</text>
+<text x="420" y="740" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">数字は写真からの目安</text>'''
+
+[[part]]
+id = "panel-cut"
+title = "コンパネの切り方 (02 の絵 5)"
+kind = "svg"
+svg = '''
+<rect x="500" y="200" width="910" height="455" rx="2" fill="#{cargo}" stroke="#{text}" stroke-width="2"/>
+<line x1="955" y1="180" x2="955" y2="675" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="14 10"/>
+<line x1="480" y1="600" x2="1430" y2="600" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="14 10"/>
+<rect x="500" y="600" width="910" height="55" rx="0" fill="#{bg}" opacity="0.6"/>
+<text x="703.5" y="400" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">前</text>
+<text x="1134.25" y="400" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">後ろ</text>
+<line x1="460" y1="200" x2="460" y2="655" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="450" y1="200" x2="470" y2="200" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="450" y1="655" x2="470" y2="655" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="441.27" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="147.43">元</tspan><tspan x="184.87">の</tspan><tspan x="222.31">幅</tspan><tspan x="259.75"> </tspan><tspan x="273.19">約</tspan><tspan x="310.63"> </tspan><tspan x="324.08">9</tspan><tspan x="352.88">0</tspan><tspan x="381.68">c</tspan><tspan x="406.16">m</tspan></text>
+<line x1="1450" y1="200" x2="1450" y2="600" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1440" y1="200" x2="1460" y2="200" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="1440" y1="600" x2="1460" y2="600" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="413.77" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="1470">約</tspan><tspan x="1507.44"> </tspan><tspan x="1520.89">8</tspan><tspan x="1549.69">0</tspan><tspan x="1578.49">c</tspan><tspan x="1602.97">m</tspan></text>
+<text x="500" y="725" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">3×6 (約 90×180cm) を 1 枚。切る線は点線・数字は写真からの目安</text>'''
+
+[[part]]
+id = "bed-section"
+title = "寝たときの断面 (02 の絵 8)"
+kind = "svg"
+svg = '''
+<line x1="360" y1="700" x2="1240" y2="700" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<line x1="360" y1="154" x2="1240" y2="154" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<rect x="400" y="514" width="798" height="18" rx="0" fill="#{cargo}" stroke="#{text}" stroke-width="1.5"/>
+<rect x="408.4" y="501.4" width="777" height="12.6" rx="4" fill="#{textMuted}" opacity="0.5"/>
+<line x1="563.8" y1="501.4" x2="563.8" y2="514" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="719.2" y1="501.4" x2="719.2" y2="514" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="874.6" y1="501.4" x2="874.6" y2="514" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<line x1="1030" y1="501.4" x2="1030" y2="514" stroke="#{text}" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="450.4" cy="451.4" r="40" fill="#{textMuted}"/>
+<rect x="509.2" y="431.4" width="630" height="50" rx="25" fill="#{textMuted}"/>
+<line x1="408.4" y1="371.4" x2="1185.4" y2="371.4" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="408.4" y1="361.4" x2="408.4" y2="381.4" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="1185.4" y1="361.4" x2="1185.4" y2="381.4" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="355.4" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="699.1">約</tspan><tspan x="736.54"> </tspan><tspan x="752.32">1</tspan><tspan x="778.79">8</tspan><tspan x="807.59">5</tspan><tspan x="836.38">c</tspan><tspan x="860.87">m</tspan></text>
+<line x1="1219" y1="154" x2="1219" y2="514" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="1209" y1="154" x2="1229" y2="154" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="1209" y1="514" x2="1229" y2="514" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="347.77" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="1239">座</tspan><tspan x="1276.44">れ</tspan><tspan x="1313.16">る</tspan><tspan x="1349.16">く</tspan><tspan x="1381.2">ら</tspan><tspan x="1415.76">い</tspan><tspan x="1453.2">の</tspan><tspan x="1490.64">空</tspan><tspan x="1528.08">き</tspan></text>
+<text x="400" y="760" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">1 人用・足をまっすぐ伸ばせる</text>'''
+
+[[part]]
+id = "chart"
+title = "グラフの枠 (高速の損益分岐)"
+kind = "chart"
+x_max = 8000
+x_step = 2000
+x_unit = "1 年の高速の距離 (km)"
+y_max = 60000
+y_step = 20000
+y_unit = "高くなる額 (円)"
+series = [{ label = "休日", per_x = 15.2, color = "text" }, { label = "平日", per_x = 6.1, color = "people" }]
+threshold = [35425, "安くなる額 35,425"]
+
+[[part]]
+id = "bar-compare"
+title = "棒で比べる"
+kind = "bars"
+bars = [{ label = "荷物の床", value = 2.6, unit = "m²", color = "cargo" }, { label = "人の床", value = 0.36, unit = "m²", color = "people" }]
+note = "約 7 倍"
+
+[[part]]
+id = "flow"
+title = "流れの図 (手続き)"
+kind = "flow"
+steps = ["座席を外す", "事前の書類審査", "予約", "構造等変更検査", "変更登録"]
+crossed = [1]
+active = 3
+
+[[part]]
+id = "floor-plan"
+title = "床の色分け (上から)"
+kind = "svg"
+svg = '''
+<rect x="368.75" y="300" width="1182.5" height="448.75" rx="48" fill="none" stroke="#{text}" stroke-width="3"/>
+<rect x="463.75" y="362" width="500" height="325" rx="4" fill="#{cargo}"/>
+<rect x="971.88" y="340" width="176.25" height="127.5" rx="4" fill="#{people}"/>
+<rect x="1150" y="340" width="113.75" height="127.5" rx="4" fill="#{textMuted}" opacity="0.35"/>
+<rect x="1150" y="581.25" width="113.75" height="127.5" rx="4" fill="#{textMuted}" opacity="0.35"/>
+<rect x="971.88" y="340" width="113.75" height="127.5" rx="4" fill="none" stroke="#{text}" stroke-width="1.5"/>
+<line x1="967.88" y1="477.5" x2="1152.13" y2="477.5" stroke="#{text}" stroke-width="3" stroke-linecap="butt" stroke-dasharray="6 5"/>
+<text x="1045.57" y="517.5" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">仕切り</text>
+<text y="536.5" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{onCargo}"><tspan x="628.32">2</tspan><tspan x="678.23">.</tspan><tspan x="700.64">6</tspan><tspan x="750.56">0</tspan></text>
+<text x="687.47" y="580.5" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{onCargo}" letter-spacing="1.44">m²</text>
+<text y="268" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="977.5">0</tspan><tspan x="1006.3">.</tspan><tspan x="1018.9">3</tspan><tspan x="1047.7">6</tspan><tspan x="1076.5"> </tspan><tspan x="1089.95">m</tspan><tspan x="1125.22">²</tspan></text>
+<line x1="1060" y1="280" x2="1060" y2="336" stroke="#{people}" stroke-width="1" stroke-linecap="butt"/>
+<text x="1134.33" y="804.75" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">数えない</text>
+<line x1="463.75" y1="820.75" x2="963.75" y2="820.75" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="463.75" y1="810.75" x2="463.75" y2="830.75" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="963.75" y1="810.75" x2="963.75" y2="830.75" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="804.75" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="650.57">2</tspan><tspan x="679.37">,</tspan><tspan x="691.98">0</tspan><tspan x="720.78">0</tspan><tspan x="749.58">0</tspan></text>
+<line x1="328.75" y1="362" x2="328.75" y2="687" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="318.75" y1="362" x2="338.75" y2="362" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/><line x1="318.75" y1="687" x2="338.75" y2="687" stroke="#{text}" stroke-width="1.5" stroke-linecap="butt"/>
+<text y="538.27" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}"><tspan x="184.73">1</tspan><tspan x="211.19">,</tspan><tspan x="223.79">3</tspan><tspan x="252.59">0</tspan><tspan x="281.39">0</tspan></text>
+<line x1="1591.25" y1="524.38" x2="1661.25" y2="524.38" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1648.89,530.95 1661.25,524.38 1648.89,517.8" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1612.25" y="500.38" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>'''
+
+[[part]]
+id = "hook-compare"
+title = "冒頭 3 段目 損 (税+自賠責と高速)"
+kind = "svg"
+svg = '''
+<line x1="240" y1="640" x2="1680" y2="640" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="240" y1="640" x2="240" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="360" y1="640" x2="360" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="480" y1="640" x2="480" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="600" y1="640" x2="600" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="720" y1="640" x2="720" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="840" y1="640" x2="840" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="960" y1="640" x2="960" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1080" y1="640" x2="1080" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1200" y1="640" x2="1200" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1320" y1="640" x2="1320" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1440" y1="640" x2="1440" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1560" y1="640" x2="1560" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1680" y1="640" x2="1680" y2="656" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<text x="510" y="300" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">税+自賠責</text>
+<text x="310.61" y="486.42" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{textMuted}" letter-spacing="1.92">年 約</text>
+<text y="486.42" font-family="BIZ UDPGothic" font-weight="700" font-size="160" fill="#{emphasis}"><tspan x="438.47">3</tspan><tspan x="560.06">.</tspan><tspan x="612.89">5</tspan></text>
+<text x="746.47" y="486.42" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">万円安く</text>
+<rect x="590" y="630" width="20" height="20" rx="10" fill="#{emphasis}"/>
+<text x="1283.28" y="300" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">高速</text>
+<text x="1117.99" y="486.42" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{textMuted}" letter-spacing="1.92">約</text>
+<text y="486.42" font-family="BIZ UDPGothic" font-weight="700" font-size="160" fill="#{text}"><tspan x="1188.4">1</tspan><tspan x="1299.59">.</tspan><tspan x="1352.43">2</tspan></text>
+<text x="1486.01" y="486.42" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">倍</text>
+<rect x="1310" y="630" width="20" height="20" rx="10" fill="#{text}"/>
+<line x1="960" y1="576" x2="960" y2="664" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt" stroke-dasharray="8 8"/>
+<text x="890.07" y="556" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{text}" letter-spacing="1.44">境目は?</text>'''
+
+[[part]]
+id = "hook-gain"
+title = "冒頭 1 段目 得 (横の線画とナンバー枠・税金)"
+kind = "svg"
+svg = '''
+<line x1="129.6" y1="720" x2="974.5" y2="720" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<path d="M165.3,663.9 L163.6,590.8 L175.5,431 Q182.3,403.8 201,402.1 L558,410.6 L702.5,431 L813,507.5 L901.4,551.7 Q938.8,567 943.9,590.8 L949,631.6 L935.4,663.9 L884.4,663.9 A80.07 80.07 0 1 0 724.6,663.9 L399.9,663.9 L399.9,663.9 A80.07 80.07 0 1 0 240.1,663.9 Z" fill="#{surface}" stroke="#{text}" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="192.5,505.8 194.2,420.8 345.5,415.7 345.5,504.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="371,504.1 371,414.85 549.5,415.7 549.5,504.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="571.6,504.1 571.6,417.4 688.9,432.7 779,504.1" fill="#{bg}" stroke="#{text}" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="359.1" y1="648.6" x2="359.1" y2="507.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="561.4" y1="648.6" x2="561.4" y2="507.5" stroke="#{text}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="898" y1="570.4" x2="932" y2="580.6" stroke="#{text}" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="320" cy="660.5" r="59.5" fill="#{text}"/><circle cx="320" cy="660.5" r="32.3" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<circle cx="804.5" cy="660.5" r="59.5" fill="#{text}"/><circle cx="804.5" cy="660.5" r="32.3" fill="#{surface}" stroke="#{text}" stroke-width="1.5"/>
+<rect x="1040" y="170" width="478.5" height="239.25" rx="14.5" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text x="1116.9" y="241.77" font-family="BIZ UDPGothic" font-weight="400" font-size="45.4575" fill="#{text}" letter-spacing="1.82">袖ヶ浦</text>
+<text x="1083.07" y="366.19" font-family="BIZ UDPGothic" font-weight="400" font-size="47.85" fill="#{text}" letter-spacing="1.91">せ</text>
+<text y="380.54" font-family="BIZ UDPGothic" font-weight="700" font-size="119.625" fill="#{text}"><tspan x="1168.99">1</tspan><tspan x="1252.13"> </tspan><tspan x="1292.03">7</tspan><tspan x="1382.95">0</tspan></text>
+<text y="241.77" font-family="BIZ UDPGothic" font-weight="700" font-size="45.4575" fill="#{emphasis}"><tspan x="1282.21">1</tspan><tspan x="1315.62">0</tspan><tspan x="1351.99">0</tspan></text>
+<text x="1040" y="530" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{emphasis}" letter-spacing="1.92">税金</text>
+<text x="1040" y="626" font-family="BIZ UDPGothic" font-weight="700" font-size="84" fill="#{emphasis}" letter-spacing="1.68">年</text>
+<text y="626" font-family="BIZ UDPGothic" font-weight="700" font-size="84" fill="#{emphasis}"><tspan x="1124.01">4</tspan></text>
+<text x="1187.84" y="626" font-family="BIZ UDPGothic" font-weight="700" font-size="84" fill="#{emphasis}" letter-spacing="1.68">万円以上安く</text>
+<text x="1040" y="700" font-family="BIZ UDPGothic" font-weight="400" font-size="36" fill="#{textMuted}" letter-spacing="1.44">税+自賠責 年 約3.5万円安く</text>'''
+
+[[part]]
+id = "hook-seats"
+title = "冒頭 2 段目 意外さ (3 席と吹き出し)"
+kind = "svg"
+svg = '''
+<rect x="400" y="400" width="946" height="359" rx="48" fill="none" stroke="#{text}" stroke-width="3"/>
+<rect x="1025" y="432" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="1025" y="625" width="91" height="102" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="882.5" y="428" width="91" height="95" rx="4" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<rect x="675" y="428" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="882.5" y="532" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="532" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="882.5" y="636" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<rect x="675" y="636" width="91" height="95" rx="4" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-dasharray="10 8"/>
+<line x1="868" y1="527.4" x2="988" y2="527.4" stroke="#{textMuted}" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1376" y1="579.5" x2="1446" y2="579.5" stroke="#{textMuted}" stroke-width="1.5" stroke-linecap="butt"/><polyline points="1433.64,586.07 1446,579.5 1433.64,572.93" fill="none" stroke="#{textMuted}" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1397" y="555.5" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{textMuted}" letter-spacing="1.12">前</text>
+<rect x="400" y="170" width="650.24" height="106.49" rx="4" fill="#{surface}"/><path d="M456,275.49 L456,304.49 L492,275.49 Z" fill="#{surface}"/>
+<text x="440" y="238.73" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{text}" opacity="0.35" letter-spacing="1.92">2人乗りやないとあかん？</text>
+<line x1="434" y1="224.04" x2="1016.24" y2="224.04" stroke="#{text}" stroke-width="3" stroke-linecap="butt"/>
+<text x="1080" y="250" font-family="BIZ UDPGothic" font-weight="700" font-size="64" fill="#{emphasis}" letter-spacing="1.28">3人乗りで通った</text>'''
+
+[[part]]
+id = "hook-topics"
+title = "冒頭 4 段目 分かること (4 つの札)"
+kind = "svg"
+svg = '''
+<rect x="428.32" y="400" width="185.92" height="120" rx="4" fill="#{surface}"/>
+<text x="472.32" y="478.36" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">条件</text>
+<text y="384" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{emphasis}"><tspan x="450.14">1</tspan></text>
+<rect x="654.24" y="400" width="235.84" height="120" rx="4" fill="#{surface}"/>
+<text x="698.24" y="478.36" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">手続き</text>
+<text y="384" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{emphasis}"><tspan x="674.24">2</tspan></text>
+<rect x="930.08" y="400" width="185.92" height="120" rx="4" fill="#{surface}"/>
+<text x="974.08" y="478.36" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">費用</text>
+<text y="384" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{emphasis}"><tspan x="950.08">3</tspan></text>
+<rect x="1156" y="400" width="335.68" height="120" rx="4" fill="#{surface}"/>
+<text x="1200" y="478.36" font-family="BIZ UDPGothic" font-weight="700" font-size="48" fill="#{text}" letter-spacing="1.92">損益の境目</text>
+<text y="384" font-family="BIZ UDPGothic" font-weight="400" font-size="28" fill="#{emphasis}"><tspan x="1176">4</tspan></text>
+<text x="829.88" y="680" font-family="BIZ UDPGothic" font-weight="400" font-size="48" fill="#{textMuted}" letter-spacing="1.92">なぜ 3 人?</text>'''
+
+[[part]]
+id = "end-screen"
+title = "終わりの画面 (最後の 20 秒)"
+kind = "end_screen"
+text = "次は、荷室にベッドを作る"
+
+[[part]]
+id = "guides"
+title = "目安 (格子・セーフエリア・重なる所)"
+kind = "guides"
+
+[[part]]
+id = "end-screen-guide"
+title = "終わりの画面 (要素の目安)"
+kind = "end_screen"
+text = "次は、荷室にベッドを作る"
+guide = true
+
+[[part]]
+id = "thumbnail"
+title = "サムネイル (1280×720)"
+kind = "svg"
+width = 1280
+height = 720
+bg = true
+svg = '''
+<rect width="1280" height="720" fill="#{bg}"/>
+<filter id="tgrain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1280" height="720" filter="url(#tgrain)" opacity="0.3"/>
+<rect x="80" y="300" width="577.5" height="288.75" rx="17.5" fill="#{surface}" stroke="#{text}" stroke-width="2"/>
+<text y="386.63" font-family="BIZ UDPGothic" font-weight="700" font-size="54.8625" fill="#{text}" opacity="0.35"><tspan x="227.28">3</tspan><tspan x="271.17">0</tspan><tspan x="315.06">0</tspan></text>
+<line x1="223.27" y1="366.41" x2="360.75" y2="366.41" stroke="#{alert}" stroke-width="3" stroke-linecap="butt"/>
+<text y="386.63" font-family="BIZ UDPGothic" font-weight="700" font-size="54.8625" fill="#{text}"><tspan x="384.32">1</tspan><tspan x="424.65">0</tspan><tspan x="468.54">0</tspan></text>
+<text x="131.98" y="536.78" font-family="BIZ UDPGothic" font-weight="400" font-size="57.75" fill="#{text}" letter-spacing="2.31">せ</text>
+<text y="554.1" font-family="BIZ UDPGothic" font-weight="700" font-size="144.375" fill="#{text}"><tspan x="235.68">1</tspan><tspan x="336.01"> </tspan><tspan x="384.18">7</tspan><tspan x="493.9">0</tspan></text>
+<text x="667.05" y="178.77" font-family="BIZ UDPGothic" font-weight="700" font-size="150" fill="#{text}" letter-spacing="0">3人乗り</text>
+<text x="776" y="420" font-family="BIZ UDPGothic" font-weight="700" font-size="88" fill="#{emphasis}" letter-spacing="0">維持費は年</text>
+<text x="712.66" y="530" font-family="BIZ UDPGothic" font-weight="700" font-size="88" fill="#{emphasis}" letter-spacing="0">3.5万円安く</text>'''
+

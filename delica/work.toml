@@ -1,0 +1,84 @@
+# 作品の設定 (道具の design/README.md の「作品の作り方」)。部品は parts/*.toml、回ごとの台本は NN/script.md
+
+# 絵の列の言葉 (正規表現) → 部品。絵の番号の無いもの
+part_words = [["次の動画", "end-screen"], ["料金の札", "fee-tag"], ["通達の表紙", "notice-doc"]]
+# 絵の列の言葉 (正規表現) → 写真 (名前の正規表現)
+photo_words = [["車検証", "cert"], ["保安基準|適合性の書面", "hoan"], ["届出書|届け出の書", "todoke"], ["作る途中の写真", "^20260105_"]]
+# 写真の版を、番号の近くの言葉で選ぶ (言葉 → 名前の -版)
+variant_words = [["ドア|積載量", "door"], ["外観", "rear"], ["ネット|仕切り", "net"]]
+# 「完成形の写真に戻る」のように番号の無い完成形の写真は、02 の完成形を置く (ほかに写真が当たらなかった場面だけ)
+fallback_photo_words = [["完成形の写真", "20260316_163334"]]
+
+# 台本の「絵 N」→ 部品
+[episode."01".figures]
+"3" = ["bubble-struck"]
+"4" = ["checklist"]
+"5" = ["floor-plan", "bar-compare"]
+"8a" = ["table-tax"]
+"9" = ["chart"]
+"10" = ["flow"]
+"13" = ["table-cost"]
+"15" = ["hook-compare"]
+# 2026-11-23 に描いた絵 (仮の絵を差し替えた)
+"1" = ["plate-3", "plate-1"]
+"2" = ["seats-8", "seats-5", "seats-3"]
+"7" = ["ruler-seats", "ruler-tax"]
+"8b" = ["table-upkeep"]
+"6" = ["weight-blocks"]
+"12" = ["partition-top", "partition-side"]
+"11" = ["todoroku-screen"]
+
+# 絵の番号の無い場面 (または同じ番号を別の場面と分ける場面) の部品。当たったら場面の絵はこれだけにする
+[episode."01".scenes]
+"5" = ["notice-doc"]
+# 動きの計画 (01/motion.md) の部品
+"4" = ["m-seats"]
+"6" = ["m-checklist"]
+"9b" = ["m-weight"]
+"10" = ["weight-2t"]
+"13" = ["per-person"]
+"16" = ["calendar-yearly"]
+"11a" = ["rear-opening"]
+"11c" = ["inspection-talk"]
+
+[episode."02"]
+# 右下は画面の注釈だけの場所にする (02/motion.md §1.7・§6 の 8・9): 場面 10 の注は表の注と同じなので出さない
+no_corner = ["10"]
+
+[episode."02".figures]
+"4" = ["bed-exploded"]
+# 02 は場面 1〜11 が 02/reveal の [[cut]] で絵を決めるので、絵 6・8 はダイジェスト (場面 0) だけが使う。② は上からの図、④ はペール缶が入る所 (02/motion.md §6 の 10)
+"6" = ["m2-8-load"]
+"2" = ["cargo-dims"]
+"3" = ["material-dobuchi", "material-panel", "material-mat", "material-all"]
+"5" = ["panel-cut"]
+"7" = ["bed-top"]
+"8" = ["cargo-dims"]
+"9" = ["table-bed-cost"]
+
+# 部品がまだ無い絵の、代わりの写真 (photos の名前の一部)。02 の絵 1 は 01 と同じ絵 (本物の外観。後ろ斜め)
+[episode."02".stand_in]
+"1" = "163248-rear"
+
+# build の色の候補の見本 (out/palette-*.png) の 2 枚目からの枠
+[[palette_sheet]]
+title = "章のカード"
+parts = ["chapter-full"]
+
+[[palette_sheet]]
+title = "床の色分け (人の床・荷物の床・仕切り)"
+parts = ["background", "floor-plan", "legend"]
+
+[[palette_sheet]]
+title = "税金の表"
+parts = ["background", "table-tax"]
+
+[[palette_sheet]]
+title = "字幕・ロワーサード・出典"
+parts = ["background", "chapter-corner", "lower-third", "subtitle"]
+
+# 暗い場面 (写真を暗くして字を載せる所)
+[[palette_sheet]]
+title = "暗い場面 (地 darkScene {darkScene})"
+dark = true
+parts = ["background", "bubble-struck", { kind = "subtitle", text = "1ナンバーは\n2人乗りでなくても通る" }, { kind = "source_note", text = "写真: 2026 年 3 月" }]
