@@ -2,11 +2,11 @@
 //! pitch と vowel_length を書き換えてから合成する (VOICEVOX は東京式の型しか持たないため)。
 //! 当て方は kansai/tools/pattern.ps1 の Set-Kansai を写したもの (値は tokens.json の voice.kansai)。
 //! TSV は持ち主が耳で直すので、道具は読むだけで書かない。
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::collections::HashMap;
 use std::path::Path;
 
-use crate::err::{bail, Ctx, Result};
+use crate::err::{Ctx, Result, bail};
 use crate::tokens::Kansai;
 
 /// 1 句 (TSV の 1 行)
@@ -262,8 +262,46 @@ pub fn apply(q: &mut Value, orig: &Value, rows: &[Phrase], v: &Kansai) -> Result
 
 /// 助詞・付属だけの句 (句の頭を伸ばさない)
 const FUNC_PHRASES: &[&str] = &[
-    "ノ", "ガ", "ワ", "オ", "ニ", "モ", "ト", "デ", "カ", "ヤ", "ダ", "ナ", "ノダ", "ナノダ", "ノカ", "ノワ", "ノガ", "ノデ", "ノニ", "ノオ", "ナノ", "デス", "デシタ", "イル", "イマス", "イマシタ",
-    "イマセン", "イナイ", "イテ", "アル", "アリマス", "シマウ", "オク", "ミル", "クダサイ", "コト", "ダケ", "ホド", "クライ", "ナド",
+    "ノ",
+    "ガ",
+    "ワ",
+    "オ",
+    "ニ",
+    "モ",
+    "ト",
+    "デ",
+    "カ",
+    "ヤ",
+    "ダ",
+    "ナ",
+    "ノダ",
+    "ナノダ",
+    "ノカ",
+    "ノワ",
+    "ノガ",
+    "ノデ",
+    "ノニ",
+    "ノオ",
+    "ナノ",
+    "デス",
+    "デシタ",
+    "イル",
+    "イマス",
+    "イマシタ",
+    "イマセン",
+    "イナイ",
+    "イテ",
+    "アル",
+    "アリマス",
+    "シマウ",
+    "オク",
+    "ミル",
+    "クダサイ",
+    "コト",
+    "ダケ",
+    "ホド",
+    "クライ",
+    "ナド",
 ];
 /// 1 拍の名詞 (絵・木・手・目・葉・日・差・毛・身・世・巣・湯・輪)
 const ONE_MORA: &[&str] = &["エ", "キ", "テ", "メ", "ハ", "ヒ", "サ", "ケ", "ミ", "ヨ", "ス", "ユ", "ワ"];
@@ -272,7 +310,8 @@ const VOICELESS: &[&str] = &["k", "ky", "s", "sh", "t", "ch", "ts", "h", "hy", "
 
 /// 数で始まる句か (extras.ps1 の NumHead。「サン」は後ろが「セ」でないときだけ)
 fn num_head(k: &str) -> bool {
-    const HEADS: &[&str] = &["ヤク", "イチ", "ニセン", "ニヒャク", "ニマン", "ニジュウ", "ヨン", "ゴセン", "ゴヒャク", "ゴマン", "ゴジュウ", "ロク", "ナナ", "ハチ", "キュウ", "ジュウ", "ヒャク", "セン", "マン"];
+    const HEADS: &[&str] =
+        &["ヤク", "イチ", "ニセン", "ニヒャク", "ニマン", "ニジュウ", "ヨン", "ゴセン", "ゴヒャク", "ゴマン", "ゴジュウ", "ロク", "ナナ", "ハチ", "キュウ", "ジュウ", "ヒャク", "セン", "マン"];
     HEADS.iter().any(|h| k.starts_with(h)) || (k.starts_with("サン") && !k[("サン".len())..].starts_with('セ'))
 }
 
@@ -320,7 +359,6 @@ fn number_fits(k: &str, digit: char, yaku: bool) -> bool {
     };
     heads.iter().any(|h| rest.starts_with(h))
 }
-
 
 /// 型を当てたあとの工夫。text は台本の表記の文 (溜めを入れる数を探す)。返すのは溜めを入れた句の仮名
 pub fn apply_extras(q: &mut Value, orig: &Value, x: &crate::tokens::KansaiExtras, text: &str) -> Vec<String> {

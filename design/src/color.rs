@@ -4,10 +4,16 @@ use crate::js::round;
 /// 0..1 (ガンマのかかった sRGB)
 pub type Rgb = [f64; 3];
 
-pub fn hex_to_rgb(hex: &str) -> Rgb {
+/// #RRGGBB (と #RGB) の 3 つの値 (0..255)。読めない所は 0
+pub fn hex_bytes(hex: &str) -> [u8; 3] {
     let h = hex.trim_start_matches('#');
-    let c = |i: usize| u8::from_str_radix(h.get(i..i + 2).unwrap_or("00"), 16).unwrap_or(0) as f64 / 255.0;
+    let long: String = if h.len() == 3 { h.chars().flat_map(|c| [c, c]).collect() } else { h.to_string() };
+    let c = |i: usize| long.get(i..i + 2).and_then(|x| u8::from_str_radix(x, 16).ok()).unwrap_or(0);
     [c(0), c(2), c(4)]
+}
+
+pub fn hex_to_rgb(hex: &str) -> Rgb {
+    hex_bytes(hex).map(|v| v as f64 / 255.0)
 }
 
 pub fn rgb_to_hex(rgb: Rgb) -> String {
@@ -28,23 +34,14 @@ pub fn rgb_to_oklab(rgb: Rgb) -> [f64; 3] {
     let l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b).cbrt();
     let m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b).cbrt();
     let s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b).cbrt();
-    [
-        0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
-        1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
-        0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
-    ]
+    [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s]
 }
 
 pub fn oklab_to_rgb([ll, a, b]: [f64; 3]) -> Rgb {
     let l = (ll + 0.3963377774 * a + 0.2158037573 * b).powi(3);
     let m = (ll - 0.1055613458 * a - 0.0638541728 * b).powi(3);
     let s = (ll - 0.0894841775 * a - 1.291485548 * b).powi(3);
-    [
-        4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-        -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-        -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-    ]
-    .map(to_gamma)
+    [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s].map(to_gamma)
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -87,9 +84,13 @@ pub fn blend(fg: &str, bg: &str, alpha: f64) -> String {
     rgb_to_hex([0, 1, 2].map(|i| f[i] * alpha + b[i] * (1.0 - alpha)))
 }
 
+/// WCAG 2 の相対輝度 (ガンマのかかった 0..1 の RGB から)
+pub fn luminance_rgb([r, g, b]: Rgb) -> f64 {
+    0.2126 * to_linear(r) + 0.7152 * to_linear(g) + 0.0722 * to_linear(b)
+}
+
 pub fn luminance(hex: &str) -> f64 {
-    let [r, g, b] = hex_to_rgb(hex).map(to_linear);
-    0.2126 * r + 0.7152 * g + 0.0722 * b
+    luminance_rgb(hex_to_rgb(hex))
 }
 
 /// WCAG 2 のコントラスト比
@@ -109,5 +110,8 @@ mod tests {
         assert_eq!(blend("#000000", "#FFFFFF", 0.5), "#808080");
         assert_eq!(rgb_to_hex(hex_to_rgb("#2A2E36")), "#2A2E36");
         assert_eq!(mix("#2A2E36", "#2A2E36", 0.3), "#2A2E36");
+        // 3 桁の色は 6 桁に広げる (落ちない)
+        assert_eq!(hex_bytes("#abc"), [0xaa, 0xbb, 0xcc]);
+        assert_eq!(hex_bytes("#ab"), [0xab, 0, 0]);
     }
 }

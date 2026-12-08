@@ -9,12 +9,12 @@
 //!   upload delete <ID> [--yes]   非公開の古い版を消す (--yes が無ければ消さずに見るだけ)
 //! テストの状態のアプリのリフレッシュトークンは 7 日で切れる。切れたら upload auth からやり直す。
 //! 審査を通していないアプリから上げた動画は、YouTube が非公開に固定する。
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use crate::err::{bail, Ctx, Result};
+use crate::err::{Ctx, Result, bail};
 
 const SCOPES: &str = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube";
 const TOKEN_URI: &str = "https://oauth2.googleapis.com/token";
@@ -31,7 +31,16 @@ pub fn run(args: &[String]) -> Result<()> {
         ["delete", id, "--yes"] => delete_old(id, true),
         ["meta", nn] => {
             let m = meta(nn)?;
-            println!("タイトル ({} 字): {}\nタグ ({} 個): {}\n説明 ({} 字・{} バイト):\n{}", m.title.chars().count(), m.title, m.tags.len(), m.tags.join(", "), m.description.chars().count(), m.description.len(), m.description);
+            println!(
+                "タイトル ({} 字): {}\nタグ ({} 個): {}\n説明 ({} 字・{} バイト):\n{}",
+                m.title.chars().count(),
+                m.title,
+                m.tags.len(),
+                m.tags.join(", "),
+                m.description.chars().count(),
+                m.description.len(),
+                m.description
+            );
             Ok(())
         }
         [nn] => upload(nn),
@@ -177,12 +186,7 @@ fn access_token() -> Result<String> {
     let c = client()?;
     let t = read_json(&secrets().join("token.json")).ctx(|| "token.json が無い。./run.sh upload auth で許可する".into())?;
     let rt = s(&t, "refresh_token")?;
-    let mut res = agent().post(TOKEN_URI).send_form([
-        ("client_id", c.id.as_str()),
-        ("client_secret", c.secret.as_str()),
-        ("refresh_token", rt.as_str()),
-        ("grant_type", "refresh_token"),
-    ])?;
+    let mut res = agent().post(TOKEN_URI).send_form([("client_id", c.id.as_str()), ("client_secret", c.secret.as_str()), ("refresh_token", rt.as_str()), ("grant_type", "refresh_token")])?;
     if res.status().as_u16() != 200 {
         bail!("トークンを更新できない ({}): {}。テストの状態のアプリのトークンは 7 日で切れる。./run.sh upload auth で許可し直す", res.status(), body_text(&mut res));
     }
@@ -219,12 +223,7 @@ fn meta(nn: &str) -> Result<Meta> {
         Some(i) => &sec[..i],
         None => sec,
     };
-    let title = sec
-        .lines()
-        .find(|l| l.starts_with("| 1 (おすすめ)"))
-        .and_then(|l| l.split('|').nth(2))
-        .map(|x| x.trim().to_string())
-        .ctx(|| "タイトルの表に「1 (おすすめ)」の行が無い".into())?;
+    let title = sec.lines().find(|l| l.starts_with("| 1 (おすすめ)")).and_then(|l| l.split('|').nth(2)).map(|x| x.trim().to_string()).ctx(|| "タイトルの表に「1 (おすすめ)」の行が無い".into())?;
     let description = block(sec, "\n### 概要欄")?.trim_end().to_string();
     let tags: Vec<String> = block(sec, "\n### タグ")?.split(',').map(|x| x.trim().to_string()).filter(|x| !x.is_empty()).collect();
     if title.is_empty() || title.chars().count() > 100 {
@@ -263,14 +262,7 @@ fn at(mut res: ureq::http::Response<ureq::Body>) -> Result<std::result::Result<A
     match code {
         200 | 201 => Ok(Ok(At::Done(res.body_mut().read_json()?))),
         308 => {
-            let n = res
-                .headers()
-                .get("range")
-                .and_then(|v| v.to_str().ok())
-                .and_then(|r| r.rsplit('-').next())
-                .and_then(|x| x.trim().parse::<u64>().ok())
-                .map(|x| x + 1)
-                .unwrap_or(0);
+            let n = res.headers().get("range").and_then(|v| v.to_str().ok()).and_then(|r| r.rsplit('-').next()).and_then(|x| x.trim().parse::<u64>().ok()).map(|x| x + 1).unwrap_or(0);
             Ok(Ok(At::Offset(n)))
         }
         _ => Ok(Err((code, body_text(&mut res)))),
@@ -343,11 +335,7 @@ fn upload(nn: &str) -> Result<()> {
         let len = (total - off).min(CHUNK as u64) as usize;
         f.seek(SeekFrom::Start(off))?;
         f.read_exact(&mut buf[..len])?;
-        let r = agent()
-            .put(&session)
-            .header("Authorization", format!("Bearer {token}"))
-            .header("Content-Range", format!("bytes {off}-{}/{total}", off + len as u64 - 1))
-            .send(&buf[..len]);
+        let r = agent().put(&session).header("Authorization", format!("Bearer {token}")).header("Content-Range", format!("bytes {off}-{}/{total}", off + len as u64 - 1)).send(&buf[..len]);
         let res = match r {
             Ok(res) => at(res)?,
             Err(e) => Err((0, e.to_string())),
@@ -416,10 +404,8 @@ fn video_id(nn: &str) -> Result<String> {
 fn check(nn: &str) -> Result<()> {
     let id = video_id(nn)?;
     let token = access_token()?;
-    let mut res = agent()
-        .get(format!("https://www.googleapis.com/youtube/v3/videos?part=status,processingDetails,snippet,contentDetails&id={id}"))
-        .header("Authorization", format!("Bearer {token}"))
-        .call()?;
+    let mut res =
+        agent().get(format!("https://www.googleapis.com/youtube/v3/videos?part=status,processingDetails,snippet,contentDetails&id={id}")).header("Authorization", format!("Bearer {token}")).call()?;
     if res.status().as_u16() != 200 {
         bail!("読めない ({}): {}", res.status(), body_text(&mut res));
     }
@@ -450,10 +436,7 @@ fn update(nn: &str) -> Result<()> {
     let id = video_id(nn)?;
     let m = meta(nn)?;
     let token = access_token()?;
-    let mut res = agent()
-        .put("https://www.googleapis.com/youtube/v3/videos?part=snippet")
-        .header("Authorization", format!("Bearer {token}"))
-        .send_json(json!({ "id": id, "snippet": snippet(&m) }))?;
+    let mut res = agent().put("https://www.googleapis.com/youtube/v3/videos?part=snippet").header("Authorization", format!("Bearer {token}")).send_json(json!({ "id": id, "snippet": snippet(&m) }))?;
     if res.status().as_u16() != 200 {
         bail!("書き直せない ({}): {}", res.status(), body_text(&mut res));
     }
@@ -468,10 +451,7 @@ fn delete_old(id: &str, yes: bool) -> Result<()> {
         bail!("動画の ID の形でない: {id}");
     }
     let token = access_token()?;
-    let mut res = agent()
-        .get(format!("https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id={id}"))
-        .header("Authorization", format!("Bearer {token}"))
-        .call()?;
+    let mut res = agent().get(format!("https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id={id}")).header("Authorization", format!("Bearer {token}")).call()?;
     if res.status().as_u16() != 200 {
         bail!("読めない ({}): {}", res.status(), body_text(&mut res));
     }
@@ -487,17 +467,13 @@ fn delete_old(id: &str, yes: bool) -> Result<()> {
         println!("消すなら: upload delete {id} --yes");
         return Ok(());
     }
-    let mut res = agent()
-        .delete(format!("https://www.googleapis.com/youtube/v3/videos?id={id}"))
-        .header("Authorization", format!("Bearer {token}"))
-        .call()?;
+    let mut res = agent().delete(format!("https://www.googleapis.com/youtube/v3/videos?id={id}")).header("Authorization", format!("Bearer {token}")).call()?;
     if res.status().as_u16() != 204 {
         bail!("消せない ({}): {}", res.status(), body_text(&mut res));
     }
     println!("{id} を消した");
     Ok(())
 }
-
 
 #[cfg(test)]
 mod tests {

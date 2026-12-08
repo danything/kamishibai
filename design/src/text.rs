@@ -3,7 +3,7 @@ use std::sync::LazyLock;
 
 use crate::font::Font;
 use crate::js::{num, r};
-use crate::tokens::{font_weight, tokens, TypeStyle, Weight};
+use crate::tokens::{TypeStyle, Weight, font_weight, tokens};
 
 pub const FONT_REGULAR: &str = "fonts/BIZUDPGothic-Regular.ttf";
 pub const FONT_BOLD: &str = "fonts/BIZUDPGothic-Bold.ttf";
@@ -140,9 +140,5 @@ pub fn svg_text(x: f64, y: f64, str: &str, s: &TypeStyle, o: &TextOpts) -> Strin
 
 /// 行を分けた文字 (\n で区切る)。y は 1 行目のベースライン
 pub fn svg_lines(x: f64, y: f64, str: &str, s: &TypeStyle, o: &TextOpts) -> String {
-    str.split('\n')
-        .enumerate()
-        .map(|(i, line)| svg_text(x, y + i as f64 * s.size * s.line_height, line, s, o))
-        .collect::<Vec<_>>()
-        .join("\n")
+    str.split('\n').enumerate().map(|(i, line)| svg_text(x, y + i as f64 * s.size * s.line_height, line, s, o)).collect::<Vec<_>>().join("\n")
 }

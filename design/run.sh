@@ -8,7 +8,7 @@
 #   ./run.sh flicker 01                            書き出した MP4 をコマごとに調べ、一瞬出て消えた所を flicker.md に
 #   ./run.sh voice [lines.txt] | voice --speeds 1.0,1.1,1.2,1.3   声の聞き比べ (out/voice/)
 #   ./run.sh fonts | derive-colors
-#   ./run.sh check                                 cargo clippy と cargo test (rust のイメージで)
+#   ./run.sh check                                 cargo fmt --check・cargo clippy・cargo test (rust のイメージで)
 #   ./run.sh shell                                 rust のイメージの中に入る (cargo を手で動かすとき)
 #   ./run.sh upload auth | upload 01 | upload check 01 | upload update 01 | upload meta 01 | upload delete <ID> [--yes]   YouTube に非公開で上げる・非公開の古い版を消す (秘密は ~/.secrets/youtube)
 #   ./run.sh voicevox-up | voicevox-down
@@ -108,7 +108,7 @@ case "$cmd" in
       -w /y/design "$IMAGE" upload "$@" ;;
   flicker) ensure_image; run flicker "$@" ;;
   image)   ensure_image; echo "$IMAGE" ;;
-  check)   rust sh -c "cargo clippy --locked --all-targets -- -D warnings && cargo test --locked --release" ;;
+  check)   rust sh -c "cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked --release" ;;
   shell)   rust bash "$@" ;;
   voicevox-up)   voicevox_up; echo "$VOICEVOX_URL" ;;
   voicevox-down) wslc rm -f "$VOICEVOX_NAME" ;;

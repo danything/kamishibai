@@ -4,7 +4,7 @@
 //! そこで、前の絵の最後の形を 1 つの要素にした部品へカットで替え (見た目は同じ絵)、その要素を 1 回だけ動かす。
 use super::kit::*;
 use crate::edit::reveal::{self, Enter};
-use crate::scenes::{table_of, Scene};
+use crate::scenes::{Scene, table_of};
 
 pub const PARTS: &[Scene] = &[
     Scene { id: "m-17-pile", title: "書類の山 (01 場面 17 のスマッシュカット。描き起こし。写真の doc-pile の代わり)", make: m17_pile },
@@ -25,7 +25,9 @@ pub const PARTS: &[Scene] = &[
     Scene { id: "m-19-note", title: "場面 5 の注釈の回収 (写真の上に重ねる。白い字と薄い板。01 場面 19。2026-11-28)", make: m19_note },
     Scene { id: "m-19-check", title: "決まりは変わる・最新を確かめる (01 場面 19 の 8〜9 文)", make: m19_check },
     Scene { id: "m-19-next", title: "次の動画: ベッド (01 場面 19 の 10 文)", make: m19_next },
-    Scene { id: "m-19-end-screen", title: "終わりの画面 (01 場面 19 の最後。2026-11-29 に「※ 硬いです」の注釈は大きい一枚 m-g-katai に移した)", make: m19_end_screen },
+    Scene {
+        id: "m-19-end-screen", title: "終わりの画面 (01 場面 19 の最後。2026-11-29 に「※ 硬いです」の注釈は大きい一枚 m-g-katai に移した)", make: m19_end_screen
+    },
 ];
 
 // ---- 組み立ての道具 ------------------------------------------------------------
@@ -86,15 +88,9 @@ fn tag_c(c: &Ctx, cx: f64, y: f64, text: &str, size: &str) -> (String, f64, f64,
     (s, cx - w / 2.0, w, h)
 }
 
-
 /// 囲みの枠を、中身の (x0, y0, x1, y1) の外に pad だけ広げて
 fn box_around(c: &Ctx, x0: f64, y0: f64, x1: f64, y1: f64, pad: f64) -> String {
     callout_box(c, x0 - pad, y0 - pad, x1 - x0 + pad * 2.0, y1 - y0 + pad * 2.0)
-}
-
-/// 囲み (callout)。計画 §1.6 で全部字の色 (3px・角 4px)。紺は使わない
-fn callout_box(c: &Ctx, x: f64, y: f64, w: f64, h: f64) -> String {
-    rect(x, y, w, h, RectOpts { stroke: Some(&c.p.text), sw: Some(3.0), rx: Some(4.0), ..Default::default() })
 }
 
 /// 字の色の下線 (2px)。人の床の青と紺が出ている画面で、蛍光ペンの代わりに使う (計画 §1.6)
@@ -132,17 +128,7 @@ fn car(c: &Ctx, x: f64, g: f64, plate: Option<&str>) -> String {
     for (a, b) in [(22.0, 70.0), (80.0, 130.0)] {
         v.push(rect(x + a, g - 86.0, b - a, 22.0, RectOpts { fill: Some(&p.bg), stroke: Some(&p.text), sw: Some(1.5), rx: Some(3.0), ..Default::default() }));
     }
-    v.push(format!(
-        "<polygon points=\"{},{} {},{} {},{}\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.5\"/>",
-        x + 140.0,
-        g - 86.0,
-        x + 164.0,
-        g - 64.0,
-        x + 140.0,
-        g - 64.0,
-        p.bg,
-        p.text
-    ));
+    v.push(format!("<polygon points=\"{},{} {},{} {},{}\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.5\"/>", x + 140.0, g - 86.0, x + 164.0, g - 64.0, x + 140.0, g - 64.0, p.bg, p.text));
     for cx in [46.0, 156.0] {
         v.push(format!("<circle cx=\"{}\" cy=\"{}\" r=\"18\" fill=\"{}\"/><circle cx=\"{}\" cy=\"{}\" r=\"7\" fill=\"{}\"/>", x + cx, g - 18.0, p.text, x + cx, g - 18.0, p.surface));
     }
@@ -172,7 +158,16 @@ fn site(c: &Ctx, x: f64, g: f64) -> String {
     let p = c.p;
     let sw = tokens().stroke.rule;
     let mut v = vec![
-        format!("<polyline points=\"{},{} {},{} {},{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"{sw}\" stroke-linejoin=\"round\"/>", x - 16.0, g - 150.0, x + 150.0, g - 200.0, x + 316.0, g - 150.0, p.text),
+        format!(
+            "<polyline points=\"{},{} {},{} {},{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"{sw}\" stroke-linejoin=\"round\"/>",
+            x - 16.0,
+            g - 150.0,
+            x + 150.0,
+            g - 200.0,
+            x + 316.0,
+            g - 150.0,
+            p.text
+        ),
         rect(x, g - 150.0, 300.0, 150.0, RectOpts { fill: Some(&p.surface), stroke: Some(&p.text), sw: Some(sw), rx: Some(0.0), ..Default::default() }),
         rect(x + 60.0, g - 112.0, 180.0, 112.0, RectOpts { fill: Some(&p.bg), stroke: Some(&p.text), sw: Some(1.5), rx: Some(0.0), ..Default::default() }),
     ];
@@ -800,7 +795,11 @@ fn sum_els(c: &Ctx) -> Els {
     let blue: Vec<String> = (4..=8)
         .map(|n| {
             let x = rx0 + (n - 1) as f64 * rc;
-            format!("{}\n{}", rect(x + 3.0, ry, rc - 6.0, 70.0, RectOpts { fill: Some(&p.people), rx: Some(4.0), ..Default::default() }), txt_a(x + rc / 2.0, ry + 48.0, &n.to_string(), "sm", &p.text, Anchor::Middle))
+            format!(
+                "{}\n{}",
+                rect(x + 3.0, ry, rc - 6.0, 70.0, RectOpts { fill: Some(&p.people), rx: Some(4.0), ..Default::default() }),
+                txt_a(x + rc / 2.0, ry + 48.0, &n.to_string(), "sm", &p.text, Anchor::Middle)
+            )
         })
         .collect();
     put(&mut v, "4〜8 人", blue.join("\n"));
@@ -835,7 +834,15 @@ fn sum_els(c: &Ctx) -> Els {
         ]
         .join("\n"),
     );
-    put(&mut v, "平日の線", format!("{}\n{}", line(chart_x(0.0), chart_y(0.0), chart_x(8000.0), chart_y(8000.0 * 6.1), &p.emphasis, 3.0, ""), txt_a(chart_x(8000.0), chart_y(8000.0 * 6.1) - 14.0, "平日", "xs", &p.emphasis, Anchor::End)));
+    put(
+        &mut v,
+        "平日の線",
+        format!(
+            "{}\n{}",
+            line(chart_x(0.0), chart_y(0.0), chart_x(8000.0), chart_y(8000.0 * 6.1), &p.emphasis, 3.0, ""),
+            txt_a(chart_x(8000.0), chart_y(8000.0 * 6.1) - 14.0, "平日", "xs", &p.emphasis, Anchor::End)
+        ),
+    );
     put(
         &mut v,
         "5,800km",
@@ -855,7 +862,11 @@ fn sum_els(c: &Ctx) -> Els {
     put(
         &mut v,
         "休日の線",
-        format!("{}\n{}", line(chart_x(0.0), chart_y(0.0), chart_x(60000.0 / 15.2), chart_y(60000.0), &p.text_muted, 3.0, ""), txt(chart_x(60000.0 / 15.2) + 12.0, chart_y(60000.0) + 28.0, "休日", "xs", &p.text_muted)),
+        format!(
+            "{}\n{}",
+            line(chart_x(0.0), chart_y(0.0), chart_x(60000.0 / 15.2), chart_y(60000.0), &p.text_muted, 3.0, ""),
+            txt(chart_x(60000.0 / 15.2) + 12.0, chart_y(60000.0) + 28.0, "休日", "xs", &p.text_muted)
+        ),
     );
     put(&mut v, "左向きの矢印", arrow(chart_x(wk) - 16.0, chart_y(th) + 24.0, chart_x(hd) + 8.0, chart_y(th) + 24.0, &p.emphasis, 3.0));
     let tx = chart_x(4200.0);

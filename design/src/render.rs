@@ -13,8 +13,8 @@ use std::sync::Arc;
 use std::time::Instant;
 
 use crate::edit::timeline::Timeline;
-use crate::edit::voicevox::{pcm_wav, read_wav_file, SAMPLE_RATE};
-use crate::err::{bail, Ctx, Result};
+use crate::edit::voicevox::{SAMPLE_RATE, pcm_wav, read_wav_file};
+use crate::err::{Ctx, Result, bail};
 use crate::js::{fixed, round};
 use crate::raster;
 
@@ -37,7 +37,17 @@ fn sig_at(tl: &Timeline, order: &[usize], f: i64) -> Sig {
             let in_trans = s.trans.is_some_and(|x| x.at(f - s.start, s.dur, tl.width as f64, tl.height as f64).is_some());
             // つなぎの外の止まった絵は -1 (place でつなぎを当てない)。前は 0 を渡していて、入りのつなぎの頭 (画面の外) をもう一度当て、
             // 入りのスライドが終わったあと絵が消えていた (2026-11-28、持ち主「アニメーションが一瞬表示された後に消える」の元)
-            Some((i, (o * 1000.0).round() as u16, if s.motion.is_some() || s.kb.is_some() || in_trans { f - s.start } else if s.trans.is_some() { -1 } else { 0 }))
+            Some((
+                i,
+                (o * 1000.0).round() as u16,
+                if s.motion.is_some() || s.kb.is_some() || in_trans {
+                    f - s.start
+                } else if s.trans.is_some() {
+                    -1
+                } else {
+                    0
+                },
+            ))
         })
         .collect()
 }
@@ -76,6 +86,24 @@ fn wipe_mask(tl: &Timeline, w: f64) -> Option<resvg::tiny_skia::Mask> {
 
 fn load(p: &Path) -> Result<Arc<Pixmap>> {
     Ok(Arc::new(Pixmap::load_png(p).ctx(|| format!("{} を読めない", p.display()))?))
+}
+
+/// 重ねる順: トラックの順 (V2 → V5)、同じトラックは書いた順
+fn order(tl: &Timeline) -> Vec<usize> {
+    let mut order: Vec<usize> = (0..tl.stills.len()).collect();
+    order.sort_by_key(|&i| tl.stills[i].track);
+    order
+}
+
+/// コマ (sig) が使う絵 (動きの無いもの) のうち、まだ読んでいないものを読む
+fn load_needed(tl: &Timeline, sig: &Sig, images: &mut HashMap<PathBuf, Arc<Pixmap>>) -> Result<()> {
+    for &(i, _, _) in sig {
+        let s = &tl.stills[i];
+        if s.motion.is_none() && !images.contains_key(&s.file) {
+            images.insert(s.file.clone(), load(&s.file)?);
+        }
+    }
+    Ok(())
 }
 
 fn compose(tl: &Timeline, bg: &Pixmap, images: &HashMap<PathBuf, Arc<Pixmap>>, sig: &Sig) -> Result<Pixmap> {
@@ -131,8 +159,7 @@ pub fn run(tl: &Timeline, from_sec: Option<f64>, to_sec: Option<f64>) -> Result<
     std::fs::write(&wav, pcm_wav(&mix_audio(tl, from, to)?, SAMPLE_RATE))?;
 
     // 重ねる順: トラックの順 (V2 → V5)、同じトラックは書いた順
-    let mut order: Vec<usize> = (0..tl.stills.len()).collect();
-    order.sort_by_key(|&i| tl.stills[i].track);
+    let order = order(tl);
     // 画像を最後に使うコマ (過ぎたらメモリから外す)
     let mut last_use: HashMap<PathBuf, i64> = HashMap::new();
     for s in &tl.stills {
@@ -186,12 +213,7 @@ pub fn run(tl: &Timeline, from_sec: Option<f64>, to_sec: Option<f64>) -> Result<
             }
         }
         for &k in &need {
-            for &(i, _, _) in &sigs[k] {
-                let s = &tl.stills[i];
-                if s.motion.is_none() && !images.contains_key(&s.file) {
-                    images.insert(s.file.clone(), load(&s.file)?);
-                }
-            }
+            load_needed(tl, &sigs[k], &mut images)?;
         }
         // 並べて描く
         let mut done: Vec<Option<Pixmap>> = (0..need.len()).map(|_| None).collect();
@@ -248,7 +270,7 @@ pub fn run(tl: &Timeline, from_sec: Option<f64>, to_sec: Option<f64>) -> Result<
     write_checks(tl)?;
     // 全部を書いたときは、書いた MP4 のチラつきを調べる (2026-11-28。src/flicker.rs)
     if !partial {
-        crate::flicker::report(&out, &tl.dir, crate::tokens::tokens().motion.anim.flash_max_sec, Some(tl))?;
+        crate::flicker::report(&out, &tl.dir, crate::tokens::tokens().motion.anim.flash_max_sec, Some(tl), None)?;
     }
     Ok(())
 }
@@ -257,19 +279,13 @@ pub fn run(tl: &Timeline, from_sec: Option<f64>, to_sec: Option<f64>) -> Result<
 /// 名前は <dir>/<tag>-<秒>.png と <tag>-<秒>-small.png
 pub fn stills(tl: &Timeline, times: &[f64], dir: &Path, tag: &str, small: bool) -> Result<()> {
     std::fs::create_dir_all(dir)?;
-    let mut order: Vec<usize> = (0..tl.stills.len()).collect();
-    order.sort_by_key(|&i| tl.stills[i].track);
+    let order = order(tl);
     let bg = load(&tl.background)?;
     let mut images: HashMap<PathBuf, Arc<Pixmap>> = HashMap::new();
     for &t in times {
-        let f = (round(t * tl.fps) as i64).clamp(0, tl.total - 1);
+        let f = (round(t * tl.fps) as i64).clamp(0, (tl.total - 1).max(0));
         let sig = sig_at(tl, &order, f);
-        for &(i, _, _) in &sig {
-            let s = &tl.stills[i];
-            if s.motion.is_none() && !images.contains_key(&s.file) {
-                images.insert(s.file.clone(), load(&s.file)?);
-            }
-        }
+        load_needed(tl, &sig, &mut images)?;
         let pm = compose(tl, &bg, &images, &sig)?;
         let name = format!("{tag}-{}", fixed(t, 2));
         pm.save_png(dir.join(format!("{name}.png"))).map_err(|e| format!("PNG を書けない: {e}"))?;
@@ -292,8 +308,7 @@ pub fn write_checks(tl: &Timeline) -> Result<()> {
     }
     let dir = tl.dir.join("check");
     std::fs::create_dir_all(&dir)?;
-    let mut order: Vec<usize> = (0..tl.stills.len()).collect();
-    order.sort_by_key(|&i| tl.stills[i].track);
+    let order = order(tl);
     let bg = load(&tl.background)?;
     let two = round(2.0 * tl.fps) as i64;
     let tenth = round(0.1 * tl.fps) as i64;
@@ -301,14 +316,9 @@ pub fn write_checks(tl: &Timeline) -> Result<()> {
         let (a, b) = ((c.frame - two).max(0), (c.frame + two).min(tl.total));
         std::fs::write(dir.join(format!("{}.wav", c.name)), pcm_wav(&mix_audio(tl, a, b)?, SAMPLE_RATE))?;
         for (tag, f) in [("before", c.frame - tenth), ("after", c.frame + tenth)] {
-            let sig = sig_at(tl, &order, f.clamp(0, tl.total - 1));
+            let sig = sig_at(tl, &order, f.clamp(0, (tl.total - 1).max(0)));
             let mut images: HashMap<PathBuf, Arc<Pixmap>> = HashMap::new();
-            for &(i, _, _) in &sig {
-                let s = &tl.stills[i];
-                if s.motion.is_none() && !images.contains_key(&s.file) {
-                    images.insert(s.file.clone(), load(&s.file)?);
-                }
-            }
+            load_needed(tl, &sig, &mut images)?;
             let pm = compose(tl, &bg, &images, &sig)?;
             pm.save_png(dir.join(format!("{}-{tag}.png", c.name))).map_err(|e| format!("PNG を書けない: {e}"))?;
         }

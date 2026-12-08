@@ -97,11 +97,6 @@ fn dash_box(x: f64, y: f64, w: f64, h: f64, color: &str, sw: f64) -> String {
     rect(x, y, w, h, RectOpts { stroke: Some(color), sw: Some(sw), dash: Some("12 8"), ..Default::default() })
 }
 
-/// 囲み (callout の枠だけ。02 は全部字の色 3px)
-fn callout_box(c: &Ctx, x: f64, y: f64, w: f64, h: f64) -> String {
-    rect(x, y, w, h, RectOpts { stroke: Some(&c.p.text), sw: Some(3.0), rx: Some(4.0), ..Default::default() })
-}
-
 /// 横の寸法線 (値なしなら label は "")。1.5px・端は 20px の線
 fn dim_h(c: &Ctx, color: &str, x1: f64, x2: f64, y: f64, label: &str) -> String {
     let sw = tokens().stroke.dimension;

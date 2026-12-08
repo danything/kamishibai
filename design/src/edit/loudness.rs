@@ -4,8 +4,8 @@ use regex::Regex;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use super::voicevox::{pcm_wav, read_wav_file, SAMPLE_RATE};
-use crate::err::{bail, Ctx, Result};
+use super::voicevox::{SAMPLE_RATE, pcm_wav, read_wav_file};
+use crate::err::{Ctx, Result, bail};
 use crate::js::{fixed, num};
 use crate::tokens::tokens;
 
@@ -31,11 +31,7 @@ fn target() -> (f64, f64, f64) {
 }
 
 pub fn ffmpeg(args: &[&str]) -> Result<String> {
-    let out = Command::new("ffmpeg")
-        .args(["-hide_banner", "-nostats", "-y"])
-        .args(args)
-        .output()
-        .ctx(|| "ffmpeg を起こせない (run.sh の kamishibai のイメージで動かす)".into())?;
+    let out = Command::new("ffmpeg").args(["-hide_banner", "-nostats", "-y"]).args(args).output().ctx(|| "ffmpeg を起こせない (run.sh の kamishibai のイメージで動かす)".into())?;
     let err = String::from_utf8_lossy(&out.stderr).into_owned();
     if !out.status.success() {
         bail!("ffmpeg {}\n{}", args.join(" "), tail(&err, 2000));
@@ -115,11 +111,5 @@ pub fn normalize(raws: &[PathBuf], outs: &[PathBuf], work: &Path) -> Result<Loud
     for f in [&in_file, &out_file] {
         let _ = std::fs::remove_file(f);
     }
-    Ok(LoudResult {
-        before,
-        after,
-        kind: j.get("normalization_type").and_then(|v| v.as_str()).unwrap_or("?").to_string(),
-        target: (ti, ttp, tlra),
-        length_fixed: norm.len() as i64 - total as i64,
-    })
+    Ok(LoudResult { before, after, kind: j.get("normalization_type").and_then(|v| v.as_str()).unwrap_or("?").to_string(), target: (ti, ttp, tlra), length_fixed: norm.len() as i64 - total as i64 })
 }

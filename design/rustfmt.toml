@@ -1,0 +1,3 @@
+# 元の書き方 (1 行を長めに) に近い設定。./run.sh check が cargo fmt --check で確かめる
+max_width = 200
+use_small_heuristics = "Max"

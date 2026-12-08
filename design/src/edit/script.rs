@@ -580,9 +580,7 @@ pub fn parse_script(file: &str, md: &str, fallback_credit: Option<String>) -> Re
     let found = find_table(&all, &["#", "場面", "長さ", "間", "ナレーション", "字幕"])
         .map(|t| (t, "ナレーション"))
         .or_else(|| find_table(&all, &["#", "場面", "長さ", "間", "読み上げ", "字幕"]).map(|t| (t, "読み上げ")));
-    let Some((t, nar_name)) = found else {
-        fail!("{file}: 場面の表 (# | 場面 | 長さ | 間 | … | ナレーション (か 読み上げ) | 字幕) が見つからない")
-    };
+    let Some((t, nar_name)) = found else { fail!("{file}: 場面の表 (# | 場面 | 長さ | 間 | … | ナレーション (か 読み上げ) | 字幕) が見つからない") };
     let (c_id, c_title, c_len, c_pause) = (col(t, "#")?, col(t, "場面")?, col(t, "長さ")?, col(t, "間")?);
     let (c_pic, _c_sound, c_nar, c_sub) = (col(t, "絵")?, col(t, "音")?, col(t, nar_name)?, col(t, "字幕")?);
 
@@ -646,11 +644,7 @@ pub fn parse_script(file: &str, md: &str, fallback_credit: Option<String>) -> Re
 
         let cm = CARD.captures(&picture);
         let from_table = chapters.iter().find(|c| c.2 == id);
-        let chapter = if let Some(m) = &cm {
-            Some(Chapter { no: m[1].into(), title: trim(&m[2]).into() })
-        } else {
-            from_table.map(|c| Chapter { no: c.0.clone(), title: c.1.clone() })
-        };
+        let chapter = if let Some(m) = &cm { Some(Chapter { no: m[1].into(), title: trim(&m[2]).into() }) } else { from_table.map(|c| Chapter { no: c.0.clone(), title: c.1.clone() }) };
         if let (Some(m), Some(ft)) = (&cm, from_table)
             && (m[1] != ft.0 || trim(&m[2]) != ft.1)
         {
@@ -676,16 +670,7 @@ pub fn parse_script(file: &str, md: &str, fallback_credit: Option<String>) -> Re
             warnings.push(format!("章 {} の最初の場面 {} が場面の表に無い", c.0, c.2));
         }
     }
-    Ok(Script {
-        title,
-        scenes,
-        readings,
-        reading_skipped,
-        drawings: parse_drawings(md),
-        excluded,
-        warnings,
-        credit: parse_credit(md).or(fallback_credit),
-    })
+    Ok(Script { title, scenes, readings, reading_skipped, drawings: parse_drawings(md), excluded, warnings, credit: parse_credit(md).or(fallback_credit) })
 }
 
 #[cfg(test)]
@@ -736,7 +721,9 @@ mod tests {
 
     #[test]
     fn smashes() {
-        let s = parse_smashes("絵 9。[切る: 「これで、高速代も安く——」の後 / 次: 料金の札 (絵 9 の頭) / 無音 0.8s] BGM を一瞬止める。声は「これで、高速代も安くなります」で作り、… [間: 「合計で、約8400円です」の後 / 無音 0.6s] BGM を少し下げる");
+        let s = parse_smashes(
+            "絵 9。[切る: 「これで、高速代も安く——」の後 / 次: 料金の札 (絵 9 の頭) / 無音 0.8s] BGM を一瞬止める。声は「これで、高速代も安くなります」で作り、… [間: 「合計で、約8400円です」の後 / 無音 0.6s] BGM を少し下げる",
+        );
         assert_eq!(s.len(), 2);
         assert!(s[0].cut);
         assert_eq!(s[0].after.as_deref(), Some("これで、高速代も安く——"));
@@ -751,13 +738,18 @@ mod tests {
 
     #[test]
     fn digest() {
-        let d = parse_digest("ダイジェスト。切る: ① ナンバー枠 (絵 1。1.0 秒) ② 1 に替わる (1.2 秒) ③ 差の行 (絵 8a。1.5 秒)。③ を薄くしながら、場面 1 に入る (0.9 秒)", &["3 → 1".into(), "— (字幕なし)".into()]).unwrap();
+        let d = parse_digest(
+            "ダイジェスト。切る: ① ナンバー枠 (絵 1。1.0 秒) ② 1 に替わる (1.2 秒) ③ 差の行 (絵 8a。1.5 秒)。③ を薄くしながら、場面 1 に入る (0.9 秒)",
+            &["3 → 1".into(), "— (字幕なし)".into()],
+        )
+        .unwrap();
         assert_eq!(d.cuts.len(), 3);
         assert_eq!(d.cuts[1].1, 1.2);
         assert_eq!(d.xfade, 0.9);
         assert_eq!(d.words, vec!["3 → 1".to_string()]);
         assert!(d.heading.is_none());
-        let d = parse_digest("ダイジェスト。見出し「この動画で分かること」「1 ナンバーにした話」(1.5 秒)。カット: ① 札「税金はいくら」(切り抜き: 1-02「税金は」。絵 1。2.0 秒) ② 高速 (1.0 秒)", &[]).unwrap();
+        let d = parse_digest("ダイジェスト。見出し「この動画で分かること」「1 ナンバーにした話」(1.5 秒)。カット: ① 札「税金はいくら」(切り抜き: 1-02「税金は」。絵 1。2.0 秒) ② 高速 (1.0 秒)", &[])
+            .unwrap();
         assert_eq!(d.heading, Some(("この動画で分かること".into(), Some("1 ナンバーにした話".into()), 1.5)));
         assert_eq!(d.labels, vec![Some("税金はいくら".to_string()), None]);
         assert_eq!(d.cuts.len(), 2);

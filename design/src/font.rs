@@ -30,19 +30,8 @@ impl Font {
         let hhea = font.hhea().ctx(|| "字体に hhea の表が無い".into())?;
         let os2 = font.os2().ctx(|| "字体に OS/2 の表が無い".into())?;
         let ascent = hhea.ascender().to_i16() as f64;
-        let (x_height, cap_height) = if os2.version() >= 2 {
-            (os2.sx_height().unwrap_or(0) as f64, os2.s_cap_height().unwrap_or(0) as f64)
-        } else {
-            (0.0, ascent)
-        };
-        Ok(Font {
-            units_per_em: head.units_per_em() as f64,
-            ascent,
-            descent: hhea.descender().to_i16() as f64,
-            cap_height,
-            x_height,
-            font,
-        })
+        let (x_height, cap_height) = if os2.version() >= 2 { (os2.sx_height().unwrap_or(0) as f64, os2.s_cap_height().unwrap_or(0) as f64) } else { (0.0, ascent) };
+        Ok(Font { units_per_em: head.units_per_em() as f64, ascent, descent: hhea.descender().to_i16() as f64, cap_height, x_height, font })
     }
 
     /// 字 (コードポイント) の送り幅 (unitsPerEm の単位)。字形が無ければ .notdef (0 番) の幅
@@ -63,10 +52,7 @@ mod tests {
     /// 前に使っていた fontkit 3.0.0 の layout(ch).advanceWidth と同じ値か (2026-11-22 に fontkit で取った値)
     #[test]
     fn biz_ud_pgothic() {
-        let want: [(&str, [u32; 10]); 2] = [
-            ("Regular", [683, 1290, 1556, 655, 1229, 2007, 1966, 0, 0, 2048]),
-            ("Bold", [683, 1290, 1597, 655, 1229, 2048, 1966, 0, 0, 2048]),
-        ];
+        let want: [(&str, [u32; 10]); 2] = [("Regular", [683, 1290, 1556, 655, 1229, 2007, 1966, 0, 0, 2048]), ("Bold", [683, 1290, 1597, 655, 1229, 2048, 1966, 0, 0, 2048])];
         let cps = ['\u{20}', '\u{31}', '\u{41}', '\u{69}', '\u{3001}', '\u{3042}', '\u{30fc}', '\u{3099}', '\u{ad}', '\u{1f600}'];
         for (weight, widths) in want {
             let bytes = std::fs::read(format!("fonts/BIZUDPGothic-{weight}.ttf")).unwrap();

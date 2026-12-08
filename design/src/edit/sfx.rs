@@ -2,7 +2,7 @@
 //! 音源は使わずコードで作る (AI の生成も録音も使わない)。声の基準 (-16 LUFS) より約 18 dB 下・0.3 秒以下・動きが止まる所で鳴らす
 use std::path::{Path, PathBuf};
 
-use super::voicevox::{pcm_wav, SAMPLE_RATE};
+use super::voicevox::{SAMPLE_RATE, pcm_wav};
 use crate::err::Result;
 
 /// 形: flip (札・ナンバーがめくれる: 短い紙の音)・thud (座席・ブロックが置かれる / 外れる: 低い短い音)・click (仕切りが立つ・チェック: 短い音)

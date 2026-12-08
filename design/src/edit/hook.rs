@@ -11,7 +11,7 @@ use crate::build::write;
 use crate::err::Result;
 use crate::raster::png;
 use crate::svg::{self, Ctx, Part};
-use crate::tokens::{palette, tokens, Palette};
+use crate::tokens::{Palette, palette, tokens};
 
 /// 文 (台本の書き方)・声の聞こえる所の頭と終わり (フレーム)
 pub struct Spoken<'a> {
@@ -127,7 +127,18 @@ pub fn layers(video: &str, scene_id: &str, picture: &str, spoken: &[Spoken], fro
     // 「税金 年4万円以上安く」の 4 は、読み上げで「4万」と言う所から 0 → 4 に数え上げる。「税金」「年」「万円以上安く」は最初から出す
     let tax_a = start_of(tax).max(from);
     let tax_count = at_char(&spoken[tax], "4万").clamp(tax_a, s2);
-    push_anim(&mut out, out_dir, &p, "hook-1-tax", Arc::new(|c, t| svg::hook_gain_text_anim(c, true, t.first().copied().unwrap_or(1.0))), tax_a, s2, &[(tax_count - tax_a, anim.count_up_sec)], fade, fps)?;
+    push_anim(
+        &mut out,
+        out_dir,
+        &p,
+        "hook-1-tax",
+        Arc::new(|c, t| svg::hook_gain_text_anim(c, true, t.first().copied().unwrap_or(1.0))),
+        tax_a,
+        s2,
+        &[(tax_count - tax_a, anim.count_up_sec)],
+        fade,
+        fps,
+    )?;
     push_anim(&mut out, out_dir, &p, "hook-1-jibai", Arc::new(|c, _| svg::hook_gain_text(c, false)), start_of(jibai).max(from), s2, &[], fade, fps)?;
     // 2 段目 意外さ: 3 席の図と吹き出し。「3人乗りで通っています」で取り消し線と「3人乗りで通った」
     let sp = start_of(passed).max(s2);

@@ -10,8 +10,8 @@ use super::{base_name, re};
 use crate::js::{idx16, num, slice16};
 use crate::raster::base64;
 use crate::svg::{self, Ctx, Part};
-use crate::text::{measure, metrics, svg_text, Anchor, TextOpts};
-use crate::tokens::{dark_variant, palette, tokens, type_style, TypeStyle, Weight};
+use crate::text::{Anchor, TextOpts, measure, metrics, svg_text};
+use crate::tokens::{TypeStyle, Weight, dark_variant, palette, tokens, type_style};
 
 /// 動画ごとの「絵 N」→ out/png の部品 (無いものは仮の PNG)
 fn parts_for(video: &str, no: &str) -> &'static [&'static str] {
@@ -85,14 +85,8 @@ fn find_photo(want: &str, photo_dir: Option<&Path>) -> Option<PathBuf> {
 static PART_WORDS: LazyLock<Vec<(Regex, &str)>> = LazyLock::new(|| vec![(re("次の動画"), "end-screen"), (re("料金の札"), "fee-tag"), (re("通達の表紙"), "notice-doc")]);
 
 /// 絵の列の言葉 → 写真 (storyboard-photos の名前の一部)。番号で当たった写真の、どの版を使うかにも使う
-static PHOTO_WORDS: LazyLock<Vec<(Regex, Regex)>> = LazyLock::new(|| {
-    vec![
-        (re("車検証"), re("cert")),
-        (re("保安基準|適合性の書面"), re("hoan")),
-        (re("届出書|届け出の書"), re("todoke")),
-        (re("作る途中の写真"), re("^20260105_")),
-    ]
-});
+static PHOTO_WORDS: LazyLock<Vec<(Regex, Regex)>> =
+    LazyLock::new(|| vec![(re("車検証"), re("cert")), (re("保安基準|適合性の書面"), re("hoan")), (re("届出書|届け出の書"), re("todoke")), (re("作る途中の写真"), re("^20260105_"))]);
 static VARIANT_WORDS: LazyLock<Vec<(Regex, &str)>> = LazyLock::new(|| vec![(re("ドア|積載量"), "door"), (re("外観"), "rear"), (re("ネット|仕切り"), "net")]);
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -339,12 +333,7 @@ pub fn opening_credit(text: &str, dark: bool) -> crate::err::Result<String> {
     let opts = if dark { TextOpts::fill(&dark_variant(&p).text).opacity(0.7) } else { TextOpts::fill(&p.text_muted) };
     // YouTube の上の帯 (96px) より下
     // 改行で 2 行まで (2 行目は「実話をもとにした再現です。…」。2026-11-30)
-    let body = text
-        .split('\n')
-        .enumerate()
-        .map(|(i, l)| svg_text(t.grid.margin, 120.0 + metrics(&s).cap_height + i as f64 * s.size * s.line_height, l, &s, &opts))
-        .collect::<Vec<_>>()
-        .join("\n");
+    let body = text.split('\n').enumerate().map(|(i, l)| svg_text(t.grid.margin, 120.0 + metrics(&s).cap_height + i as f64 * s.size * s.line_height, l, &s, &opts)).collect::<Vec<_>>().join("\n");
     Ok(svg::wrap_svg(&Part { body, ..Default::default() }, None))
 }
 
@@ -356,10 +345,7 @@ pub fn photo_svg(jpeg: &[u8], dim: bool) -> crate::err::Result<String> {
     let body = if dim {
         let p = palette(None)?;
         let ds = p.dark_scene.clone().unwrap_or(p.text.clone());
-        format!(
-            "<rect width=\"{ww}\" height=\"{hh}\" fill=\"{ds}\"/>{img}<rect width=\"{ww}\" height=\"{hh}\" fill=\"{ds}\" opacity=\"{}\"/>",
-            num(tokens().color.opacity.photo_dim)
-        )
+        format!("<rect width=\"{ww}\" height=\"{hh}\" fill=\"{ds}\"/>{img}<rect width=\"{ww}\" height=\"{hh}\" fill=\"{ds}\" opacity=\"{}\"/>", num(tokens().color.opacity.photo_dim))
     } else {
         img
     };
@@ -376,7 +362,7 @@ pub fn paper_ratio(pm: &Pixmap) -> f64 {
         }
         n += 1;
         let [r, g, b] = [px[0], px[1], px[2]].map(|v| v as f64 / 255.0);
-        let lum = 0.2126 * crate::color::to_linear(r) + 0.7152 * crate::color::to_linear(g) + 0.0722 * crate::color::to_linear(b);
+        let lum = crate::color::luminance_rgb([r, g, b]);
         let spread = r.max(g).max(b) - r.min(g).min(b);
         if lum >= 0.5 && spread < 0.15 {
             paper += 1;
@@ -513,7 +499,15 @@ pub fn pictures_for(video: &str, scene: &Scene, script: &Script, photo_dir: Opti
     }
     let mut photos: Vec<String> = match photo_dir {
         Some(d) if d.exists() => std::fs::read_dir(d)
-            .map(|it| it.filter_map(|e| e.ok()).map(|e| e.file_name().to_string_lossy().into_owned()).filter(|f| { let l = f.to_lowercase(); l.ends_with(".jpg") || l.ends_with(".jpeg") }).collect())
+            .map(|it| {
+                it.filter_map(|e| e.ok())
+                    .map(|e| e.file_name().to_string_lossy().into_owned())
+                    .filter(|f| {
+                        let l = f.to_lowercase();
+                        l.ends_with(".jpg") || l.ends_with(".jpeg")
+                    })
+                    .collect()
+            })
             .unwrap_or_default(),
         _ => vec![],
     };

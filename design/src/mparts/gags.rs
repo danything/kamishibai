@@ -6,11 +6,19 @@ use crate::scenes::Scene;
 
 pub const PARTS: &[Scene] = &[
     Scene { id: "m-g-yafuoku", title: "大きい一枚「ヤフオクで売りました」(01 場面 3)", make: |c| gag_card(c, &["ヤフオクで", "売りました"]) },
-    Scene { id: "m-g-cainz", title: "大きい一枚「近所のカインズで買ったもんです。値段は、あとで」(01 場面 11b)", make: |c| gag_card(c, &["近所のカインズで", "買ったもんです", "値段は、あとで"]) },
-    Scene { id: "m-g-iutemiru", title: "大きい一枚「言うてみるもんやな」(01 場面 11c。2026-11-30 に掛け合いの台本に合わせた)", make: |c| gag_card(c, &["言うてみる", "もんやな"]) },
+    Scene {
+        id: "m-g-cainz", title: "大きい一枚「近所のカインズで買ったもんです。値段は、あとで」(01 場面 11b)", make: |c| gag_card(c, &["近所のカインズで", "買ったもんです", "値段は、あとで"])
+    },
+    Scene {
+        id: "m-g-iutemiru", title: "大きい一枚「言うてみるもんやな」(01 場面 11c。2026-11-30 に掛け合いの台本に合わせた)", make: |c| gag_card(c, &["言うてみる", "もんやな"])
+    },
     Scene { id: "m-g-noseru", title: "大きい一枚「乗せる人がおらん」(01 場面 12)", make: |c| gag_card(c, &["どうせ", "乗せる人がおらん"]) },
-    Scene { id: "m-g-gyosha", title: "大きい一枚「業者に頼むと、浮いた税金が消えます」(01 場面 17)", make: |c| gag_card(c, &["業者に頼むと", "浮いた税金が", "消えます"]) },
-    Scene { id: "m-g-nedan", title: "大きい一枚「カインズのネットの値段は、覚えてません」(01 場面 17b)", make: |c| gag_card(c, &["カインズのネットの", "値段は、覚えてません"]) },
+    Scene {
+        id: "m-g-gyosha", title: "大きい一枚「業者に頼むと、浮いた税金が消えます」(01 場面 17)", make: |c| gag_card(c, &["業者に頼むと", "浮いた税金が", "消えます"])
+    },
+    Scene {
+        id: "m-g-nedan", title: "大きい一枚「カインズのネットの値段は、覚えてません」(01 場面 17b)", make: |c| gag_card(c, &["カインズのネットの", "値段は、覚えてません"])
+    },
     Scene { id: "m-g-katai", title: "大きい一枚「寝心地は、硬いです」(01 場面 19)", make: |c| gag_card(c, &["寝心地は、", "硬いです"]) },
 ];
 
@@ -48,11 +56,7 @@ mod tests {
             let pal = crate::tokens::palette(None).unwrap();
             let c = Ctx { p: &pal };
             let body = (sc.make)(&c).body;
-            let ys: Vec<f64> = body
-                .split("y=\"")
-                .skip(1)
-                .filter_map(|s| s.split('"').next()?.parse::<f64>().ok())
-                .collect();
+            let ys: Vec<f64> = body.split("y=\"").skip(1).filter_map(|s| s.split('"').next()?.parse::<f64>().ok()).collect();
             assert!(ys.iter().all(|&y| y < 780.0), "{} の字か線が字幕の帯にかかる: {ys:?}", sc.id);
         }
     }

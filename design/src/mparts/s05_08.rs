@@ -20,11 +20,6 @@ pub(crate) fn guard(x: f64, y: f64, w: f64, h: f64) -> String {
     rect(x, y, w, h, RectOpts { fill: Some("none"), rx: Some(0.0), ..Default::default() })
 }
 
-/// 囲み (callout。§1.6 で全部字の色・3px・角 4px)
-pub(crate) fn boxl(c: &Ctx, x: f64, y: f64, w: f64, h: f64) -> String {
-    rect(x, y, w, h, RectOpts { stroke: Some(&c.p.text), sw: Some(3.0), rx: Some(4.0), ..Default::default() })
-}
-
 /// チェック (12fps の手書き風の線。字の色。床の 2 色と並んでも差し色を増やさない)。(x, y) は 40px の箱の左上
 pub(crate) fn tick(c: &Ctx, x: f64, y: f64) -> String {
     format!(
@@ -156,25 +151,19 @@ pub(crate) fn fp_line_label(c: &Ctx) -> String {
 /// 席の真下の人の床 (青) と、その上の席の線
 pub(crate) fn fp_people_under(c: &Ctx) -> String {
     let p = c.p;
-    [
-        rect(xf(SEAT_FRONT + 455.0), yf(160.0), 455.0 * K, 510.0 * K, RectOpts { fill: Some(&p.people), rx: Some(4.0), ..Default::default() }),
-        seat_rect(c, SEAT_FRONT, 160.0, 510.0, "none", false),
-    ]
-    .join("\n")
+    [rect(xf(SEAT_FRONT + 455.0), yf(160.0), 455.0 * K, 510.0 * K, RectOpts { fill: Some(&p.people), rx: Some(4.0), ..Default::default() }), seat_rect(c, SEAT_FRONT, 160.0, 510.0, "none", false)]
+        .join("\n")
 }
 
 /// 前 25cm の帯と寸法「250」
 pub(crate) fn fp_people_front(c: &Ctx) -> String {
     let p = c.p;
-    [
-        rect(xf(SEAT_FRONT), yf(160.0), 250.0 * K, 510.0 * K, RectOpts { fill: Some(&p.people), rx: Some(0.0), ..Default::default() }),
-        dim_h(c, xf(SEAT_FRONT), xf(BAND_FRONT), Y0 - 22.0, "250"),
-    ]
-    .join("\n")
+    [rect(xf(SEAT_FRONT), yf(160.0), 250.0 * K, 510.0 * K, RectOpts { fill: Some(&p.people), rx: Some(0.0), ..Default::default() }), dim_h(c, xf(SEAT_FRONT), xf(BAND_FRONT), Y0 - 22.0, "250")]
+        .join("\n")
 }
 
 pub(crate) fn fp_callout_seat(c: &Ctx) -> String {
-    boxl(c, xf(SEAT_FRONT + 455.0) - 10.0, yf(160.0) - 10.0, 455.0 * K + 20.0, 510.0 * K + 20.0)
+    callout_box(c, xf(SEAT_FRONT + 455.0) - 10.0, yf(160.0) - 10.0, 455.0 * K + 20.0, 510.0 * K + 20.0)
 }
 
 /// 縦の寸法線 (値は線の左)
@@ -362,13 +351,7 @@ const B5_SHIFT: f64 = -560.0;
 const D5_ROW_TEXT: &str = "荷物と人の場所の決まり";
 
 /// 読んだ決まり (名前と、その中身の短い説明)。読み上げの順
-const LAWS: [(&str, &str); 5] = [
-    ("法律", "道路運送車両法"),
-    ("政令", "施行令"),
-    ("省令", "保安基準・施行規則"),
-    ("通達", "用途等の区分"),
-    ("審査事務規程", "NALTEC"),
-];
+const LAWS: [(&str, &str); 5] = [("法律", "道路運送車両法"), ("政令", "施行令"), ("省令", "保安基準・施行規則"), ("通達", "用途等の区分"), ("審査事務規程", "NALTEC")];
 /// 札の積み (x, 一番上の y, 幅, 高さ, 間隔)
 const LAW_X: f64 = 800.0;
 const LAW_Y: f64 = 170.0;
@@ -640,7 +623,7 @@ fn m_8b_naltec(c: &Ctx) -> Part {
     v.push(svg_text(x + 40.0, ry + 10.0, "座席を外した床 → 荷物の床", &type_style("xs"), &tf(&p.text)));
     v.push(svg_text(x, y + h + 30.0, DN_SOURCE, &type_style("xs"), &tf(&p.text_muted)));
     v.push(el("囲み 4-17"));
-    v.push(boxl(c, x + 26.0, ry - 26.0, w - 52.0, 52.0));
+    v.push(callout_box(c, x + 26.0, ry - 26.0, w - 52.0, 52.0));
     v.push(el("独立行政法人"));
     v.push(tag(c, x + w + 30.0, 480.0, "独立行政法人 (NALTEC)", "xs", &p.text).0);
     v.push(el("?"));

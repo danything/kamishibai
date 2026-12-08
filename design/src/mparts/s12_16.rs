@@ -44,11 +44,6 @@ fn circle(cx: f64, cy: f64, r: f64, fill: &str, stroke: &str, sw: f64) -> String
     format!("<circle cx=\"{cx:.1}\" cy=\"{cy:.1}\" r=\"{r:.1}\" fill=\"{fill}\" stroke=\"{stroke}\" stroke-width=\"{sw}\"/>")
 }
 
-/// 囲み (callout。3px・字の色・角 4px。§1.6 で囲みは全部字の色)
-fn box_t(c: &Ctx, x: f64, y: f64, w: f64, h: f64) -> String {
-    rect(x, y, w, h, RectOpts { stroke: Some(&c.p.text), sw: Some(3.0), rx: Some(4.0), ..Default::default() })
-}
-
 /// 小さなカレンダー (calendar-mini。毎年の印)。(x, y) は左上、s は一辺
 fn calendar_mini(c: &Ctx, x: f64, y: f64, s: f64) -> String {
     let p = c.p;
@@ -161,11 +156,7 @@ impl Geo {
         if bold {
             s = s.weight(Weight::Bold);
         }
-        if i > 0 {
-            svg_text(self.right(i), y, v, &s, &tf(fill).anchor(Anchor::End).tabular())
-        } else {
-            svg_text(self.col_x(0), y, v, &s, &tf(fill))
-        }
+        if i > 0 { svg_text(self.right(i), y, v, &s, &tf(fill).anchor(Anchor::End).tabular()) } else { svg_text(self.col_x(0), y, v, &s, &tf(fill)) }
     }
     /// 枠と見出しの行・見出しの下の線・単位
     fn frame(&self, c: &Ctx, a: &Table) -> String {
@@ -258,7 +249,7 @@ pub fn m12_ruler(c: &Ctx) -> Part {
     v.push(svg_text(cx(6), 330.0, "貨客兼用", &bold, &tf(&p.text).anchor(Anchor::Middle)));
     v.push(line(x0 + cell * 3.0, 290.0, x0 + cell * 3.0, cy0 + ch + 10.0, &p.text, t.stroke.rule, ""));
     v.push(el("囲み 4-8"));
-    v.push(box_t(c, x0 + cell * 3.0 - 4.0, cy0 - 12.0, cell * 5.0 + 8.0, ch + 24.0));
+    v.push(callout_box(c, x0 + cell * 3.0 - 4.0, cy0 - 12.0, cell * 5.0 + 8.0, ch + 24.0));
     // 税の帯 (tax-bands)
     let sm = type_style("sm");
     let band = |x: f64, y: f64, w: f64, label: &str| {
@@ -273,7 +264,7 @@ pub fn m12_ruler(c: &Ctx) -> Part {
     v.push(el("排気量の税"));
     v.push(band(x0 + cell * 3.0 + 4.0, 560.0, cell * 5.0 - 8.0, "排気量の税"));
     v.push(el("囲み 1-3"));
-    v.push(box_t(c, x0 - 4.0, cy0 - 12.0, cell * 3.0 + 8.0, ch + 24.0));
+    v.push(callout_box(c, x0 - 4.0, cy0 - 12.0, cell * 3.0 + 8.0, ch + 24.0));
     v.push(el("トラック"));
     v.push(svg_text(cx(2), 330.0, "トラック", &bold, &tf(&p.text).anchor(Anchor::Middle)));
     v.push(el("排気量 なし"));
@@ -297,7 +288,7 @@ pub fn m12_ruler(c: &Ctx) -> Part {
     v.push(arrow(ax1, vb - cap / 2.0, ax2, vb - cap / 2.0, &p.text, 3.0));
     v.push(svg_text((ax1 + ax2) / 2.0, vb - cap / 2.0 - 18.0, "×2", &type_style("sm").weight(Weight::Bold), &tf(&p.text).anchor(Anchor::Middle)));
     v.push(el("囲み 3-4"));
-    v.push(box_t(c, x0 + cell * 2.0 - 4.0, cy0 - 18.0, cell * 2.0 + 8.0, ch + 36.0));
+    v.push(callout_box(c, x0 + cell * 2.0 - 4.0, cy0 - 18.0, cell * 2.0 + 8.0, ch + 36.0));
     // 12-10「席が1つ増えるだけで。」のあとの型 3 の間 (2026-11-28、笑いどころの間の決まり): 画を止め、無音の頭で本体のものさしの
     // 4 人目の箱を 1 回だけ明るくする (前の右下の小さな席と棒・注釈は外した)
     v.push(el("光 4"));

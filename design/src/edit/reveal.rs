@@ -318,11 +318,7 @@ pub fn element_svg(e: &Element, enter: &Enter, p: f64, rise: f64) -> String {
         Enter::Grow => {
             // 縦長なら下から、横長なら左から
             let (x0, y0, x1, y1) = bbox(&e.svg);
-            if y1 - y0 > x1 - x0 {
-                clip(&id, x0, y1 - (y1 - y0) * k, x1 - x0, (y1 - y0) * k, &e.svg)
-            } else {
-                clip(&id, x0, y0, (x1 - x0) * k, y1 - y0, &e.svg)
-            }
+            if y1 - y0 > x1 - x0 { clip(&id, x0, y1 - (y1 - y0) * k, x1 - x0, (y1 - y0) * k, &e.svg) } else { clip(&id, x0, y0, (x1 - x0) * k, y1 - y0, &e.svg) }
         }
         Enter::Count => {
             // 字の中の数を数え上げる (タグの外の数だけ)。図形も一緒なら、頭の短い間にフェードで出す

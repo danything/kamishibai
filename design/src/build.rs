@@ -8,10 +8,10 @@ use crate::err::{Ctx, Result};
 use crate::fusion::TEMPLATES;
 use crate::js::{fixed, num, round};
 use crate::raster::{png, png_width};
-use crate::scenes::{tax_table, LEGEND};
+use crate::scenes::{LEGEND, tax_table};
 use crate::svg::{self, wrap_svg};
-use crate::text::{svg_text, TextOpts};
-use crate::tokens::{dark_variant, palette, palette_names, tokens, type_style, Palette};
+use crate::text::{TextOpts, svg_text};
+use crate::tokens::{Palette, dark_variant, palette, palette_names, tokens, type_style};
 use crate::zip::zip;
 
 const OUT: &str = "out";
@@ -50,12 +50,7 @@ fn frame(x: f64, y: f64, inner: &str, w: f64, h: f64, bg: Option<&Palette>) -> S
 }
 
 fn svg_doc(w: f64, h: f64, parts: &[String]) -> String {
-    format!(
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\">\n{}\n</svg>\n",
-        parts.join("\n"),
-        w = num(w),
-        h = num(h)
-    )
+    format!("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\">\n{}\n</svg>\n", parts.join("\n"), w = num(w), h = num(h))
 }
 
 fn specimen(pal: &Palette) -> String {
@@ -194,9 +189,7 @@ fn candidate_sheet(pal: &Palette) -> String {
 
 fn affinity_md(p: &Palette) -> String {
     let t = tokens();
-    let rgb = |hex: &str| {
-        [1, 3, 5].iter().map(|&i| i64::from_str_radix(hex.get(i..i + 2).unwrap_or(""), 16).map(|v| v.to_string()).unwrap_or("NaN".into())).collect::<Vec<_>>().join(", ")
-    };
+    let rgb = |hex: &str| [1, 3, 5].iter().map(|&i| i64::from_str_radix(hex.get(i..i + 2).unwrap_or(""), 16).map(|v| v.to_string()).unwrap_or("NaN".into())).collect::<Vec<_>>().join(", ");
     let o = &t.color.opacity;
     let st = &t.stroke;
     let dark = dark_variant(p);
@@ -286,7 +279,13 @@ pub fn run(palette_name: Option<&str>) -> Result<()> {
     } else {
         println!("部品の安全域: 外に出ている部品 {} 個 (out/safe-area.md)", outside.len());
     }
-    write(out.join("safe-area.md"), format!("# 文字の安全域の外に出ている部品 (build が書く)\n\n{}\n", if outside.is_empty() { "- なし".to_string() } else { outside.iter().map(|o| format!("- {o}")).collect::<Vec<_>>().join("\n") }))?;
+    write(
+        out.join("safe-area.md"),
+        format!(
+            "# 文字の安全域の外に出ている部品 (build が書く)\n\n{}\n",
+            if outside.is_empty() { "- なし".to_string() } else { outside.iter().map(|o| format!("- {o}")).collect::<Vec<_>>().join("\n") }
+        ),
+    )?;
 
     // ---- 見本 (部品の一覧を 1 枚に) ------------------------------------------
     let spec = specimen(&p);

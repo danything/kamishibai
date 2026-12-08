@@ -4,9 +4,9 @@ use serde_json::{Map, Value};
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-use crate::err::{bail, Ctx, Result};
+use crate::err::{Ctx, Result, bail};
 use crate::js::json;
-use crate::tokens::{tokens, Kansai};
+use crate::tokens::{Kansai, tokens};
 
 use super::kansai::{self, Phrase};
 
@@ -138,12 +138,7 @@ pub fn synth_with(text: &str, preset: &Map<String, Value>, rate: Option<u32>, ed
     // 話者 (スタイル) は preset の "speaker" で文ごとに替えられる (2026-11-28。スマッシュカットの言いかけだけ)
     let speaker = preset.get("speaker").and_then(|v| v.as_u64()).map(|v| v as u32).unwrap_or(tokens().voice.speaker_id);
     let a = agent();
-    let mut q: Value = a
-        .post(format!("{}/audio_query?speaker={speaker}&text={}", base(), enc(text)))
-        .send_empty()
-        .ctx(|| format!("audio_query: {text}"))?
-        .body_mut()
-        .read_json()?;
+    let mut q: Value = a.post(format!("{}/audio_query?speaker={speaker}&text={}", base(), enc(text))).send_empty().ctx(|| format!("audio_query: {text}"))?.body_mut().read_json()?;
     let kana = q.get("kana").and_then(|k| k.as_str()).unwrap_or("").to_string();
     let o = q.as_object_mut().ctx(|| "audio_query の形が違う".into())?;
     for (k, v) in preset.iter().filter(|(k, _)| k.as_str() != "speaker") {
@@ -258,13 +253,7 @@ pub fn silence(w: &WavInfo) -> Silence {
             run = 0;
         }
     }
-    Silence {
-        lead_sec: lead as f64 / 100.0,
-        trail_sec: trail as f64 / 100.0,
-        longest_gap_sec: longest as f64 / 100.0,
-        peak_db: 20.0 * (peak + 1e-9).log10(),
-        all_silent: lead >= n,
-    }
+    Silence { lead_sec: lead as f64 / 100.0, trail_sec: trail as f64 / 100.0, longest_gap_sec: longest as f64 / 100.0, peak_db: 20.0 * (peak + 1e-9).log10(), all_silent: lead >= n }
 }
 
 /// 16bit・モノラルの WAV

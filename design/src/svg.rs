@@ -3,8 +3,8 @@
 //! 色・字体・線・角はすべて tokens.json から。
 use crate::color::contrast;
 use crate::js::{locale, num, r, round};
-use crate::text::{measure, metrics, svg_lines, svg_text, Anchor, TextOpts};
-use crate::tokens::{tokens, type_style, Palette, TypeStyle, Weight};
+use crate::text::{Anchor, TextOpts, measure, metrics, svg_lines, svg_text};
+use crate::tokens::{Palette, TypeStyle, Weight, tokens, type_style};
 
 pub(crate) fn w() -> f64 {
     tokens().video.width
@@ -56,10 +56,7 @@ pub fn rect(x: f64, y: f64, rw: f64, rh: f64, a: RectOpts) -> String {
         num(r(rh)),
         num(a.rx.unwrap_or(t.radius.all)),
         a.fill.unwrap_or("none"),
-        a.stroke
-            .filter(|s| !s.is_empty())
-            .map(|s| format!(" stroke=\"{s}\" stroke-width=\"{}\"", num(a.sw.unwrap_or(t.stroke.hairline))))
-            .unwrap_or_default(),
+        a.stroke.filter(|s| !s.is_empty()).map(|s| format!(" stroke=\"{s}\" stroke-width=\"{}\"", num(a.sw.unwrap_or(t.stroke.hairline)))).unwrap_or_default(),
         a.opacity.map(|o| format!(" opacity=\"{}\"", num(o))).unwrap_or_default(),
         a.dash.filter(|d| !d.is_empty()).map(|d| format!(" stroke-dasharray=\"{d}\"")).unwrap_or_default(),
     )
@@ -306,11 +303,30 @@ fn subtitle_lines(c: &Ctx, text: &str, ruby: &[(String, String)]) -> Part {
     subtitle_lines_with(c, text, ruby, None, true)
 }
 
+/// ルビの無い字幕 n 行の、行のベースライン (上から) と、ベースラインから板 (板が無ければ字) の上の端・下の端までの長さ。
+/// subtitle_lines_with と同じ置き方 (最後の行の下の端を subtitle.position.bottom に・板と板の間は 4px 以上)。目安と Fusion のテンプレートが使う
+pub fn subtitle_rows(n: usize) -> (Vec<f64>, f64, f64) {
+    let t = tokens();
+    let s = crate::tokens::sub_style();
+    let m = metrics(&s);
+    let pad_y = crate::tokens::sub_plate().map(|pl| pl.pad_y_em * s.size).unwrap_or(0.0);
+    let (above, below) = (s.size * 0.88 + pad_y, m.descent + pad_y);
+    let step = s.size * s.line_height;
+    let n = n.max(1);
+    let mut bases = vec![0.0; n];
+    bases[n - 1] = t.subtitle.position.bottom - m.descent;
+    for i in (0..n - 1).rev() {
+        bases[i] = bases[i + 1] - step.max(below + 4.0 + above);
+    }
+    (bases, above, below)
+}
+
 /// 板つきの字幕で、字の色を替える (話者ごとの字幕の色。2026-11-30)。plates = false なら板と影を描かない (字の点だけ。読めるかを測るとき)
 pub fn subtitle_lines_with(c: &Ctx, text: &str, ruby: &[(String, String)], fg_over: Option<&str>, plates_on: bool) -> Part {
     let t = tokens();
     let Some(pl) = crate::tokens::sub_plate() else { return subtitle(c, text) };
-    let base_p = crate::tokens::palette(None).unwrap_or_else(|_| c.p.clone());
+    // 板と字の色は、その絵の色の候補 (暗い場面の変種でも元の候補) から取る。暗い場面でも板は同じ
+    let base_p = crate::tokens::palette(Some(&c.p.name)).unwrap_or_else(|_| c.p.clone());
     let plate_fill = base_p.dark_scene.clone().unwrap_or(base_p.text.clone());
     let fg = fg_over.map(String::from).unwrap_or_else(|| crate::tokens::dark_variant(&base_p).text);
     let s = crate::tokens::sub_style();
@@ -419,22 +435,10 @@ pub fn bubble(c: &Ctx, text: &str, struck: bool) -> Part {
     let x = 560.0;
     let y = 280.0;
     let base = y + pad_y + m.cap_height + 4.0;
-    let tail = format!(
-        "<path d=\"M{},{} L{},{} L{},{} Z\" fill=\"{}\"/>",
-        num(r(x + 56.0)),
-        num(r(y + bh - 1.0)),
-        num(r(x + 56.0)),
-        num(r(y + bh + 28.0)),
-        num(r(x + 92.0)),
-        num(r(y + bh - 1.0)),
-        p.surface
-    );
+    let tail =
+        format!("<path d=\"M{},{} L{},{} L{},{} Z\" fill=\"{}\"/>", num(r(x + 56.0)), num(r(y + bh - 1.0)), num(r(x + 56.0)), num(r(y + bh + 28.0)), num(r(x + 92.0)), num(r(y + bh - 1.0)), p.surface);
     let text_opacity = if struck { t.color.opacity.disabled } else { 1.0 };
-    let strike = if struck {
-        line(x + pad_x - 6.0, base - m.cap_height * 0.4, x + bw - pad_x + 6.0, base - m.cap_height * 0.4, &p.text, t.stroke.emphasis, "")
-    } else {
-        String::new()
-    };
+    let strike = if struck { line(x + pad_x - 6.0, base - m.cap_height * 0.4, x + bw - pad_x + 6.0, base - m.cap_height * 0.4, &p.text, t.stroke.emphasis, "") } else { String::new() };
     Part::body(format!(
         "{}{tail}\n{}\n{strike}",
         rect(x, y, bw, bh, RectOpts { fill: Some(&p.surface), ..Default::default() }),
@@ -611,11 +615,7 @@ pub fn table_anim(c: &Ctx, a: &Table, rows_p: &[f64]) -> Part {
     let rp = |k: usize| crate::tokens::ease_out(rows_p.get(k).copied().unwrap_or(1.0));
     let wrap_row = |k: usize, body: String| -> String {
         let e = rp(k);
-        if e >= 1.0 {
-            body
-        } else {
-            format!("<g opacity=\"{}\" transform=\"translate(0 {})\">{body}</g>", num((e * 1000.0).round() / 1000.0), num((-rise * (1.0 - e) * 10.0).round() / 10.0))
-        }
+        if e >= 1.0 { body } else { format!("<g opacity=\"{}\" transform=\"translate(0 {})\">{body}</g>", num((e * 1000.0).round() / 1000.0), num((-rise * (1.0 - e) * 10.0).round() / 10.0)) }
     };
     let p = c.p;
     let t = tokens();
@@ -648,11 +648,7 @@ pub fn table_anim(c: &Ctx, a: &Table, rows_p: &[f64]) -> Part {
     let panel_h = pad + head_h + row_h * a.rows.len() as f64 + ans_h + pad - 16.0;
     let col_x = |i: usize| x0 + pad + widths[..i].iter().fold(0.0, |s, w| s + w) + col_gap * i as f64;
     let text_at = |i: usize, y: f64, v: &str, s: &TypeStyle, fill: &str| {
-        if i > 0 {
-            svg_text(col_x(i) + widths[i], y, v, s, &tf(fill).anchor(Anchor::End).tabular())
-        } else {
-            svg_text(col_x(i), y, v, s, &tf(fill))
-        }
+        if i > 0 { svg_text(col_x(i) + widths[i], y, v, s, &tf(fill).anchor(Anchor::End).tabular()) } else { svg_text(col_x(i), y, v, s, &tf(fill)) }
     };
     let mut parts = vec![rect(x0, y0, panel_w, panel_h, RectOpts { fill: Some(&p.surface), ..Default::default() })];
     let head_base = y0 + pad + metrics(&hs).cap_height;
@@ -747,13 +743,7 @@ pub fn chart(c: &Ctx, a: &Chart) -> Part {
         let x_end = a.x_max.min(a.y_max / s.per_x);
         let color = p.role(s.color).unwrap_or("");
         parts.push(line(xf(0.0), yf(0.0), xf(x_end), yf(x_end * s.per_x), color, t.stroke.car_line, " stroke-linecap=\"round\""));
-        parts.push(svg_text(
-            xf(x_end) + 16.0,
-            yf(x_end * s.per_x) + metrics(&ls).cap_height / 2.0 + if x_end < a.x_max { 24.0 } else { 0.0 },
-            s.label,
-            &ls,
-            &tf(color),
-        ));
+        parts.push(svg_text(xf(x_end) + 16.0, yf(x_end * s.per_x) + metrics(&ls).cap_height / 2.0 + if x_end < a.x_max { 24.0 } else { 0.0 }, s.label, &ls, &tf(color)));
         if let Some((tv, _)) = a.threshold {
             let cx = tv / s.per_x;
             parts.push(line(xf(cx), yf(tv), xf(cx), b, color, t.stroke.hairline, " stroke-dasharray=\"4 6\""));
@@ -924,7 +914,13 @@ pub fn flow(c: &Ctx, steps: &[&str], crossed: &[usize], active: Option<usize>) -
             bh,
             RectOpts {
                 fill: Some(if cr { "none" } else { &p.surface }),
-                stroke: if act { Some(&p.emphasis) } else if cr { Some(&p.text_muted) } else { None },
+                stroke: if act {
+                    Some(&p.emphasis)
+                } else if cr {
+                    Some(&p.text_muted)
+                } else {
+                    None
+                },
                 sw: Some(if act { t.stroke.emphasis } else { t.stroke.hairline }),
                 dash: if cr { Some("6 6") } else { None },
                 ..Default::default()
@@ -972,13 +968,7 @@ pub fn floor_plan(c: &Ctx) -> Part {
         if counted {
             rect(xf(front + 455.0), yf(left), 455.0 * k, 510.0 * k, RectOpts { stroke: Some(&p.text), sw: Some(t.stroke.dimension), rx: Some(t.radius.all), ..Default::default() })
         } else {
-            rect(
-                xf(front + 455.0),
-                yf(left),
-                455.0 * k,
-                510.0 * k,
-                RectOpts { fill: Some(&p.text_muted), opacity: Some(t.color.opacity.disabled), rx: Some(t.radius.all), ..Default::default() },
-            )
+            rect(xf(front + 455.0), yf(left), 455.0 * k, 510.0 * k, RectOpts { fill: Some(&p.text_muted), opacity: Some(t.color.opacity.disabled), rx: Some(t.radius.all), ..Default::default() })
         }
     };
     parts.push(seat(1150.0, 160.0, false));
@@ -995,15 +985,7 @@ pub fn floor_plan(c: &Ctx) -> Part {
     parts.push(svg_text(xf(rear) + (cargo_l * k) / 2.0, yf(1795.0 - 247.0 - cargo_w / 2.0) + 12.0, "2.60", &ns, &tf(on_cargo).anchor(Anchor::Middle).tabular()));
     parts.push(svg_text(xf(rear) + (cargo_l * k) / 2.0, yf(1795.0 - 247.0 - cargo_w / 2.0) + 56.0, "m²", &ls, &tf(on_cargo).anchor(Anchor::Middle)));
     parts.push(svg_text(xf(seat_front + 705.0) + (705.0 * k) / 2.0, y0 - 32.0, "0.36 m²", &ls, &tf(&p.text).anchor(Anchor::Middle).tabular()));
-    parts.push(line(
-        xf(seat_front + 705.0) + (705.0 * k) / 2.0,
-        y0 - 20.0,
-        xf(seat_front + 705.0) + (705.0 * k) / 2.0,
-        yf(160.0) - 4.0,
-        &p.people,
-        t.stroke.hairline,
-        "",
-    ));
+    parts.push(line(xf(seat_front + 705.0) + (705.0 * k) / 2.0, y0 - 20.0, xf(seat_front + 705.0) + (705.0 * k) / 2.0, yf(160.0) - 4.0, &p.people, t.stroke.hairline, ""));
     parts.push(svg_text(xf(1150.0 + 455.0 / 2.0), y0 + wid + 56.0, "数えない", &ls, &tf(&p.text_muted).anchor(Anchor::Middle)));
     parts.push(dimension(c, xf(rear), xf(rear - cargo_l), y0 + wid + 72.0, "2,000"));
     parts.push(dimension_v(c, x0 - 40.0, yf(1795.0 - 247.0 - cargo_w), yf(1795.0 - 247.0), "1,300", true));
@@ -1049,7 +1031,13 @@ pub fn guides(c: &Ctx) -> Part {
         parts.push(rect(g.margin + i as f64 * (g.column_width + g.gutter), 0.0, g.column_width, h(), RectOpts { fill: Some(&p.people), opacity: Some(0.06), rx: Some(0.0), ..Default::default() }));
     }
     let sa = &t.safe_area;
-    parts.push(rect(sa.action.x, sa.action.y, w() - sa.action.x * 2.0, h() - sa.action.y * 2.0, RectOpts { stroke: Some(&p.people), sw: Some(2.0), rx: Some(0.0), dash: Some("12 8"), ..Default::default() }));
+    parts.push(rect(
+        sa.action.x,
+        sa.action.y,
+        w() - sa.action.x * 2.0,
+        h() - sa.action.y * 2.0,
+        RectOpts { stroke: Some(&p.people), sw: Some(2.0), rx: Some(0.0), dash: Some("12 8"), ..Default::default() },
+    ));
     parts.push(rect(sa.title.x, sa.title.y, w() - sa.title.x * 2.0, h() - sa.title.y * 2.0, RectOpts { stroke: Some(&p.people), sw: Some(2.0), rx: Some(0.0), ..Default::default() }));
     parts.push(svg_text(sa.title.x + 8.0, sa.title.y + 36.0, "タイトルのセーフエリア 90%", &ts, &tf(&p.people)));
     parts.push(svg_text(w() - sa.action.x - 8.0, sa.action.y + 30.0, "アクションのセーフエリア 93%", &ts, &tf(&p.people).anchor(Anchor::End)));
@@ -1067,11 +1055,16 @@ pub fn guides(c: &Ctx) -> Part {
     }
     // 字幕の場所
     let sub = &t.subtitle.position;
-    let s = type_style("md");
-    let sub_w = t.subtitle.max_chars_per_line as f64 * s.size;
-    let sub_h = s.size * s.line_height * (t.subtitle.max_lines as f64 - 1.0) + s.size;
-    parts.push(rect(sub.x - sub_w / 2.0, sub.bottom - sub_h, sub_w, sub_h, RectOpts { stroke: Some(&p.cargo), sw: Some(2.0), rx: Some(0.0), dash: Some("6 6"), ..Default::default() }));
-    parts.push(svg_text(sub.x - sub_w / 2.0, sub.bottom - sub_h - 12.0, "字幕 (13 字 × 2 行)", &ts, &tf(&p.cargo)));
+    // 字幕の字 (subtitle.size) で 1 行の字数 × 行の数。板があれば板の外側まで (ルビの無い行)
+    let s = crate::tokens::sub_style();
+    let pad_x = crate::tokens::sub_plate().map(|pl| pl.pad_x_em * s.size).unwrap_or(0.0);
+    let (bases, above, below) = subtitle_rows(t.subtitle.max_lines);
+    let sub_w = t.subtitle.max_chars_per_line as f64 * s.size + pad_x * 2.0;
+    let (sub_top, sub_bottom) = (bases[0] - above, bases[bases.len() - 1] + below);
+    let sub_h = sub_bottom - sub_top;
+    parts.push(rect(sub.x - sub_w / 2.0, sub_top, sub_w, sub_h, RectOpts { stroke: Some(&p.cargo), sw: Some(2.0), rx: Some(0.0), dash: Some("6 6"), ..Default::default() }));
+    let label = format!("字幕 ({} 字 × {} 行・{}px)", t.subtitle.max_chars_per_line, t.subtitle.max_lines, num(s.size));
+    parts.push(svg_text(sub.x - sub_w / 2.0, sub_top - 12.0, &label, &ts, &tf(&p.cargo)));
     Part::body(parts.join("\n"))
 }
 
@@ -1135,12 +1128,7 @@ pub fn wrap_svg(part: &Part, with_bg: Option<&Palette>) -> String {
         Some(p) if !part.bg => format!("<rect width=\"{}\" height=\"{}\" fill=\"{}\"/>", num(pw), num(ph), p.bg),
         _ => String::new(),
     };
-    format!(
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\">\n{bg}{}\n</svg>\n",
-        part.body,
-        w = num(pw),
-        h = num(ph)
-    )
+    format!("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\">\n{bg}{}\n</svg>\n", part.body, w = num(pw), h = num(ph))
 }
 
 // ---- 冒頭 (01 の絵 15、4 段) -------------------------------------------------------
@@ -1296,7 +1284,13 @@ pub fn seats_stage(c: &Ctx, x0: f64, y0: f64, k: f64, stage: usize) -> String {
         if kept {
             rect(xf(front + 455.0), yf(left), 455.0 * k, sw_mm * k, RectOpts { fill: Some(&p.surface), stroke: Some(&p.text), sw: Some(t.stroke.rule), rx: Some(t.radius.all), ..Default::default() })
         } else {
-            rect(xf(front + 455.0), yf(left), 455.0 * k, sw_mm * k, RectOpts { stroke: Some(&p.text_muted), sw: Some(t.stroke.dimension), rx: Some(t.radius.all), dash: Some("10 8"), ..Default::default() })
+            rect(
+                xf(front + 455.0),
+                yf(left),
+                455.0 * k,
+                sw_mm * k,
+                RectOpts { stroke: Some(&p.text_muted), sw: Some(t.stroke.dimension), rx: Some(t.radius.all), dash: Some("10 8"), ..Default::default() },
+            )
         }
     };
     // 前の 2 席
@@ -1325,21 +1319,9 @@ pub fn bubble_at(c: &Ctx, x: f64, y: f64, text: &str, struck: bool) -> String {
     let m = metrics(&s);
     let bh = m.cap_height + m.descent + pad_y * 2.0 + 8.0;
     let base = y + pad_y + m.cap_height + 4.0;
-    let tail = format!(
-        "<path d=\"M{},{} L{},{} L{},{} Z\" fill=\"{}\"/>",
-        num(r(x + 56.0)),
-        num(r(y + bh - 1.0)),
-        num(r(x + 56.0)),
-        num(r(y + bh + 28.0)),
-        num(r(x + 92.0)),
-        num(r(y + bh - 1.0)),
-        p.surface
-    );
-    let strike = if struck {
-        line(x + pad_x - 6.0, base - m.cap_height * 0.4, x + bw - pad_x + 6.0, base - m.cap_height * 0.4, &p.text, t.stroke.emphasis, "")
-    } else {
-        String::new()
-    };
+    let tail =
+        format!("<path d=\"M{},{} L{},{} L{},{} Z\" fill=\"{}\"/>", num(r(x + 56.0)), num(r(y + bh - 1.0)), num(r(x + 56.0)), num(r(y + bh + 28.0)), num(r(x + 92.0)), num(r(y + bh - 1.0)), p.surface);
+    let strike = if struck { line(x + pad_x - 6.0, base - m.cap_height * 0.4, x + bw - pad_x + 6.0, base - m.cap_height * 0.4, &p.text, t.stroke.emphasis, "") } else { String::new() };
     format!(
         "{}{tail}\n{}\n{strike}",
         rect(x, y, bw, bh, RectOpts { fill: Some(&p.surface), ..Default::default() }),
@@ -1402,11 +1384,7 @@ fn tag(cx: f64, y: f64, text: &str, s: &TypeStyle, fill: &str, fg: &str) -> Stri
 pub fn seats_remove(c: &Ctx, stage: usize) -> Part {
     let p = c.p;
     let label = ["8 人乗り (2-3-3)", "3 列目を外す", "2 列目の「6」の側を外す → 3 人"][stage.min(2)];
-    Part::body(format!(
-        "{}\n{}",
-        seats_stage(c, 400.0, 330.0, 0.2, stage),
-        svg_text(400.0, 270.0, label, &type_style("md").weight(Weight::Bold), &tf(if stage == 2 { &p.emphasis } else { &p.text }))
-    ))
+    Part::body(format!("{}\n{}", seats_stage(c, 400.0, 330.0, 0.2, stage), svg_text(400.0, 270.0, label, &type_style("md").weight(Weight::Bold), &tf(if stage == 2 { &p.emphasis } else { &p.text }))))
 }
 
 /// 国の通達の表紙を模した枠 (01 場面 5。文字は描き起こし)。「乗車定員の上限」は書いていない
@@ -1710,7 +1688,9 @@ pub fn weight_blocks(c: &Ctx) -> Part {
         let x0 = 520.0 + i as f64 * 520.0;
         parts.push(format!("<!--el:{title}-->"));
         let mut y = base;
-        for (label, kg, fill) in [(format!("車両重量 {}", locale(*car)), car - from, p.surface.as_str()), ("人 165".to_string(), 165.0, p.people.as_str()), (format!("荷物 {}", locale(*cargo)), *cargo, p.cargo.as_str())] {
+        for (label, kg, fill) in
+            [(format!("車両重量 {}", locale(*car)), car - from, p.surface.as_str()), ("人 165".to_string(), 165.0, p.people.as_str()), (format!("荷物 {}", locale(*cargo)), *cargo, p.cargo.as_str())]
+        {
             parts.push(format!("<!--el:{label}-->"));
             let hh = kg * k;
             y -= hh;
@@ -1831,7 +1811,6 @@ pub fn bed_loading(c: &Ctx) -> Part {
 pub(crate) fn el(name: &str) -> String {
     format!("<!--el:{name}-->")
 }
-
 
 /// 写真の上の注釈 (白い字と薄い板。m-19-note と同じ形)
 pub(crate) fn joke_note_on_photo(c: &Ctx, lines: &[&str]) -> String {
@@ -1996,7 +1975,9 @@ pub fn m_weight(c: &Ctx) -> Part {
     let bw = 240.0;
     let ky = |kg: f64| base - (kg - from) * k;
     let xs = type_style("xs");
-    let block = |x: f64, top: f64, bot: f64, fill: &str| rect(x, ky(top), bw, ky(bot) - ky(top), RectOpts { fill: Some(fill), stroke: Some(&p.text), sw: Some(t.stroke.hairline * 2.0), rx: Some(0.0), ..Default::default() });
+    let block = |x: f64, top: f64, bot: f64, fill: &str| {
+        rect(x, ky(top), bw, ky(bot) - ky(top), RectOpts { fill: Some(fill), stroke: Some(&p.text), sw: Some(t.stroke.hairline * 2.0), rx: Some(0.0), ..Default::default() })
+    };
     let label = |x: f64, top: f64, bot: f64, s: &str| svg_text(x + bw + 16.0, (ky(top) + ky(bot)) / 2.0 + 10.0, s, &xs, &tf(&p.text).tabular());
     let (xl, xr) = (520.0, 1040.0);
     let ly = ky(2340.0);
@@ -2048,7 +2029,7 @@ pub fn m_weight(c: &Ctx) -> Part {
     let wl = measure("上限 2,340kg", &type_style("sm"), false);
     v.push(el("蛍光ペン 上限"));
     v.push(rect(1560.0 - wl - 6.0, ly - 40.0, wl + 12.0, 28.0, RectOpts { fill: Some(&p.cargo), opacity: Some(0.45), rx: Some(2.0), ..Default::default() }));
-    let callout = |x: f64, y: f64, w: f64, h: f64| rect(x, y, w, h, RectOpts { stroke: Some(&p.text), sw: Some(3.0), rx: Some(4.0), ..Default::default() });
+    let callout = |x: f64, y: f64, w: f64, h: f64| crate::mparts::kit::callout_box(c, x, y, w, h);
     v.push(el("囲み 1810"));
     v.push(callout(xr - 8.0, ky(1810.0) - 8.0, bw + 16.0, ky(1500.0) - ky(1810.0) + 16.0));
     let dx = xr + bw + 230.0;
