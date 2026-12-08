@@ -2005,7 +2005,7 @@ pub fn m_weight(c: &Ctx) -> Part {
     let wl = measure("上限 2,340kg", &type_style("sm"), false);
     v.push(el("蛍光ペン 上限"));
     v.push(rect(1560.0 - wl - 6.0, ly - 40.0, wl + 12.0, 28.0, RectOpts { fill: Some(&p.cargo), opacity: Some(0.45), rx: Some(2.0), ..Default::default() }));
-    let callout = |x: f64, y: f64, w: f64, h: f64| rect(x, y, w, h, RectOpts { stroke: Some(&p.text), sw: Some(3.0), rx: Some(4.0), ..Default::default() });
+    let callout = |x: f64, y: f64, w: f64, h: f64| crate::mparts::kit::callout_box(c, x, y, w, h);
     v.push(el("囲み 1810"));
     v.push(callout(xr - 8.0, ky(1810.0) - 8.0, bw + 16.0, ky(1500.0) - ky(1810.0) + 16.0));
     let dx = xr + bw + 230.0;

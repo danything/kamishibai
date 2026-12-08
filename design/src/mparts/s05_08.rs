@@ -20,11 +20,6 @@ pub(crate) fn guard(x: f64, y: f64, w: f64, h: f64) -> String {
     rect(x, y, w, h, RectOpts { fill: Some("none"), rx: Some(0.0), ..Default::default() })
 }
 
-/// 囲み (callout。§1.6 で全部字の色・3px・角 4px)
-pub(crate) fn boxl(c: &Ctx, x: f64, y: f64, w: f64, h: f64) -> String {
-    rect(x, y, w, h, RectOpts { stroke: Some(&c.p.text), sw: Some(3.0), rx: Some(4.0), ..Default::default() })
-}
-
 /// チェック (12fps の手書き風の線。字の色。床の 2 色と並んでも差し色を増やさない)。(x, y) は 40px の箱の左上
 pub(crate) fn tick(c: &Ctx, x: f64, y: f64) -> String {
     format!(
@@ -168,7 +163,7 @@ pub(crate) fn fp_people_front(c: &Ctx) -> String {
 }
 
 pub(crate) fn fp_callout_seat(c: &Ctx) -> String {
-    boxl(c, xf(SEAT_FRONT + 455.0) - 10.0, yf(160.0) - 10.0, 455.0 * K + 20.0, 510.0 * K + 20.0)
+    callout_box(c, xf(SEAT_FRONT + 455.0) - 10.0, yf(160.0) - 10.0, 455.0 * K + 20.0, 510.0 * K + 20.0)
 }
 
 /// 縦の寸法線 (値は線の左)
@@ -628,7 +623,7 @@ fn m_8b_naltec(c: &Ctx) -> Part {
     v.push(svg_text(x + 40.0, ry + 10.0, "座席を外した床 → 荷物の床", &type_style("xs"), &tf(&p.text)));
     v.push(svg_text(x, y + h + 30.0, DN_SOURCE, &type_style("xs"), &tf(&p.text_muted)));
     v.push(el("囲み 4-17"));
-    v.push(boxl(c, x + 26.0, ry - 26.0, w - 52.0, 52.0));
+    v.push(callout_box(c, x + 26.0, ry - 26.0, w - 52.0, 52.0));
     v.push(el("独立行政法人"));
     v.push(tag(c, x + w + 30.0, 480.0, "独立行政法人 (NALTEC)", "xs", &p.text).0);
     v.push(el("?"));

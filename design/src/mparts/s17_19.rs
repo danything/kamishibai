@@ -93,11 +93,6 @@ fn box_around(c: &Ctx, x0: f64, y0: f64, x1: f64, y1: f64, pad: f64) -> String {
     callout_box(c, x0 - pad, y0 - pad, x1 - x0 + pad * 2.0, y1 - y0 + pad * 2.0)
 }
 
-/// 囲み (callout)。計画 §1.6 で全部字の色 (3px・角 4px)。紺は使わない
-fn callout_box(c: &Ctx, x: f64, y: f64, w: f64, h: f64) -> String {
-    rect(x, y, w, h, RectOpts { stroke: Some(&c.p.text), sw: Some(3.0), rx: Some(4.0), ..Default::default() })
-}
-
 /// 字の色の下線 (2px)。人の床の青と紺が出ている画面で、蛍光ペンの代わりに使う (計画 §1.6)
 fn underline(c: &Ctx, x: f64, y: f64, w: f64) -> String {
     line(x, y, x + w, y, &c.p.text, 2.0, "")

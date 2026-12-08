@@ -362,7 +362,7 @@ pub fn paper_ratio(pm: &Pixmap) -> f64 {
         }
         n += 1;
         let [r, g, b] = [px[0], px[1], px[2]].map(|v| v as f64 / 255.0);
-        let lum = 0.2126 * crate::color::to_linear(r) + 0.7152 * crate::color::to_linear(g) + 0.0722 * crate::color::to_linear(b);
+        let lum = crate::color::luminance_rgb([r, g, b]);
         let spread = r.max(g).max(b) - r.min(g).min(b);
         if lum >= 0.5 && spread < 0.15 {
             paper += 1;

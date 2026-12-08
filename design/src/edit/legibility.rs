@@ -4,7 +4,7 @@
 use resvg::tiny_skia::{Pixmap, PixmapPaint, Transform};
 use std::path::Path;
 
-use crate::color::{luminance, to_linear};
+use crate::color::{hex_bytes, luminance, luminance_rgb};
 use crate::err::{Ctx, Result};
 use crate::raster::render;
 use crate::tokens::tokens;
@@ -29,10 +29,10 @@ pub fn underlay(files: &[&Path]) -> Result<Vec<u8>> {
     Ok(pm.data()[Y0 * w * 4..Y1 * w * 4].to_vec())
 }
 
-/// 字幕の SVG の字の点のうち、下の絵とのコントラスト比が MIN_CONTRAST に届かない割合 (0..1)
-pub fn bad_ratio(sub_svg: &str, text_hex: &str, under: &[u8]) -> Result<f64> {
+/// 字の点 (ink の不透明な所) のうち、下の色 (lum_under(j) = under の j バイト目からの点の相対輝度) と字の色のコントラスト比が
+/// MIN_CONTRAST に届かない割合 (0..1)
+fn bad_ratio_of(ink: &Pixmap, text_hex: &str, lum_under: impl Fn(usize) -> f64) -> f64 {
     let (w, _) = size();
-    let ink = render(sub_svg, None)?;
     let ink = ink.data();
     let lt = luminance(text_hex);
     let (mut n, mut bad) = (0usize, 0usize);
@@ -42,8 +42,7 @@ pub fn bad_ratio(sub_svg: &str, text_hex: &str, under: &[u8]) -> Result<f64> {
             if ink[i + 3] < 128 {
                 continue;
             }
-            let j = ((y - Y0) * w + x) * 4;
-            let lb = 0.2126 * to_linear(under[j] as f64 / 255.0) + 0.7152 * to_linear(under[j + 1] as f64 / 255.0) + 0.0722 * to_linear(under[j + 2] as f64 / 255.0);
+            let lb = lum_under(((y - Y0) * w + x) * 4);
             let c = (lt.max(lb) + 0.05) / (lt.min(lb) + 0.05);
             n += 1;
             if c < MIN_CONTRAST {
@@ -51,34 +50,18 @@ pub fn bad_ratio(sub_svg: &str, text_hex: &str, under: &[u8]) -> Result<f64> {
             }
         }
     }
-    Ok(if n > 0 { bad as f64 / n as f64 } else { 0.0 })
+    if n > 0 { bad as f64 / n as f64 } else { 0.0 }
+}
+
+/// 字幕の SVG の字の点のうち、下の絵とのコントラスト比が MIN_CONTRAST に届かない割合 (0..1)
+pub fn bad_ratio(sub_svg: &str, text_hex: &str, under: &[u8]) -> Result<f64> {
+    let ink = render(sub_svg, None)?;
+    Ok(bad_ratio_of(&ink, text_hex, |j| luminance_rgb([under[j], under[j + 1], under[j + 2]].map(|v| v as f64 / 255.0))))
 }
 
 /// 板つきの字幕で、字の点の下の色 (下の絵に板の色を opacity で重ねた色) と字の色のコントラスト比が MIN_CONTRAST に届かない割合 (0..1)。
-/// text_svg は板を描かない字だけの SVG (話者ごとの字幕の色を確かめる。2026-11-30)
-pub fn bad_ratio_plated(text_svg: &str, text_hex: &str, plate_hex: &str, opacity: f64, under: &[u8]) -> Result<f64> {
-    let (w, _) = size();
-    let ink = render(text_svg, None)?;
-    let ink = ink.data();
-    let lt = luminance(text_hex);
-    let ch = |i: usize| i64::from_str_radix(&plate_hex[1 + i * 2..3 + i * 2], 16).unwrap_or(0) as f64;
-    let plate = [ch(0), ch(1), ch(2)];
-    let (mut n, mut bad) = (0usize, 0usize);
-    for y in Y0..Y1 {
-        for x in 0..w {
-            let i = (y * w + x) * 4;
-            if ink[i + 3] < 128 {
-                continue;
-            }
-            let j = ((y - Y0) * w + x) * 4;
-            let mix = |k: usize| (under[j + k] as f64 * (1.0 - opacity) + plate[k] * opacity) / 255.0;
-            let lb = 0.2126 * to_linear(mix(0)) + 0.7152 * to_linear(mix(1)) + 0.0722 * to_linear(mix(2));
-            let c = (lt.max(lb) + 0.05) / (lt.min(lb) + 0.05);
-            n += 1;
-            if c < MIN_CONTRAST {
-                bad += 1;
-            }
-        }
-    }
-    Ok(if n > 0 { bad as f64 / n as f64 } else { 0.0 })
+/// ink は板を描かない字だけの SVG を描いたもの (話者ごとの字幕の色を確かめる。2026-11-30。下の絵ごとに描き直さないよう、描いて渡す)
+pub fn bad_ratio_plated(ink: &Pixmap, text_hex: &str, plate_hex: &str, opacity: f64, under: &[u8]) -> f64 {
+    let plate = hex_bytes(plate_hex).map(|v| v as f64);
+    bad_ratio_of(ink, text_hex, |j| luminance_rgb([0, 1, 2].map(|k| (under[j + k] as f64 * (1.0 - opacity) + plate[k] * opacity) / 255.0)))
 }

@@ -4,10 +4,16 @@ use crate::js::round;
 /// 0..1 (ガンマのかかった sRGB)
 pub type Rgb = [f64; 3];
 
-pub fn hex_to_rgb(hex: &str) -> Rgb {
+/// #RRGGBB (と #RGB) の 3 つの値 (0..255)。読めない所は 0
+pub fn hex_bytes(hex: &str) -> [u8; 3] {
     let h = hex.trim_start_matches('#');
-    let c = |i: usize| u8::from_str_radix(h.get(i..i + 2).unwrap_or("00"), 16).unwrap_or(0) as f64 / 255.0;
+    let long: String = if h.len() == 3 { h.chars().flat_map(|c| [c, c]).collect() } else { h.to_string() };
+    let c = |i: usize| long.get(i..i + 2).and_then(|x| u8::from_str_radix(x, 16).ok()).unwrap_or(0);
     [c(0), c(2), c(4)]
+}
+
+pub fn hex_to_rgb(hex: &str) -> Rgb {
+    hex_bytes(hex).map(|v| v as f64 / 255.0)
 }
 
 pub fn rgb_to_hex(rgb: Rgb) -> String {
@@ -78,9 +84,13 @@ pub fn blend(fg: &str, bg: &str, alpha: f64) -> String {
     rgb_to_hex([0, 1, 2].map(|i| f[i] * alpha + b[i] * (1.0 - alpha)))
 }
 
+/// WCAG 2 の相対輝度 (ガンマのかかった 0..1 の RGB から)
+pub fn luminance_rgb([r, g, b]: Rgb) -> f64 {
+    0.2126 * to_linear(r) + 0.7152 * to_linear(g) + 0.0722 * to_linear(b)
+}
+
 pub fn luminance(hex: &str) -> f64 {
-    let [r, g, b] = hex_to_rgb(hex).map(to_linear);
-    0.2126 * r + 0.7152 * g + 0.0722 * b
+    luminance_rgb(hex_to_rgb(hex))
 }
 
 /// WCAG 2 のコントラスト比

@@ -168,9 +168,9 @@ fn m_10_weight(c: &Ctx) -> Part {
     v.push(svg_text(150.0, y2 + 110.0, "重量税が安い", &xs, &tf(&p.text)));
     // ---- 10-02・10-03 の囲みと札 ----
     v.push(el("囲み 車両重量"));
-    v.push(boxl(c, XR - 12.0, ky(1810.0) - 12.0, BW + 24.0, ky(1500.0) - ky(1810.0) + 24.0));
+    v.push(callout_box(c, XR - 12.0, ky(1810.0) - 12.0, BW + 24.0, ky(1500.0) - ky(1810.0) + 24.0));
     v.push(el("囲み 荷物"));
-    v.push(boxl(c, XR - 12.0, ky(2325.0) - 8.0, BW + 24.0, ky(1975.0) - ky(2325.0) + 16.0));
+    v.push(callout_box(c, XR - 12.0, ky(2325.0) - 8.0, BW + 24.0, ky(1975.0) - ky(2325.0) + 16.0));
     v.push(el("最大の値"));
     v.push(tag(c, 560.0, 205.0, "最大積載量 = 最大の値", "xs", &p.text).0);
     // ---- weight-variant (軽い車の例え。数は出さない) ----
@@ -189,7 +189,7 @@ fn m_10_weight(c: &Ctx) -> Part {
     v.push(rect(XR, ly, BW, ky(1975.0) + DROP - ly, RectOpts { fill: Some(&p.cargo), stroke: Some(&p.text), sw: Some(2.0), rx: Some(0.0), ..Default::default() }));
     v.push(svg_text(XR + BW + 16.0, (ly + ky(1975.0) + DROP) / 2.0 + 10.0, "積める重さが増える", &xs, &tf(&p.text)));
     v.push(el("囲み 上限の線"));
-    v.push(boxl(c, 430.0, ly - 14.0, 1140.0, 28.0));
+    v.push(callout_box(c, 430.0, ly - 14.0, 1140.0, 28.0));
     // 例えのあとに戻す元の柱 (1,810・165・350)
     v.push(el("元の柱"));
     v.push(block(c, XR, 1810.0, 1500.0, &p.surface));
@@ -204,7 +204,7 @@ fn m_10_weight(c: &Ctx) -> Part {
     v.push(el("2,325kg"));
     v.push(total_2325(c));
     v.push(el("囲み 2t より上"));
-    v.push(boxl(c, XR - 12.0, ky(2325.0) - 8.0, BW + 24.0, y2 - ky(2325.0) + 8.0));
+    v.push(callout_box(c, XR - 12.0, ky(2325.0) - 8.0, BW + 24.0, y2 - ky(2325.0) + 8.0));
     v.push(el("超える"));
     v.push(svg_text(XR - 20.0, y2 - 14.0, "超える", &type_style("sm"), &tf(&p.text).anchor(Anchor::End)));
     v.push(el("割り切る"));
@@ -281,7 +281,7 @@ fn m_11a_rear(c: &Ctx) -> Part {
     v.push(el("写真からの目安"));
     v.push(svg_text(1250.0, 700.0, "寸法は写真からの目安", &type_style("xs"), &tf(&p.text_muted)));
     v.push(el("囲み 口"));
-    v.push(boxl(c, OX0 - 14.0, OY0 - 14.0, OW + 28.0, OH + 28.0));
+    v.push(callout_box(c, OX0 - 14.0, OY0 - 14.0, OW + 28.0, OH + 28.0));
     v.push(el("幅 1.3m"));
     v.push(rear_dim_w(&p.text));
     v.push(el("高さ 1m"));
@@ -328,7 +328,7 @@ fn m_11b_net(c: &Ctx) -> Part {
     v.push(el("約 120cm"));
     v.push(dim_v(c, NX + NW + 36.0, NY, NY + NH, "約 120cm"));
     v.push(el("囲み 下の端"));
-    v.push(boxl(c, NX - 24.0, NY + NH - 44.0, 80.0, 64.0));
+    v.push(callout_box(c, NX - 24.0, NY + NH - 44.0, 80.0, 64.0));
     // 丸い拡大の枠 (bracket-detail): 床・床の金具・小さな金具・ネットの線
     let (cx, cy, r) = (1360.0, 470.0, 150.0);
     v.push(el("拡大"));
@@ -379,7 +379,7 @@ fn m_11b_side(c: &Ctx) -> Part {
     ];
     v.extend(mini(c, 5));
     v.push(el("囲み 背もたれ"));
-    v.push(boxl(c, gx + 208.0, top - 12.0, 84.0, 354.0));
+    v.push(callout_box(c, gx + 208.0, top - 12.0, 84.0, 354.0));
     v.push(el("通達"));
     v.push(doc_cover(c, 130.0, 540.0, 180.0, 210.0, "通達", None, "xs", None));
     v.push(el("500kg 以下"));

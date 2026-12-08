@@ -187,11 +187,21 @@ pub fn written(text: &str, notation: &[(String, String)]) -> String {
     static UNIT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"([0-9][0-9.]*)(平方メートル|キロ|メートル|センチ|ミリ)").unwrap());
     static TIMES: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"([0-9](?:mm|cm|m))かける([0-9])").unwrap());
     static BIG: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(^|[^0-9.,万千])([0-9]{4,})(kg|km|mm|cm|m²|m|円)").unwrap());
+    // 読みごとの正規表現は 1 回だけ作る (written は 1 文に何度も呼ばれる)
+    static READING_RE: LazyLock<std::sync::Mutex<std::collections::HashMap<String, Option<Regex>>>> = LazyLock::new(Default::default);
     let mut s = super::script::strip_ruby(text);
     for (reading, surface) in notation {
         // 表の読みは空白を詰めてある (「デリカ ディーファイブ」→「デリカディーファイブ」) ので、字の間の空白は無視して当てる
-        let pat: Vec<String> = reading.chars().filter(|c| !c.is_whitespace()).map(|c| regex::escape(&c.to_string())).collect();
-        if let Ok(r) = Regex::new(&pat.join(r"\s?")) {
+        let r = READING_RE
+            .lock()
+            .unwrap()
+            .entry(reading.clone())
+            .or_insert_with(|| {
+                let pat: Vec<String> = reading.chars().filter(|c| !c.is_whitespace()).map(|c| regex::escape(&c.to_string())).collect();
+                Regex::new(&pat.join(r"\s?")).ok()
+            })
+            .clone();
+        if let Some(r) = r {
             s = r.replace_all(&s, regex::NoExpand(surface)).into_owned();
         }
     }
@@ -340,6 +350,59 @@ pub fn sentence_cards(text: &str) -> Vec<String> {
     sentence_cards_b(text, None)
 }
 
+/// 枚の分け方を選ぶ (sentence_cards_b と sentence_cards_old に共通の動的計画法)。
+/// score(i) = i 字目の前で切る強さ (2 未満は候補にしない)・fold(i, j) = a[i..j] を 1〜2 行に折った枚 (折れなければ None)・
+/// clean(i, j) = 枚の字。avoid_no なら、読点のあとの「〜の」の切れ端で枚を終えるのを避ける。分けられなければ None
+fn choose_cards(a: &[char], score: impl Fn(usize) -> f64, fold: impl Fn(usize, usize) -> Option<String>, clean: impl Fn(usize, usize) -> String, avoid_no: bool) -> Option<Vec<String>> {
+    let n = a.len();
+    // 切れ目の候補 (i 字目の前)
+    let mut cand: Vec<(usize, f64)> = vec![(0, 5.0)];
+    for i in 1..n {
+        let sc = score(i);
+        if sc >= 2.0 {
+            cand.push((i, sc));
+        }
+    }
+    cand.push((n, 5.0));
+    let total = chars(&join(a)) as f64;
+    let per = (max() * lines_max()) as f64;
+    let target = total / (total / per).ceil().max(1.0);
+    // best[k] = 候補 k までを分けたときの (費用, 前の候補)
+    let m = cand.len();
+    let mut best: Vec<Option<(f64, usize)>> = vec![None; m];
+    best[0] = Some((0.0, 0));
+    for k in 1..m {
+        for p in 0..k {
+            let Some((c0, _)) = best[p] else { continue };
+            let card = clean(cand[p].0, cand[k].0);
+            if card.is_empty() || fold(cand[p].0, cand[k].0).is_none() {
+                continue;
+            }
+            let len = chars(&card) as f64;
+            // 枚の終わりが、読点のあとの「〜の」の切れ端 (6 字まで、か「〜の〜の」と名詞が続くもの) だと、
+            // 「並行輸入車の | 審査の決まりで」のように名詞句が 2 枚に割れる (2026-12-02)。枚の数が同じなら避ける (重み 60。枚を 1 枚
+            // 増やすほどは重くしない。行の折り目はそのまま)。ほかの所で割るほうが悪いときは残る: 17b「その年度の | 乗用の…」。
+            // 「12か月分の」・「いちばん重い仕様の」は読点のあと 7 字以上で「の」が 1 つなので、もともと数えない
+            let (from, to) = (cand[p].0, cand[k].0);
+            let tail: Vec<char> = a[from..to].iter().rev().take_while(|&&c| c != '、').copied().collect();
+            let after_comma = !tail.is_empty() && tail.len() < to - from;
+            let no_cut = if avoid_no && k < m - 1 && after_comma && a[to - 1] == 'の' && (tail.len() <= 6 || tail[1..].contains(&'の')) { 60.0 } else { 0.0 };
+            let cost = c0 + 1000.0 + (5.0 - cand[k].1) * 40.0 + (len - target).powi(2) + if len < 5.0 { 300.0 } else { 0.0 } + no_cut;
+            if best[k].is_none_or(|b| cost < b.0) {
+                best[k] = Some((cost, p));
+            }
+        }
+    }
+    best[m - 1]?;
+    let mut cuts = vec![m - 1];
+    while *cuts.last().unwrap() != 0 {
+        let k = *cuts.last().unwrap();
+        cuts.push(best[k].unwrap().1);
+    }
+    cuts.reverse();
+    Some(cuts.windows(2).map(|w| fold(cand[w[0]].0, cand[w[1]].0).unwrap_or_default()).collect())
+}
+
 /// sentence_cards に、文節 (VOICEVOX の句) の切れ目 (phrase_bounds) を足したもの。bounds があれば、枚と行の切れ目は
 /// 句の切れ目か読点・空白の後だけにする (13 字に収まらなければ、今の規則に落とす)。行頭の禁則も守る
 pub fn sentence_cards_b(text: &str, bounds: Option<&[bool]>) -> Vec<String> {
@@ -395,52 +458,7 @@ pub fn sentence_cards_b(text: &str, bounds: Option<&[bool]>) -> Vec<String> {
     if let Some(one) = fold(0, n) {
         return vec![one];
     }
-    let mut cand: Vec<(usize, f64)> = vec![(0, 5.0)];
-    for i in 1..n {
-        let sc = score(i);
-        if sc >= 2.0 {
-            cand.push((i, sc));
-        }
-    }
-    cand.push((n, 5.0));
-    let total = chars(&s) as f64;
-    let per = (max() * lines_max()) as f64;
-    let target = total / (total / per).ceil().max(1.0);
-    let m = cand.len();
-    let mut best: Vec<Option<(f64, usize)>> = vec![None; m];
-    best[0] = Some((0.0, 0));
-    for k in 1..m {
-        for p in 0..k {
-            let Some((c0, _)) = best[p] else { continue };
-            let card = clean(cand[p].0, cand[k].0);
-            if card.is_empty() || fold(cand[p].0, cand[k].0).is_none() {
-                continue;
-            }
-            let len = chars(&card) as f64;
-            // 枚の終わりが、読点のあとの「〜の」の切れ端 (6 字まで、か「〜の〜の」と名詞が続くもの) だと、
-            // 「並行輸入車の | 審査の決まりで」のように名詞句が 2 枚に割れる (2026-12-02)。枚の数が同じなら避ける (重み 60。枚を 1 枚
-            // 増やすほどは重くしない。行の折り目はそのまま)。ほかの所で割るほうが悪いときは残る: 17b「その年度の | 乗用の…」。
-            // 「12か月分の」・「いちばん重い仕様の」は読点のあと 7 字以上で「の」が 1 つなので、もともと数えない
-            let (from, to) = (cand[p].0, cand[k].0);
-            let tail: Vec<char> = a[from..to].iter().rev().take_while(|&&c| c != '、').copied().collect();
-            let after_comma = !tail.is_empty() && tail.len() < to - from;
-            let no_cut = if k < m - 1 && after_comma && a[to - 1] == 'の' && (tail.len() <= 6 || tail[1..].contains(&'の')) { 60.0 } else { 0.0 };
-            let cost = c0 + 1000.0 + (5.0 - cand[k].1) * 40.0 + (len - target).powi(2) + if len < 5.0 { 300.0 } else { 0.0 } + no_cut;
-            if best[k].is_none_or(|b| cost < b.0) {
-                best[k] = Some((cost, p));
-            }
-        }
-    }
-    if best[m - 1].is_none() {
-        return sentence_cards_old(text);
-    }
-    let mut cuts = vec![m - 1];
-    while *cuts.last().unwrap() != 0 {
-        let k = *cuts.last().unwrap();
-        cuts.push(best[k].unwrap().1);
-    }
-    cuts.reverse();
-    cuts.windows(2).map(|w| fold(cand[w[0]].0, cand[w[1]].0).unwrap_or_default()).collect()
+    choose_cards(&a, score, fold, clean, true).unwrap_or_else(|| sentence_cards_old(text))
 }
 
 /// 前の分け方 (読点・助詞の後・仮名から漢字へ)。文節の切れ目が分からないときに使う
@@ -455,48 +473,9 @@ fn sentence_cards_old(text: &str) -> Vec<String> {
     if let Some(one) = fold_lines(&clean(0, n)) {
         return vec![one];
     }
-    // 切れ目の候補 (i 字目の前)。強さ: 読点・空白 5、括弧 4、助詞の後 3、仮名から漢字 2
-    let mut cand: Vec<(usize, f64)> = vec![(0, 5.0)];
-    for i in 1..n {
-        let sc = break_score(&a, i);
-        if sc >= 2.0 {
-            cand.push((i, sc));
-        }
-    }
-    cand.push((n, 5.0));
-    let total = chars(&s) as f64;
-    let per = (max() * lines_max()) as f64;
-    let cards = (total / per).ceil().max(1.0);
-    let target = total / cards;
-    // best[k] = 候補 k までを分けたときの (費用, 前の候補)
-    let m = cand.len();
-    let mut best: Vec<Option<(f64, usize)>> = vec![None; m];
-    best[0] = Some((0.0, 0));
-    for k in 1..m {
-        for p in 0..k {
-            let Some((c0, _)) = best[p] else { continue };
-            let card = clean(cand[p].0, cand[k].0);
-            if card.is_empty() || fold_lines(&card).is_none() {
-                continue;
-            }
-            let len = chars(&card) as f64;
-            let cost = c0 + 1000.0 + (5.0 - cand[k].1) * 40.0 + (len - target).powi(2) + if len < 5.0 { 300.0 } else { 0.0 };
-            if best[k].is_none_or(|b| cost < b.0) {
-                best[k] = Some((cost, p));
-            }
-        }
-    }
-    if best[m - 1].is_none() {
-        // 文節の切れ目だけでは収まらない (長い英数字など): 前の分け方 (どこでも切る) に任せる
-        return split_card(&clean(0, n));
-    }
-    let mut cuts = vec![m - 1];
-    while *cuts.last().unwrap() != 0 {
-        let k = *cuts.last().unwrap();
-        cuts.push(best[k].unwrap().1);
-    }
-    cuts.reverse();
-    cuts.windows(2).map(|w| fold_lines(&clean(cand[w[0]].0, cand[w[1]].0)).unwrap_or_default()).collect()
+    // 切れ目の強さ: 読点・空白 5、括弧 4、助詞の後 3、仮名から漢字 2。
+    // 文節の切れ目だけでは収まらない (長い英数字など) ときは、前の分け方 (どこでも切る) に任せる
+    choose_cards(&a, |i| break_score(&a, i), |i, j| fold_lines(&clean(i, j)), clean, false).unwrap_or_else(|| split_card(&clean(0, n)))
 }
 
 // ---- 文に当てる ---------------------------------------------------------------

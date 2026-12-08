@@ -106,3 +106,8 @@ pub fn cell_text(c: &crate::svg::Cell) -> String {
         crate::svg::Cell::N(n) => crate::js::locale(*n),
     }
 }
+
+/// 囲み (字の色の 3px の線・角 4px。塗らない)
+pub fn callout_box(c: &Ctx, x: f64, y: f64, w: f64, h: f64) -> String {
+    rect(x, y, w, h, RectOpts { stroke: Some(&c.p.text), sw: Some(3.0), rx: Some(4.0), ..Default::default() })
+}

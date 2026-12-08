@@ -840,19 +840,31 @@ pub fn run(a: Args) -> Result<Timeline> {
     let all_placed: Vec<(usize, &Placed)> = times.iter().flat_map(|st| st.placed.iter().map(move |p| (st.scene, p))).collect();
     let mut mismatch: Vec<String> = Vec::new();
     // 枚と行の切れ目は、VOICEVOX の句 (文節) の切れ目に合わせる (持ち主「改行の位置がおかしい」、2026-11-23)。
-    // 前の分け方 (読点・助詞の後) で語の途中で折れていた所と、今の分け方で残った所を数える
-    let cards_for = |c: &Clip| -> (Vec<String>, Vec<String>, Vec<String>) {
+    // 前の分け方 (読点・助詞の後) で語の途中で折れていた所と、今の分け方で残った所を数える。文ごとに 1 回だけ求める
+    struct Cards {
+        /// 今の分け方の枚
+        new: Vec<String>,
+        /// 前の分け方の枚 (句の切れ目が分からなければ new と同じ)
+        old: Vec<String>,
+        bad_new: Vec<String>,
+        bad_old: Vec<String>,
+        /// 字幕の字 (読みを書き方に戻し、表示の形にしたもの)
+        disp: String,
+        has_bounds: bool,
+    }
+    let cards_for = |c: &Clip| -> Cards {
         let w = subs::written(&c.text, &notation);
         let disp = subs::display_text(&w);
+        let old = subs::sentence_cards(&w);
         match subs::phrase_bounds(&disp, &c.kana) {
             Some(bd) => {
                 let new = subs::sentence_cards_b(&w, Some(&bd));
-                let old = subs::sentence_cards(&w);
-                (subs::bad_breaks(&disp, &bd, &new), subs::bad_breaks(&disp, &bd, &old), new)
+                Cards { bad_new: subs::bad_breaks(&disp, &bd, &new), bad_old: subs::bad_breaks(&disp, &bd, &old), new, old, disp, has_bounds: true }
             }
-            None => (vec![], vec![], subs::sentence_cards(&w)),
+            None => Cards { new: old.clone(), old, bad_new: vec![], bad_old: vec![], disp, has_bounds: false },
         }
     };
+    let card_sets: HashMap<usize, Cards> = all_placed.iter().map(|&(_, p)| (p.clip, cards_for(&clips[p.clip]))).collect();
     let mut breaks_before: Vec<String> = Vec::new();
     let mut breaks_after: Vec<String> = Vec::new();
     let mut breaks_examples: Vec<(String, String)> = Vec::new();
@@ -860,21 +872,21 @@ pub fn run(a: Args) -> Result<Timeline> {
     for (k, &(si, p)) in all_placed.iter().enumerate() {
         let scene = &sc.scenes[si];
         let c = &clips[p.clip];
-        let (bad_new, bad_old, cards) = cards_for(c);
-        if subs::phrase_bounds(&subs::display_text(&subs::written(&c.text, &notation)), &c.kana).is_none() {
+        let cs = &card_sets[&p.clip];
+        let cards = &cs.new;
+        if !cs.has_bounds {
             bounds_missing.push(c.name.replace(".wav", ""));
         }
-        let old_cards = subs::sentence_cards(&subs::written(&c.text, &notation));
-        if old_cards != cards && breaks_examples.len() < 12 {
-            breaks_examples.push((old_cards.join(" | ").replace('\n', " / "), cards.join(" | ").replace('\n', " / ")));
+        if cs.old != *cards && breaks_examples.len() < 12 {
+            breaks_examples.push((cs.old.join(" | ").replace('\n', " / "), cards.join(" | ").replace('\n', " / ")));
         }
-        breaks_before.extend(bad_old.iter().map(|b| format!("{}: {b}", c.name.replace(".wav", ""))));
-        breaks_after.extend(bad_new.iter().map(|b| format!("{}: {b}", c.name.replace(".wav", ""))));
+        breaks_before.extend(cs.bad_old.iter().map(|b| format!("{}: {b}", c.name.replace(".wav", ""))));
+        breaks_after.extend(cs.bad_new.iter().map(|b| format!("{}: {b}", c.name.replace(".wav", ""))));
         if cards.is_empty() {
             continue;
         }
         // 字幕の文と声の文が同じ台本の文か (字幕は台本の書き方、声は読みの置き換えのあと)
-        if subs::norm(&cards.concat()) != subs::norm(&subs::display_text(&subs::written(&c.text, &notation))) {
+        if subs::norm(&cards.concat()) != subs::norm(&cs.disp) {
             mismatch.push(format!("{}: 「{}」と字幕「{}」", c.name, c.text, cards.join(" | ")));
         }
         let voice_end = p.start + p.dur;
@@ -1708,11 +1720,14 @@ pub fn run(a: Args) -> Result<Timeline> {
                 });
             }
             // 章のカードへのつなぎ (wipe): 地の色の板が左から右へ横切る。章の頭で板がちょうど画面を覆い、その後ろでカードに替わる (design/motion/01.md §1.1)
-            let wn = ff(tokens().motion.anim.wipe_sec).max(2);
+            let wn = ff(t.motion.anim.wipe_sec).max(2);
             let ws = (st.start - wn / 2).max(0);
             let wf = out_dir.join("pictures/wipe.png");
             let bg = palette(None)?.bg;
-            write(&wf, png(&format!("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1920\" height=\"1080\"><rect x=\"1920\" y=\"0\" width=\"1920\" height=\"1080\" fill=\"{bg}\"/></svg>"))?)?;
+            // 止まった絵 (板は画面の外) はどの章でも同じなので 1 回だけ書く (pictures/ は edit の頭で消してある)
+            if !wf.exists() {
+                write(&wf, png(&format!("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1920\" height=\"1080\"><rect x=\"1920\" y=\"0\" width=\"1920\" height=\"1080\" fill=\"{bg}\"/></svg>"))?)?;
+            }
             let (w_sec, pm) = (wn as f64 / fps, ((st.start - ws) as f64 / wn as f64).clamp(0.05, 0.95));
             let motion: timeline::Motion = std::sync::Arc::new(move |t: f64| {
                 // 板の左の端: 頭までは -1920 → 0 (画面を覆う)、そのあと 0 → 1920 (移動の ease-in-out)
@@ -1750,8 +1765,13 @@ pub fn run(a: Args) -> Result<Timeline> {
         anim_log.push(format!("| {} | 環境音 | 部屋の空気 ({}〜{} 秒) |", sc.scenes[st.scene].id, fixed(ra as f64 / fps, 1), fixed(rb as f64 / fps, 1)));
     }
     // 効果音 (reveal の sound): コードで作った短い音を、動きが止まる所に置く (A3)
+    // 同じ種類の音は 1 回だけ書く
+    let mut sfx_files: HashMap<String, (PathBuf, usize)> = HashMap::new();
     for (at, kind, sid) in &sfx_events {
-        let (f, samples) = sfx::write(&out_dir.join("sfx"), kind)?;
+        if !sfx_files.contains_key(kind.as_str()) {
+            sfx_files.insert(kind.to_string(), sfx::write(&out_dir.join("sfx"), kind)?);
+        }
+        let (f, samples) = sfx_files[kind.as_str()].clone();
         let dur = ((samples as f64 / SAMPLE_RATE as f64) * fps).ceil() as i64;
         audio.push(Audio { file: f, name: format!("効果音 {kind} (場面 {sid})"), track: AudioTrack::Effect, start: *at, dur, samples, rate: SAMPLE_RATE });
         anim_log.push(format!("| {sid} | 効果音 | {kind} ({}) |", fixed(*at as f64 / fps, 2)));
@@ -2012,15 +2032,16 @@ pub fn run(a: Args) -> Result<Timeline> {
         bad_d: f64,
         dark: bool,
     }
+    // 字幕に板があるとき (tokens.json の subtitle.plate) は、下の絵で字の色を選ばない (板の上の明るい字 1 つ)
+    let plated = crate::tokens::sub_plate().is_some();
     for (k, su) in subs_v.iter().enumerate() {
-        // 字幕に板があるとき (tokens.json の subtitle.plate) は、下の絵で字の色を選ばない (板の上の明るい字 1 つ)
-        let plated = crate::tokens::sub_plate().is_some();
         let mut cuts = vec![su.start];
         if !plated {
             cuts.extend(v2.iter().filter(|v| v.0 > su.start && v.0 < su.end).map(|v| v.0));
         }
         cuts.push(su.end);
-        let (svg_l, svg_d) = (pictures::subtitle_card(&su.lines, false, &ruby)?, pictures::subtitle_card(&su.lines, true, &ruby)?);
+        // 板なしのときだけ、明るい字と暗い字の 2 つを下の絵で比べる
+        let (svg_l, svg_d) = if plated { (String::new(), String::new()) } else { (pictures::subtitle_card(&su.lines, false, &ruby)?, pictures::subtitle_card(&su.lines, true, &ruby)?) };
         let mut pieces: Vec<Piece> = Vec::new();
         for i in 0..cuts.len() - 1 {
             let a0 = cuts[i];
@@ -2029,7 +2050,7 @@ pub fn run(a: Args) -> Result<Timeline> {
             if plated {
                 // 板の上の字 (話者の色) が、下の絵に板を重ねた色の上で読めるか。字幕の間に出る V2 の絵ごとに測り、いちばん悪い値を残す (2026-11-30)
                 let fg = sub_fg(&su.speaker).unwrap_or_else(|| dark.clone());
-                let txt = pictures::subtitle_card_fg(&su.lines, true, &ruby, Some(&fg), true)?;
+                let ink = crate::raster::render(&pictures::subtitle_card_fg(&su.lines, true, &ruby, Some(&fg), true)?, None)?;
                 let (mut worst, mut worst_file) = (0.0f64, key.clone());
                 let mut keys: Vec<Option<PathBuf>> = v2.iter().filter(|v| v.0 < cuts[i + 1] && v.1 > a0).map(|v| Some(v.2.clone())).collect();
                 if keys.is_empty() {
@@ -2044,7 +2065,7 @@ pub fn run(a: Args) -> Result<Timeline> {
                         };
                         under.insert(kk.clone(), u);
                     }
-                    let b = legibility::bad_ratio_plated(&txt, &fg, &plate_fill, plate_op, &under[&kk])?;
+                    let b = legibility::bad_ratio_plated(&ink, &fg, &plate_fill, plate_op, &under[&kk]);
                     if b > worst {
                         worst = b;
                         worst_file = kk;
@@ -2234,7 +2255,7 @@ pub fn run(a: Args) -> Result<Timeline> {
                                     s.insert("startSec".into(), fv(sec(p.start)));
                                     s.insert("sec".into(), fv(c.sec));
                                     s.insert("pauseAfterSec".into(), fv(p.after));
-                                    s.insert("subtitles".into(), Value::Array(cards_for(c).2.into_iter().map(Value::from).collect()));
+                                    s.insert("subtitles".into(), Value::Array(card_sets.get(&p.clip).map_or_else(|| cards_for(c).new, |cs| cs.new.clone()).into_iter().map(Value::from).collect()));
                                     Value::Object(s)
                                 })
                                 .collect(),
