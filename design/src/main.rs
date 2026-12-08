@@ -27,6 +27,7 @@ mod text;
 mod tokens;
 mod upload;
 mod voice;
+mod work;
 mod zip;
 
 use err::{Result, bail};

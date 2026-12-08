@@ -1,7 +1,7 @@
 //! 台本 → 声の WAV・字幕 (焼き付ける PNG と控えの SRT)・Resolve のタイムライン (FCPXML) を作る。
-//! 使い方: ./run.sh edit 01        (<作品>/01-*-script.md → <作品>/build/01/。<作品> は KAMISHIBAI_WORK、既定 ../delica)
-//!         ./run.sh edit --script ../delica/02-bed-script.md --out ../delica/build/02 [--fps 24]
-//! 写真は /photos (run.sh が <作品>/storyboard-photos か PHOTOS を読み取り専用で置く) から、1920×1080 の PNG にして build に写す。
+//! 使い方: ./run.sh edit 01        (<作品>/01/script.md → <作品>/build/01/。<作品> は KAMISHIBAI_WORK)
+//!         ./run.sh edit --script /work/02/script.md --out /work/build/02 [--fps 24]
+//! 写真は /photos (run.sh が <作品>/photos か PHOTOS を読み取り専用で置く) から、1920×1080 の PNG にして build に写す。
 pub mod fcpxml;
 pub mod hook;
 pub mod kansai;
@@ -72,21 +72,14 @@ pub(crate) fn base_name(p: &Path) -> String {
     p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()
 }
 
-/// 作品のフォルダ (台本 NN-*-script.md と build/NN/ を置く所)。run.sh が KAMISHIBAI_WORK (design/ からの相対) で渡す。無ければ ../delica
-pub fn work() -> PathBuf {
-    PathBuf::from(std::env::var("KAMISHIBAI_WORK").ok().filter(|w| !w.is_empty()).unwrap_or_else(|| "../delica".into()))
-}
-
 /// 回 NN の書き出し先 (作品のフォルダの build/NN)
 pub fn build_dir(nn: &str) -> PathBuf {
-    work().join("build").join(nn)
+    crate::work::build(nn)
 }
 
-/// 回 NN の台本 (作品のフォルダの NN-*-script.md で、名前の順で最初のもの)
+/// 回 NN の台本 (作品のフォルダの NN/script.md)
 pub fn script_of(nn: &str) -> Result<PathBuf> {
-    let w = work();
-    let Some(f) = list_dir(&w).into_iter().find(|n| n.starts_with(&format!("{nn}-")) && n.ends_with("-script.md")) else { bail!("{}/{nn}-*-script.md が無い", w.display()) };
-    Ok(w.join(f))
+    crate::work::script(nn)
 }
 
 /// 決まった形の正規表現 (static の LazyLock で 1 回だけ作るときに使う)
@@ -242,7 +235,7 @@ pub fn run(a: Args) -> Result<Timeline> {
     let t = tokens();
     let video = match (&a.video, &a.script) {
         (Some(v), _) => v.clone(),
-        (None, Some(sp)) => base_name(Path::new(sp)).chars().take(2).collect(),
+        (None, Some(sp)) => crate::work::episode_of(&resolve(sp)),
         _ => bail!("使い方: ./run.sh edit 01  (または --script と --out)"),
     };
     let script_path = match &a.script {
@@ -253,18 +246,29 @@ pub fn run(a: Args) -> Result<Timeline> {
     let fps = a.fps.unwrap_or(t.video.fps);
     let (vw, vh) = (t.video.width, t.video.height);
     let photos_dir = PathBuf::from(a.photos.clone().unwrap_or("/photos".into()));
-    let parts_dir = resolve("out/png");
+    let parts_dir = resolve(&s(&crate::work::out().join("png")));
     let ff = |sec: f64| round(sec * fps) as i64;
 
-    // コンテナの中のパス (/y/...) を、Resolve が開ける Windows のパス (file:///C:/...) にする
-    let host_root = std::env::var("HOST_ROOT").unwrap_or_default().replace('\\', "/").trim_end_matches('/').to_string();
+    // コンテナの中のパス (/work/... と /y/...) を、Resolve が開ける Windows のパス (file:///C:/...) にする。
+    // 作品のフォルダ (/work) は HOST_WORK、道具のリポジトリ (/y) は HOST_ROOT
+    let host_of = |k: &str| std::env::var(k).unwrap_or_default().replace('\\', "/").trim_end_matches('/').to_string();
+    let (host_root, host_work) = (host_of("HOST_ROOT"), host_of("HOST_WORK"));
     // FCPXML に書くホストの絶対パスに要る。声や絵を作ったあとで止まらないように、先に確かめる
-    if host_root.is_empty() {
-        bail!("HOST_ROOT が無い (run.sh から動かす)");
+    if host_root.is_empty() && host_work.is_empty() {
+        bail!("HOST_WORK も HOST_ROOT も無い (run.sh から動かす)");
     }
     let container_root = resolve("..");
+    let container_work = resolve(&s(&crate::work::dir()));
     let host_path = |p: &Path| -> Result<String> {
-        let rel = p.strip_prefix(&container_root).ctx(|| format!("リポジトリの外のファイル: {}", p.display()))?;
+        if !host_work.is_empty()
+            && let Ok(rel) = p.strip_prefix(&container_work)
+        {
+            return Ok(format!("{host_work}/{}", s(rel)));
+        }
+        let rel = p.strip_prefix(&container_root).ctx(|| format!("作品のフォルダの外のファイル: {}", p.display()))?;
+        if host_root.is_empty() {
+            bail!("HOST_ROOT が無い: {}", p.display());
+        }
         Ok(format!("{host_root}/{}", s(rel)))
     };
     let file_url = |p: &Path| -> String {
@@ -274,14 +278,14 @@ pub fn run(a: Args) -> Result<Timeline> {
 
     // ---- 台本 -------------------------------------------------------------------
     let md = fs::read_to_string(&script_path).ctx(|| format!("{} を読めない", script_path.display()))?;
-    let script_dir = script_path.parent().unwrap_or(Path::new("."));
+    // クレジットの書いていない台本は、ほかの回 (番号の順) の台本のクレジットを使う
     let mut fallback_credit = None;
-    for n in list_dir(script_dir).into_iter().filter(|n| n.ends_with("-script.md")) {
+    for nn in crate::work::episodes() {
         if fallback_credit.is_none() {
-            fallback_credit = script::parse_credit(&fs::read_to_string(script_dir.join(&n))?);
+            fallback_credit = script::parse_credit(&fs::read_to_string(crate::work::episode(&nn).join("script.md"))?);
         }
     }
-    let script_name = base_name(&script_path);
+    let script_name = crate::work::script_label(&script_path);
     let mut sc = match script::parse_script(&script_name, &md, fallback_credit) {
         Ok(s) => s,
         Err(e) => {
@@ -395,14 +399,11 @@ pub fn run(a: Args) -> Result<Timeline> {
     } else {
         None
     };
-    let tsv_path = kansai_v.map(|k| resolve(&format!("{}/{video}.tsv", k.dir)));
-    // 型は NN.tsv だけを読む
-    let (kansai_table, tsv_files): (Option<kansai::Table>, Vec<String>) = match (&tsv_path, kansai_v) {
-        (Some(p), Some(k)) if p.exists() => {
-            let (tb, files) = kansai::load_all(&resolve(&k.dir), &video)?;
-            (Some(tb), files)
-        }
-        _ => (None, vec![]),
+    let tsv_path = kansai_v.map(|_| resolve(&s(&crate::work::episode(&video).join("kansai.tsv"))));
+    // 型は NN/kansai.tsv だけを読む
+    let kansai_table: Option<kansai::Table> = match (&tsv_path, kansai_v) {
+        (Some(p), Some(_)) if p.exists() => Some(kansai::load(p)?),
+        _ => None,
     };
     let mut standard_kept: Vec<(String, String)> = Vec::new();
     let mut kansai_differs: Vec<(String, String)> = Vec::new();
@@ -533,11 +534,9 @@ pub fn run(a: Args) -> Result<Timeline> {
     println!("声: {made} 本作った・{reused} 本使い直した ({engine})");
     let accent_note = match (kansai_v, &tsv_path) {
         (Some(k), Some(p)) => format!(
-            "関西 (京阪式・文末 {}・工夫 {})。型は `design/{}/` の {}{}。標準語のままにした文 {} / {}・読みが TSV と違うが型を当てた文 {}・数の前の溜め {} 文",
+            "関西 (京阪式・文末 {}・工夫 {})。型は `{video}/kansai.tsv`{}。標準語のままにした文 {} / {}・読みが TSV と違うが型を当てた文 {}・数の前の溜め {} 文",
             k.sentence_end,
             extras_label(&k.extras),
-            k.dir,
-            if tsv_files.is_empty() { format!("{video}.tsv") } else { tsv_files.join("・") },
             if p.exists() { "" } else { " (**無いので全部標準語**)" },
             standard_kept.len(),
             clips.len(),
@@ -1053,7 +1052,7 @@ pub fn run(a: Args) -> Result<Timeline> {
     // 動きを付けた部品 (場面・部品・動き)
     let mut anim_log: Vec<String> = Vec::new();
     // 図に要素を足していく対応 (reveal/NN.toml。無ければ下書きを書く)
-    let reveal_path = resolve(&format!("reveal/{video}.toml"));
+    let reveal_path = resolve(&s(&crate::work::episode(&video).join("reveal.toml")));
     // reveal/NN/*.toml (手で書いた場面) に出てくる場面は、reveal/NN.toml (自動の下書き) の行を使わない
     let reveal_rules = {
         let main = reveal::parse_rules(&fs::read_to_string(&reveal_path).unwrap_or_default());
@@ -1499,7 +1498,7 @@ pub fn run(a: Args) -> Result<Timeline> {
                         as hook::Gen,
                     vec![(ff(0.2), anim_t.bar_grow_sec)],
                 ))
-            } else if let Ok(src) = fs::read_to_string(resolve(&format!("out/svg/{part_id}.svg"))) {
+            } else if let Ok(src) = fs::read_to_string(crate::work::out().join(format!("svg/{part_id}.svg"))) {
                 // ほかの図: 土台を先に出し、要素 (字) を、読み上げでその字に触れた文の時刻に足す (reveal.rs・reveal/NN.toml)
                 let (base, els) = reveal::split(&src);
                 if els.is_empty() {
@@ -1840,9 +1839,9 @@ pub fn run(a: Args) -> Result<Timeline> {
     }
     // reveal/NN.toml が無ければ、自動で探した対応を下書きとして書く (手で直したら、次の edit はそれを読む)
     if !reveal_path.exists() && !reveal_auto.is_empty() {
-        fs::create_dir_all(resolve("reveal"))?;
+        fs::create_dir_all(crate::work::episode(&video))?;
         fs::write(&reveal_path, reveal::write_rules(&reveal_auto, &video))?;
-        println!("図に要素を足す対応の下書き: reveal/{video}.toml ({} 要素)", reveal_auto.len());
+        println!("図に要素を足す対応の下書き: {video}/reveal.toml ({} 要素)", reveal_auto.len());
     }
     // 章の名前の終わり: 終わりの画面 (end-screen の部品) が出たら止める
     if let Some(es) = stills.iter().filter(|s| s.track == Track::Picture && s.name.contains("end-screen")).map(|s| s.start).min() {
@@ -2475,7 +2474,7 @@ pub fn run(a: Args) -> Result<Timeline> {
         println!("字幕の板と図の重なり: {} か所 (readings.md)", by.len());
     }
     rep.push(String::new());
-    rep.push(format!("### 図に足していく要素 (reveal/{video}.toml。自動 = 要素の字を読み上げの文から探した・図が出た時 = 見つからなかった): {} 要素", reveal_log.len()));
+    rep.push(format!("### 図に足していく要素 ({video}/reveal.toml。自動 = 要素の字を読み上げの文から探した・図が出た時 = 見つからなかった): {} 要素", reveal_log.len()));
     rep.extend(["", "| # | 部品 | 要素 | 出す文 | 形 | 決め方 |", "|---|---|---|---|---|---|"].map(String::from));
     rep.extend(reveal_log.iter().cloned());
     rep.push(String::new());
@@ -2707,7 +2706,7 @@ pub fn run(a: Args) -> Result<Timeline> {
     rep.extend(["## アクセント", ""].map(String::from));
     rep.push(format!("- {accent_note}"));
     if kansai_v.is_some() {
-        rep.push("- 型を直したら: `design/kansai/NN.tsv` の「型」の列を直して `./run.sh edit NN` (型の変わった文だけ作り直す)".into());
+        rep.push("- 型を直したら: `<作品>/NN/kansai.tsv` の「型」の列を直して `./run.sh edit NN` (型の変わった文だけ作り直す)".into());
         if standard_kept.is_empty() {
             rep.push("- 標準語のままにした文は無い".into());
         } else {

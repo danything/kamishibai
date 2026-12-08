@@ -448,8 +448,6 @@ fn standard() -> String {
 #[derive(Deserialize, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Kansai {
-    /// 型の TSV を置く所 (design/ から。kansai/01.tsv …)
-    pub dir: String,
     /// 高と低の差
     pub range: f64,
     /// 下がり目のあとに、さらに下げる幅

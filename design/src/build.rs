@@ -14,7 +14,6 @@ use crate::text::{TextOpts, svg_text};
 use crate::tokens::{Palette, dark_variant, palette, palette_names, tokens, type_style};
 use crate::zip::zip;
 
-const OUT: &str = "out";
 const CELL_W: f64 = 960.0;
 const CELL_H: f64 = 540.0;
 const CAP: f64 = 64.0;
@@ -247,7 +246,8 @@ fn affinity_md(p: &Palette) -> String {
 pub fn run(palette_name: Option<&str>) -> Result<()> {
     let p = palette(palette_name)?;
     let t = tokens();
-    let out = Path::new(OUT);
+    let out_dir = crate::work::out();
+    let out = out_dir.as_path();
     for d in ["svg", "png", "fusion"] {
         clean(&out.join(d))?;
     }

@@ -1,7 +1,7 @@
 //! 声の聞き比べ (VOICEVOX ENGINE) と、字体を取る道具。
-//!   voice                  既定と preset の聞き比べ 2 つ (out/voice/zundamon-default.wav・zundamon-calm.wav)
-//!   voice lines.txt        1 行 = 1 つの wav (out/voice/001.wav …)
-//!   voice --speeds 1.0,1.2 01 の場面 1 の最初の 3 文を、話速だけ変えて (out/voice/speed-1.0.wav …)
+//!   voice                  既定と preset の聞き比べ 2 つ (<作品>/out/voice/zundamon-default.wav・zundamon-calm.wav)
+//!   voice lines.txt        1 行 = 1 つの wav (<作品>/out/voice/001.wav …)
+//!   voice --speeds 1.0,1.2 最初の回の場面 1 の最初の 3 文を、話速だけ変えて (<作品>/out/voice/speed-1.0.wav …)
 use serde_json::{Map, Value};
 use std::path::Path;
 
@@ -14,10 +14,13 @@ use crate::tokens::tokens;
 pub fn run(file: Option<&str>, speeds: Option<&str>) -> Result<()> {
     let engine = voicevox::wait_engine(120)?;
     let preset = &tokens().voice.preset;
-    std::fs::create_dir_all("out/voice")?;
+    let dir = crate::work::out().join("voice");
+    std::fs::create_dir_all(&dir)?;
+    let vf = |n: &str| dir.join(n).to_string_lossy().into_owned();
     if let Some(sp) = speeds {
-        // 01 の場面 1 の最初の 3 文 (読みの置き換えのあと)
-        let path = crate::edit::script_of("01")?;
+        // 最初の回の場面 1 の最初の 3 文 (読みの置き換えのあと)
+        let Some(first) = crate::work::episodes().into_iter().next() else { bail!("台本のある回が無い") };
+        let path = crate::edit::script_of(&first)?;
         let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         let md = std::fs::read_to_string(&path)?;
         let sc = script::parse_script(&name, &md, None)?;
@@ -29,7 +32,7 @@ pub fn run(file: Option<&str>, speeds: Option<&str>) -> Result<()> {
             let mut p: Map<String, Value> = preset.clone();
             p.insert("speedScale".into(), Value::from(v));
             let out = voicevox::synth(&text, &p, Some(voicevox::SAMPLE_RATE))?;
-            let f = format!("out/voice/speed-{}.wav", fixed(v, if (v * 10.0).fract() == 0.0 { 1 } else { 2 }));
+            let f = vf(&format!("speed-{}.wav", fixed(v, if (v * 10.0).fract() == 0.0 { 1 } else { 2 })));
             let w = voicevox::read_wav(&out.wav)?;
             write(&f, &out.wav)?;
             println!("{f} 話速 {} ・{} 秒", num(v), fixed(w.sec, 2));
@@ -40,15 +43,15 @@ pub fn run(file: Option<&str>, speeds: Option<&str>) -> Result<()> {
     if let Some(f) = file {
         let lines: Vec<String> = std::fs::read_to_string(f)?.lines().map(|l| l.trim().to_string()).filter(|l| !l.is_empty()).collect();
         for (i, line) in lines.iter().enumerate() {
-            let out = format!("out/voice/{:03}.wav", i + 1);
+            let out = vf(&format!("{:03}.wav", i + 1));
             write(&out, voicevox::synth(line, preset, None)?.wav)?;
             println!("{out} {line}");
         }
     } else {
         let text = "1ナンバーにするなら、2人乗りにしないとだめ。そう思っていないか。実は、3人乗りでも通る。自動車税は、年に8000円になったのだ。";
-        write("out/voice/zundamon-default.wav", voicevox::synth(text, &Map::new(), None)?.wav)?;
-        write("out/voice/zundamon-calm.wav", voicevox::synth(text, preset, None)?.wav)?;
-        println!("out/voice/zundamon-default.wav・zundamon-calm.wav");
+        write(vf("zundamon-default.wav"), voicevox::synth(text, &Map::new(), None)?.wav)?;
+        write(vf("zundamon-calm.wav"), voicevox::synth(text, preset, None)?.wav)?;
+        println!("{}・zundamon-calm.wav", vf("zundamon-default.wav"));
     }
     Ok(())
 }

@@ -228,7 +228,7 @@ pub const SCENES: &[Scene] = &[
 /// 台本 01 の場面 17b の読み上げから、費用の額を順に読む (「2600円」「1万6900円」「約3万1700円」)。
 /// 表の数を台本に合わせるため (持ち主の答えで台本の数が変わったら、build し直すだけでよい)。読めなければ None
 fn cost_from_script() -> Option<Vec<f64>> {
-    let text = std::fs::read_to_string(crate::edit::work().join("01-cargo-script.md")).ok()?;
+    let text = std::fs::read_to_string(crate::work::episode("01").join("script.md")).ok()?;
     let row = text.lines().find(|l| l.starts_with("| 17b |"))?;
     let cols: Vec<&str> = row.split('|').map(str::trim).collect();
     // 読み上げの列 (円の額のいちばん多い列)

@@ -16,10 +16,10 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd -W 2>/dev/null || pwd)"
 ROOT="$(cd "$(dirname "$0")/.." && pwd -W 2>/dev/null || pwd)"   # リポジトリの根 (作品のフォルダはここの下)
-# 作品のフォルダ (台本 NN-*-script.md・写真 storyboard-photos/・書き出し build/)。リポジトリの根からの相対
+# 作品のフォルダ (回ごとの NN/script.md・写真 photos/・書き出し out/ と build/)。リポジトリの根からの相対
 WORK="${KAMISHIBAI_WORK:-delica}"
-# 写真 (個人の情報。git に入れない)。既定は <作品>/storyboard-photos。別の場所なら PHOTOS=C:/… で渡す
-PHOTOS="${PHOTOS:-$(cd "$HERE/../$WORK/storyboard-photos" 2>/dev/null && (pwd -W 2>/dev/null || pwd) || echo "")}"
+# 写真 (個人の情報。git に入れない)。既定は <作品>/photos。別の場所なら PHOTOS=C:/… で渡す
+PHOTOS="${PHOTOS:-$(cd "$HERE/../$WORK/photos" 2>/dev/null && (pwd -W 2>/dev/null || pwd) || echo "")}"
 # 版を上げたら、ここと Dockerfile の ARG と rust-toolchain.toml をそろえる
 RUST_VERSION="1.100.1"
 FFMPEG_VERSION="9.1"
@@ -87,7 +87,7 @@ cmd="${1:-build}"; shift || true
 case "$cmd" in
   build|fonts|derive-colors) ensure_image; run "$cmd" "$@" ;;
   edit|render|stills)
-    [ -n "$PHOTOS" ] || echo "注意: ../${WORK}/storyboard-photos が無い (PHOTOS も渡していない)。写真は仮の絵になる" >&2
+    [ -n "$PHOTOS" ] || echo "注意: ../${WORK}/photos が無い (PHOTOS も渡していない)。写真は仮の絵になる" >&2
     ensure_image
     [ -n "${VOICEVOX_URL:-}" ] || voicevox_up
     run "$cmd" "$@" ;;
