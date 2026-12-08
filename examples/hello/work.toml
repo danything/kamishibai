@@ -1,0 +1,13 @@
+# 見本の作品の設定。台本の「絵 N」と場面に、parts/*.toml の部品を当てる
+
+[episode."01".figures]
+"1" = ["hello-items"]
+"2" = ["hello-table"]
+
+[episode."01".scenes]
+"1" = ["hello-gag"]
+
+# build の色の候補の見本 (out/palette-*.png) の 2 枚目からの枠
+[[palette_sheet]]
+title = "表"
+parts = ["background", "hello-table"]

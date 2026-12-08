@@ -1,7 +1,7 @@
 # 台本の読み上げ (build の manifest.json の speak と kana) から、句ごとの京阪式の型の下書き (TSV) を作る
 param(
-  [string]$Manifest,        # delica\build\01\voice\raw\manifest.json
-  [string]$Out,             # design\kansai\01.tsv
+  [string]$Manifest,        # <作品>\build\01\voice\raw\manifest.json
+  [string]$Out,             # <作品>\01\kansai.tsv
   [string]$Dict,            # fukumori.tsv (dict.ps1 で作る)
   [string]$Manual           # manual.tsv (手で足した語)
 )

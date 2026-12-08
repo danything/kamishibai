@@ -299,3 +299,6 @@
 - YouTube ヘルプ「サムネイルのテストと比較」: https://support.google.com/youtube/answer/13861714 / 「タイトルとサムネの A/B テスト」: https://support.google.com/youtube/answer/16391400
 - イントロの型 (二次): https://www.spotterstudio.com/blog/how-pro-youtubers-make-intros / https://vidiq.com/blog/post/youtube-video-intros/ / https://1of10.com/blog/how-to-hook-viewers-in-the-first-30-seconds-of-a-youtube-video
 - 日本のサムネの作り方: https://note.com/yukkuri_auto/n/n8da156712cfa / https://bloomeria.jp/blog/thumbnail-design-guide
+
+## 色の出典
+- デリカ D:5 の車体色: https://www.mitsubishi-motors.co.jp/lineup/delica_d5/design/index.html (道具の design-guide.md の「色」から移した。2026-12-08)
