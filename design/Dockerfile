@@ -17,4 +17,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 FROM gcr.io/distroless/cc-debian13
 COPY --from=ffmpeg /ffmpeg /ffprobe /usr/local/bin/
 COPY --from=build /design /usr/local/bin/design
+# root のまま: run.sh がマウントする作品の out/・build/ に前の回の root のものがあり、uid を替えると上書きできない
+# trivy:ignore:DS-0002
+USER root
 ENTRYPOINT ["/usr/local/bin/design"]
