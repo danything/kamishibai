@@ -185,7 +185,7 @@ scene = "17b"
 part = "m-17b-tax"
 element = "表"
 sentence = 9
-word = "注意したい"
+word = "自動車税も"
 enter = "to(-646, 184, 0.4)"
 
 [[reveal]]
@@ -248,7 +248,7 @@ enter = "grow"
 scene = "17b"
 part = "m-17b-tax"
 element = "4月1日の矢印"
-sentence = 13
+sentence = 12
 word = "4月1日"
 enter = "draw"
 
@@ -256,7 +256,7 @@ enter = "draw"
 scene = "17b"
 part = "m-17b-tax"
 element = "4月1日より前に"
-sentence = 13
+sentence = 12
 word = "済ませ"
 enter = "fade"
 
@@ -264,7 +264,7 @@ enter = "fade"
 scene = "17b"
 part = "m-17b-tax"
 element = "次の年度"
-sentence = 14
+sentence = 13
 word = "次の年度"
 enter = "grow"
 
@@ -272,7 +272,7 @@ enter = "grow"
 scene = "17b"
 part = "m-17b-tax"
 element = "貨物 8,000円"
-sentence = 14
+sentence = 13
 word = "8000円"
 enter = "fade"
 

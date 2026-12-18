@@ -19,7 +19,7 @@ scene = "7"
 part = "m-7-floor"
 element = "床の図"
 sentence = 1
-word = "人の場所"
+word = "3人分"
 enter = "fade"
 
 [[reveal]]
@@ -27,7 +27,7 @@ scene = "7"
 part = "m-7-floor"
 element = "前の席"
 sentence = 1
-word = "人の場所"
+word = "3人分"
 enter = "fade"
 
 [[reveal]]
@@ -35,7 +35,7 @@ scene = "7"
 part = "m-7-floor"
 element = "リスト"
 sentence = 1
-word = "数え方"
+word = "きつそう"
 enter = "fade"
 
 [[reveal]]
@@ -74,7 +74,7 @@ enter = "fade"
 scene = "7"
 part = "m-7-floor"
 element = "囲み"
-sentence = 5
+sentence = 4
 word = "比べる相手"
 enter = "draw"
 
@@ -82,7 +82,7 @@ enter = "draw"
 scene = "7"
 part = "m-7-floor"
 element = "札 2列目の左"
-sentence = 5
+sentence = 4
 word = "左の1席"
 enter = "fade"
 
@@ -147,7 +147,7 @@ scene = "8a"
 part = "m-8a-floor"
 element = "問い"
 sentence = 1
-word = "どう比べる"
+word = "測り方"
 enter = "fade"
 
 [[reveal]]
@@ -508,7 +508,7 @@ scene = "8b"
 part = "m-8b-floor"
 element = "荷物の床の外形"
 sentence = 1
-word = "もっと広く"
+word = "もっと広う"
 enter = "draw"
 
 [[reveal]]

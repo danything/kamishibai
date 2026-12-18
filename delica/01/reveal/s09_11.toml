@@ -309,8 +309,8 @@ enter = "dim"
 scene = "10"
 part = "m-10-weight"
 element = "割り切る"
-sentence = 7
-word = "割り切る"
+sentence = 6
+word = "@end"
 enter = "fade"
 
 # ======== 場面 11a 出し入れ口 ========

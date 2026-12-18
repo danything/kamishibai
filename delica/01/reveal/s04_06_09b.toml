@@ -54,15 +54,15 @@ enter = "fade"
 scene = "4"
 part = "m-seats"
 element = "見出し"
-sentence = 2
-word = "単純"
+sentence = 1
+word = "@end"
 enter = "fade"
 
 [[reveal]]
 scene = "4"
 part = "m-seats"
 element = "囲み 3列目"
-sentence = 3
+sentence = 2
 word = "3列目"
 enter = "draw"
 
@@ -70,7 +70,7 @@ enter = "draw"
 scene = "4"
 part = "m-seats"
 element = "囲み 3列目"
-sentence = 5
+sentence = 4
 word = "外して"
 enter = "vanish"
 
@@ -78,7 +78,7 @@ enter = "vanish"
 scene = "4"
 part = "m-seats"
 element = "3列目 左"
-sentence = 5
+sentence = 4
 word = "外して"
 enter = "out(0, -24)"
 
@@ -86,7 +86,7 @@ enter = "out(0, -24)"
 scene = "4"
 part = "m-seats"
 element = "3列目 中"
-sentence = 5
+sentence = 4
 word = "外して"
 enter = "out(0, -24)"
 
@@ -94,7 +94,7 @@ enter = "out(0, -24)"
 scene = "4"
 part = "m-seats"
 element = "3列目 右"
-sentence = 5
+sentence = 4
 word = "外して"
 enter = "out(0, -24)"
 sound = "thud"
@@ -103,7 +103,7 @@ sound = "thud"
 scene = "4"
 part = "m-seats"
 element = "分かれ目"
-sentence = 4
+sentence = 3
 word = "4対6"
 enter = "draw"
 
@@ -111,7 +111,7 @@ enter = "draw"
 scene = "4"
 part = "m-seats"
 element = "囲み 6の側"
-sentence = 5
+sentence = 4
 word = "6の側"
 enter = "draw"
 
@@ -119,7 +119,7 @@ enter = "draw"
 scene = "4"
 part = "m-seats"
 element = "囲み 6の側"
-sentence = 5
+sentence = 4
 word = "外して"
 enter = "vanish"
 
@@ -127,7 +127,7 @@ enter = "vanish"
 scene = "4"
 part = "m-seats"
 element = "2列目 中"
-sentence = 5
+sentence = 4
 word = "外して"
 enter = "out(0, -24)"
 
@@ -135,7 +135,7 @@ enter = "out(0, -24)"
 scene = "4"
 part = "m-seats"
 element = "2列目 右"
-sentence = 5
+sentence = 4
 word = "外して"
 enter = "out(0, -24)"
 sound = "thud"
@@ -144,7 +144,7 @@ sound = "thud"
 scene = "4"
 part = "m-seats"
 element = "残す席"
-sentence = 5
+sentence = 4
 word = "左の1席"
 enter = "fade"
 
@@ -152,7 +152,7 @@ enter = "fade"
 scene = "4"
 part = "m-seats"
 element = "見出し"
-sentence = 5
+sentence = 4
 word = "@end"
 enter = "dim"
 
@@ -160,7 +160,7 @@ enter = "dim"
 scene = "4"
 part = "m-seats"
 element = "番号 1 2"
-sentence = 6
+sentence = 5
 word = "前の2席"
 enter = "fade"
 
@@ -168,7 +168,7 @@ enter = "fade"
 scene = "4"
 part = "m-seats"
 element = "番号 3"
-sentence = 6
+sentence = 5
 word = "前の2席"
 enter = "fade"
 
@@ -176,7 +176,7 @@ enter = "fade"
 scene = "4"
 part = "m-seats"
 element = "前2 + 左1 = 3人"
-sentence = 6
+sentence = 5
 word = "前の2席"
 enter = "fade"
 
