@@ -272,7 +272,7 @@ pic = "m-16-calendar"
 
 [[cut]]
 scene = "16"
-sentence = 6
+sentence = 4
 pic = "m-16-ahead"
 
 [[reveal]]
@@ -280,14 +280,14 @@ scene = "16"
 part = "m-16-calendar"
 element = "2026"
 sentence = 1
-word = "もう一つ"
+word = "そういや"
 enter = "flip"
 
 [[reveal]]
 scene = "16"
 part = "m-16-calendar"
 element = "2027"
-sentence = 2
+sentence = 1
 word = "毎年"
 enter = "flip"
 
@@ -295,7 +295,7 @@ enter = "flip"
 scene = "16"
 part = "m-16-calendar"
 element = "2028"
-sentence = 2
+sentence = 1
 word = "毎年"
 enter = "flip"
 
@@ -303,7 +303,7 @@ enter = "flip"
 scene = "16"
 part = "m-16-calendar"
 element = "2029"
-sentence = 2
+sentence = 1
 word = "毎年"
 enter = "flip"
 
@@ -311,7 +311,7 @@ enter = "flip"
 scene = "16"
 part = "m-16-calendar"
 element = "持込の手数料"
-sentence = 4
+sentence = 2
 word = "持ち込み"
 enter = "fade"
 
@@ -319,7 +319,7 @@ enter = "fade"
 scene = "16"
 part = "m-16-calendar"
 element = "2,600 円"
-sentence = 4
+sentence = 2
 word = "1回2600円"
 enter = "fade"
 
@@ -327,7 +327,7 @@ enter = "fade"
 scene = "16"
 part = "m-16-calendar"
 element = "お金 1"
-sentence = 4
+sentence = 2
 word = "1回2600円"
 enter = "fade"
 
@@ -335,7 +335,7 @@ enter = "fade"
 scene = "16"
 part = "m-16-calendar"
 element = "お金 2"
-sentence = 4
+sentence = 2
 word = "1回2600円"
 enter = "fade"
 
@@ -343,7 +343,7 @@ enter = "fade"
 scene = "16"
 part = "m-16-calendar"
 element = "お金 3"
-sentence = 4
+sentence = 2
 word = "1回2600円"
 enter = "fade"
 
@@ -351,7 +351,7 @@ enter = "fade"
 scene = "16"
 part = "m-16-calendar"
 element = "お金 4"
-sentence = 4
+sentence = 2
 word = "1回2600円"
 enter = "fade"
 
@@ -359,7 +359,7 @@ enter = "fade"
 scene = "16"
 part = "m-16-calendar"
 element = "2,600 円"
-sentence = 5
+sentence = 3
 word = "たかだか"
 enter = "to(0, 0, 0.85)"
 
@@ -367,7 +367,7 @@ enter = "to(0, 0, 0.85)"
 scene = "16"
 part = "m-16-calendar"
 element = "棒 35,400"
-sentence = 5
+sentence = 3
 word = "気にする"
 enter = "grow"
 
@@ -375,7 +375,7 @@ enter = "grow"
 scene = "16"
 part = "m-16-calendar"
 element = "棒 2,600"
-sentence = 5
+sentence = 3
 word = "気にする"
 enter = "grow"
 
@@ -383,7 +383,7 @@ enter = "grow"
 scene = "16"
 part = "m-16-calendar"
 element = "ラベル 1"
-sentence = 5
+sentence = 3
 word = "思う"
 enter = "fade"
 
@@ -391,7 +391,7 @@ enter = "fade"
 scene = "16"
 part = "m-16-calendar"
 element = "ラベル 2"
-sentence = 5
+sentence = 3
 word = "思う"
 enter = "fade"
 
@@ -399,7 +399,7 @@ enter = "fade"
 scene = "16"
 part = "m-16-ahead"
 element = "少し手前"
-sentence = 6
+sentence = 4
 word = "少し手前"
 enter = "fade"
 
@@ -407,7 +407,7 @@ enter = "fade"
 scene = "16"
 part = "m-16-ahead"
 element = "カレンダー"
-sentence = 6
+sentence = 4
 enter = "fade"
 
 # ---- 2026-11-29 (長さを詰めた): 場面 14 は文を 6 つ、14b は 2 つにまとめた ----
@@ -423,7 +423,7 @@ scene = "14"
 part = "m-14-tax"
 element = "枠と見出し"
 sentence = 1
-word = "比べて"
+word = "見ても"
 enter = "fade"
 
 [[reveal]]

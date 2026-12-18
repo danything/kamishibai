@@ -208,7 +208,7 @@ enter = "draw"
 scene = "2"
 part = "m-2-cert"
 element = "乗用"
-sentence = 3
+sentence = 2
 word = "普通車で"
 enter = "fade"
 
@@ -216,7 +216,7 @@ enter = "fade"
 scene = "2"
 part = "m-2-cert"
 element = "ナンバー"
-sentence = 3
+sentence = 2
 word = "3ナンバー"
 enter = "fade"
 
@@ -224,7 +224,7 @@ enter = "fade"
 scene = "2"
 part = "m-2-cert"
 element = "ナンバー 300"
-sentence = 3
+sentence = 2
 word = "3ナンバー"
 enter = "fade"
 
@@ -232,7 +232,7 @@ enter = "fade"
 scene = "2"
 part = "m-2-cert"
 element = "乗用"
-sentence = 4
+sentence = 3
 word = "貨物"
 enter = "vanish"
 
@@ -240,7 +240,7 @@ enter = "vanish"
 scene = "2"
 part = "m-2-cert"
 element = "貨物"
-sentence = 4
+sentence = 3
 word = "貨物"
 enter = "flip"
 
@@ -248,7 +248,7 @@ enter = "flip"
 scene = "2"
 part = "m-2-cert"
 element = "ナンバー 300"
-sentence = 4
+sentence = 3
 word = "1ナンバー"
 enter = "vanish"
 
@@ -256,7 +256,7 @@ enter = "vanish"
 scene = "2"
 part = "m-2-cert"
 element = "ナンバー 100"
-sentence = 4
+sentence = 3
 word = "1ナンバー"
 enter = "flip"
 
@@ -264,7 +264,7 @@ enter = "flip"
 scene = "2"
 part = "m-2-cert"
 element = "乗用 → 貨物"
-sentence = 5
+sentence = 4
 word = "乗用から"
 enter = "fade"
 
@@ -272,7 +272,7 @@ enter = "fade"
 scene = "2"
 part = "m-2-cert"
 element = "矢印"
-sentence = 5
+sentence = 4
 word = "税金の区分"
 enter = "draw"
 
@@ -280,7 +280,7 @@ enter = "draw"
 scene = "2"
 part = "m-2-cert"
 element = "札 自動車税の区分"
-sentence = 5
+sentence = 4
 word = "税金の区分"
 enter = "fade"
 
@@ -288,7 +288,7 @@ enter = "fade"
 scene = "2"
 part = "m-2-cert"
 element = "蛍光ペン"
-sentence = 5
+sentence = 4
 word = "という話"
 enter = "draw"
 
