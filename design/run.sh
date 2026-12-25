@@ -18,8 +18,7 @@ HERE="$(cd "$(dirname "$0")" && pwd -W 2>/dev/null || pwd)"
 ROOT="$(cd "$(dirname "$0")/.." && pwd -W 2>/dev/null || pwd)"   # リポジトリの根
 WORK=""                  # 作品のフォルダのホストのパス (D:/…)。use_work で決める
 PHOTOS="${PHOTOS:-}"     # 写真のフォルダ。無ければ <作品>/photos
-# 版を上げたら、ここと Dockerfile の ARG と rust-toolchain.toml をそろえる
-RUST_VERSION="1.100.1"
+RUST_VERSION="$(sed -n 's/^channel = "\(.*\)"/\1/p' "$(dirname "$0")/rust-toolchain.toml")"
 FFMPEG_VERSION="9.1"
 RUST_IMAGE="rust:${RUST_VERSION}-trixie"
 VOICEVOX_IMAGE="voicevox/voicevox_engine:cpu-0.26.2"

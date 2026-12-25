@@ -47,7 +47,7 @@ design/
 ```
 
 ## 使い方
-ホストには何も入れない。Rust と ffmpeg は wslc のコンテナで動かす。`run.sh` が、ソースの中身から名前を決めたイメージ (`kamishibai:rust1.100.1-ffmpeg9.1-<hash>`) を、無ければ作る (ソースを直したら次の実行で作り直す。初回は数分、2 回目からは cargo の cache で 1 分ほど)。Git Bash で:
+ホストには何も入れない。Rust と ffmpeg は wslc のコンテナで動かす。`run.sh` が、ソースの中身から名前を決めたイメージ (`kamishibai:rust<版>-ffmpeg<版>-<hash>`) を、無ければ作る (ソースを直したら次の実行で作り直す。初回は数分、2 回目からは cargo の cache で 1 分ほど)。Git Bash で:
 
 ```sh
 cd design
@@ -67,7 +67,7 @@ export KAMISHIBAI_WORK=../examples/hello   # 作品のフォルダ (下の「作
 - 色の出典や直し方を変えるときは `src/derive_colors.rs` を直し、`./run.sh derive-colors`
 - 部品は作品の `parts/*.toml` に 1 つ足して `./run.sh build` (下の「作品の作り方」)
 - 実行のイメージは distroless (`gcr.io/distroless/cc-debian13`。シェルは無い)。cargo の取った crate と target は名前付きボリューム (`kamishibai-cargo`・`kamishibai-target`) に置き、ソースの木には置かない
-- 版を上げるときは `run.sh` の `RUST_VERSION`・`Dockerfile` の `ARG RUST`・`rust-toolchain.toml` の 3 か所をそろえる
+- Rust の版は `rust-toolchain.toml` だけに書く
 - 声の聞き比べ (VOICEVOX ENGINE は自動で起こす):
   ```sh
   ./run.sh voice                           # 既定と preset の聞き比べ 2 つ
