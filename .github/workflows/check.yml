@@ -20,4 +20,6 @@ jobs:
       # Rust は rust-toolchain.toml の版を rustup が入れる
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
+      # テストが字体を読む (リポジトリには入れていない)
+      - run: cargo run --locked --release -- fonts
       - run: cargo test --locked --release
