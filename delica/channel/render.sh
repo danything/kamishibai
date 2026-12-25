@@ -6,8 +6,7 @@ set -euo pipefail
 export MSYS_NO_PATHCONV=1
 HERE="$(cd "$(dirname "$0")" && pwd -W 2>/dev/null || pwd)"
 FONTS="$(cd "$(dirname "$0")/../../design/fonts" && pwd -W 2>/dev/null || pwd)"
-# run.sh の RUST_VERSION と同じ版
-IMAGE="rust:1.100.1-trixie"
+IMAGE="rust:$(sed -n 's/^channel = "\(.*\)"/\1/p' "$(dirname "$0")/../../design/rust-toolchain.toml")-trixie"
 RESVG="$(grep -o '^resvg = { version = "[0-9.]*"' "$(dirname "$0")/../../design/Cargo.toml" | grep -o '[0-9][0-9.]*')"
 wslc run --rm -i \
   -v "${HERE}:/c" -v "${FONTS}:/fonts:ro" \
