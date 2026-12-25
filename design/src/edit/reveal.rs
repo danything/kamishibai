@@ -526,33 +526,6 @@ pub fn write_rules(rules: &[Rule], video: &str) -> String {
     out
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn find() {
-        let s = vec!["1つ目。荷物を積む床が、1平方メートル以上あること。".to_string(), "2つ目。荷物の床が、人の座る床より広いこと。".to_string()];
-        assert_eq!(find_sentence("荷物の床が人の床より広い", &s).map(|x| x.0), Some(1));
-        assert_eq!(find_sentence("車両重量 1,810", &["量ると1810キロ".to_string()]).map(|x| x.0), Some(0));
-        assert!(find_sentence("ぜんぜん関係ない", &s).is_none());
-    }
-
-    #[test]
-    fn rules_roundtrip() {
-        let r = vec![Rule { scene: "6".into(), part: "checklist".into(), element: "a \"b\"".into(), sentence: 2, word: Some("床".into()), enter: "fade".into(), sound: None }];
-        let back = load_str(&write_rules(&r, "01"));
-        assert_eq!(back[0].element, "a \"b\"");
-        assert_eq!(back[0].sentence, 2);
-    }
-
-    fn load_str(s: &str) -> Vec<Rule> {
-        let p = std::env::temp_dir().join("reveal-test.toml");
-        std::fs::write(&p, s).unwrap();
-        load(&p)
-    }
-}
-
 /// NN/reveal.toml と、NN/reveal/ の中の *.toml (名前の順) をつないで読む (場面ごとにファイルを分けてよい)
 pub fn read_all(path: &Path) -> String {
     let mut text = std::fs::read_to_string(path).unwrap_or_default();
@@ -609,4 +582,31 @@ pub fn load_cuts(path: &Path) -> Vec<CutRule> {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn find() {
+        let s = vec!["1つ目。荷物を積む床が、1平方メートル以上あること。".to_string(), "2つ目。荷物の床が、人の座る床より広いこと。".to_string()];
+        assert_eq!(find_sentence("荷物の床が人の床より広い", &s).map(|x| x.0), Some(1));
+        assert_eq!(find_sentence("車両重量 1,810", &["量ると1810キロ".to_string()]).map(|x| x.0), Some(0));
+        assert!(find_sentence("ぜんぜん関係ない", &s).is_none());
+    }
+
+    #[test]
+    fn rules_roundtrip() {
+        let r = vec![Rule { scene: "6".into(), part: "checklist".into(), element: "a \"b\"".into(), sentence: 2, word: Some("床".into()), enter: "fade".into(), sound: None }];
+        let back = load_str(&write_rules(&r, "01"));
+        assert_eq!(back[0].element, "a \"b\"");
+        assert_eq!(back[0].sentence, 2);
+    }
+
+    fn load_str(s: &str) -> Vec<Rule> {
+        let p = std::env::temp_dir().join("reveal-test.toml");
+        std::fs::write(&p, s).unwrap();
+        load(&p)
+    }
 }
