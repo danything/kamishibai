@@ -24,7 +24,7 @@ toml = { version = "1.2.3", default-features = false, features = ["std", "serde"
 # 字幕と文を見比べるときの NFKC
 unicode-normalization = "0.1.26"
 # VOICEVOX ENGINE (http) と、字体を取る (https。rustls)
-ureq = { version = "3.6.0", features = ["json"] }
+ureq = { version = "3.6.1", features = ["json"] }
 
 [profile.release]
 # 描く所 (resvg) が遅いと書き出しが遅いので、依存も最適化する
